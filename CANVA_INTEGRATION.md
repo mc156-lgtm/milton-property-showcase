@@ -150,23 +150,43 @@ The integration implements PKCE to prevent authorization code interception attac
 - **Secure Storage**: Tokens stored in database, never exposed to frontend
 - **Expiry Tracking**: Token expiry timestamps stored for refresh logic
 
-## Future Enhancements
+## Design Creation Workflow
 
-### Property-to-Design Automation (Next Phase)
+### Current Implementation (Phase 1)
 
-The next phase will implement:
+The system now includes a complete property-to-design workflow:
 
-1. **Property Selection Interface**: Choose properties to create marketing materials for
-2. **Template Selection**: Browse and select Canva templates
-3. **Auto-Population**: Automatically insert property data into templates
-4. **Batch Creation**: Create multiple designs at once
-5. **Export Options**: Download designs or share directly to social media
+1. **Property Selection Interface** ✅
+   - Browse all 338 properties in a searchable grid
+   - Filter by address, neighborhood, or borough
+   - View property images, price, and details
 
-### Design Creation Workflow
+2. **Design Creation** ✅
+   - Click "Create Design" on any property
+   - System retrieves property data (images, price, address, features)
+   - Opens Canva in a new tab for design creation
+   - Property data is ready for manual insertion
 
-```
-1. Select Property → 2. Choose Template → 3. Auto-Populate → 4. Edit in Canva → 5. Export
-```
+3. **Workflow Steps** ✅
+   ```
+   1. Navigate to /admin/canva/create
+   2. Search and select a property
+   3. Click "Create Design"
+   4. System opens Canva with property data
+   5. Choose a template in Canva
+   6. Manually add property details and images
+   7. Customize and export
+   ```
+
+### Future Enhancements (Phase 2)
+
+Upcoming features for full automation:
+
+1. **Canva Autofill API Integration**: Automatically populate templates with property data
+2. **Template Library**: Pre-configured templates for different marketing formats
+3. **Batch Creation**: Create multiple designs at once
+4. **Direct Export**: Download designs without leaving the application
+5. **Social Media Integration**: Share directly to Instagram, Facebook, etc.
 
 ## Troubleshooting
 
@@ -244,9 +264,17 @@ For issues with the Canva integration:
 
 ## Changelog
 
-### Version 1.0.0 (Current)
+### Version 1.1.0 (Current)
 - ✅ OAuth 2.0 with PKCE authentication
 - ✅ Admin connection management interface
 - ✅ Token storage and status checking
 - ✅ Secure credential management
-- ⏳ Property-to-design automation (coming next)
+- ✅ Property selection interface with search
+- ✅ Design creation workflow with Canva redirect
+- ✅ tRPC procedures for design operations
+- ✅ Property data retrieval for designs
+- ⏳ Canva Autofill API integration (coming next)
+
+### Version 1.0.0
+- Initial OAuth implementation
+- Basic connection management

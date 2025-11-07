@@ -114,3 +114,14 @@
 - [ ] Implement design creation with property data
 - [ ] Add design export functionality
 - [ ] Test complete workflow with real property
+
+## Phase 12: Canva Design Creation Workflow
+- [x] Create /admin/canva/create page for property selection
+- [x] Build property grid with search and filters
+- [x] Implement Canva design creation API calls
+- [x] Build tRPC procedures for design creation
+- [x] Add Canva router to main routers
+- [x] Integrate design creation with property selection
+- [x] Add loading states and error handling
+- [x] Open Canva in new tab for design editing
+- [x] Test complete property-to-design workflow with real property
