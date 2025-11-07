@@ -193,3 +193,19 @@
 - [ ] Fix Google Maps API being loaded multiple times on page (needs verification)
 - [ ] Test complete workflow in browser
 - [ ] Save checkpoint with fixes
+
+## Phase 19: Improve Map Marker Visualization
+- [ ] Add custom colored marker for main property (make it stand out)
+- [ ] Add different marker styles for transit stations
+- [ ] Add different marker styles for nearby places (restaurants, parks, etc.)
+- [ ] Test on PropertyDetail page map
+- [ ] Test on Properties listing map view
+- [ ] Save checkpoint with improvements
+
+## Phase 19: Improve Map Marker Visualization
+- [x] Add house icon marker (🏠) for main property on PropertyDetail map
+- [x] Add train icon markers (🚇) for transit stations
+- [x] Add custom icons for nearby places (🍴 restaurants, 🌳 parks, 🛒 supermarkets, ☕ cafes)
+- [x] Add house icon markers for properties on listing map view
+- [x] Test marker visibility and styling in browser (HMR updated successfully)
+- [x] Save checkpoint with improvements

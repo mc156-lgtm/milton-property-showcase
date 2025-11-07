@@ -277,26 +277,39 @@ export default function PropertyDetail() {
                     }}
                     initialZoom={16}
                     onMapReady={(map) => {
-                      // Add property marker
+                      // Create custom house icon for property marker
+                      const houseIcon = document.createElement('div');
+                      houseIcon.innerHTML = '🏠';
+                      houseIcon.style.fontSize = '32px';
+                      houseIcon.style.cursor = 'pointer';
+
+                      // Add property marker with house icon
                       new google.maps.marker.AdvancedMarkerElement({
                         map,
                         position: {
                           lat: parseFloat(property.latitude!),
                           lng: parseFloat(property.longitude!)
                         },
+                        content: houseIcon,
                         title: property.address
                       });
 
-                      // Add transit station markers
+                      // Add transit station markers with train icon
                       if (transitStations.length > 0) {
                         transitStations.forEach((station: any) => {
                           if (station.latitude && station.longitude) {
+                            const trainIcon = document.createElement('div');
+                            trainIcon.innerHTML = '🚇';
+                            trainIcon.style.fontSize = '24px';
+                            trainIcon.style.cursor = 'pointer';
+
                             new google.maps.marker.AdvancedMarkerElement({
                               map,
                               position: {
                                 lat: parseFloat(station.latitude),
                                 lng: parseFloat(station.longitude)
                               },
+                              content: trainIcon,
                               title: `${station.name} - ${station.routes?.join(', ')}`
                             });
                           }
@@ -310,7 +323,14 @@ export default function PropertyDetail() {
                         parseFloat(property.longitude!)
                       );
 
-                      // Find nearby restaurants, parks, and grocery stores
+                      // Find nearby restaurants, parks, and grocery stores with custom icons
+                      const placeIcons: Record<string, string> = {
+                        restaurant: '🍴',
+                        park: '🌳',
+                        supermarket: '🛒',
+                        cafe: '☕'
+                      };
+
                       ['restaurant', 'park', 'supermarket', 'cafe'].forEach(type => {
                         service.nearbySearch(
                           {
@@ -322,9 +342,15 @@ export default function PropertyDetail() {
                             if (status === google.maps.places.PlacesServiceStatus.OK && results) {
                               results.slice(0, 3).forEach(place => {
                                 if (place.geometry?.location) {
+                                  const placeIcon = document.createElement('div');
+                                  placeIcon.innerHTML = placeIcons[type] || '📍';
+                                  placeIcon.style.fontSize = '20px';
+                                  placeIcon.style.cursor = 'pointer';
+
                                   new google.maps.marker.AdvancedMarkerElement({
                                     map,
                                     position: place.geometry.location,
+                                    content: placeIcon,
                                     title: place.name
                                   });
                                 }

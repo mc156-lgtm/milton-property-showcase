@@ -211,12 +211,19 @@ export default function Properties() {
                 // Add markers for all properties with coordinates
                 properties.forEach((property: any) => {
                   if (property.latitude && property.longitude) {
+                    // Create house icon for property marker
+                    const houseIcon = document.createElement('div');
+                    houseIcon.innerHTML = '🏠';
+                    houseIcon.style.fontSize = '28px';
+                    houseIcon.style.cursor = 'pointer';
+
                     const marker = new google.maps.marker.AdvancedMarkerElement({
                       map,
                       position: {
                         lat: parseFloat(property.latitude),
                         lng: parseFloat(property.longitude)
                       },
+                      content: houseIcon,
                       title: property.address
                     });
 
