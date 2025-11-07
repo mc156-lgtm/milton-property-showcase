@@ -408,3 +408,14 @@
 - [x] Add navigation links to header
 - [x] Test all three pages (TypeScript shows no errors)
 - [x] Save checkpoint
+
+## Phase 36: Import Remaining ChatGPT Content
+- [x] Add 10 testimonials to About page
+- [x] Create "How to Buy a Co-op in NYC" blog post
+- [x] Create "Understanding HDFC Co-ops" blog post
+- [x] Set up buyer guide PDF download on Buy page
+- [x] Set up seller prep checklist PDF download on Sell page
+- [x] Save email drip campaign templates to templates/ folder
+- [x] Save property description templates to templates/ folder
+- [x] Test all imports in browser (TypeScript: No errors, LSP: No errors)
+- [x] Save checkpoint

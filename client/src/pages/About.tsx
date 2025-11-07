@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { AGENT_INFO } from "@/const";
-import { Award, Users, TrendingUp, Heart, Building2, MapPin } from "lucide-react";
+import { Award, Users, TrendingUp, Heart, Building2, MapPin, Quote } from "lucide-react";
 
 export default function About() {
   return (
@@ -172,6 +172,122 @@ export default function About() {
                 <div className="text-sm text-muted-foreground">Dedication</div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials Section */}
+      <section className="py-16 bg-background">
+        <div className="container">
+          <div className="text-center mb-12">
+            <h2 className="font-serif text-3xl md:text-4xl font-bold text-foreground mb-4">
+              What Clients Say
+            </h2>
+            <p className="text-lg text-muted-foreground">
+              Real feedback from buyers, sellers, and renters I've worked with
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            <Card>
+              <CardContent className="p-6">
+                <Quote className="h-8 w-8 text-primary mb-4" />
+                <p className="text-muted-foreground italic mb-4">
+                  "Milton set a plan, priced right, and we had multiple offers the first week. He kept us calm and closed on time."
+                </p>
+                <div className="text-sm font-semibold">— Seller, Upper West Side</div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardContent className="p-6">
+                <Quote className="h-8 w-8 text-primary mb-4" />
+                <p className="text-muted-foreground italic mb-4">
+                  "Clear, direct, and responsive. We learned more in one tour day than weeks of searching on our own."
+                </p>
+                <div className="text-sm font-semibold">— Buyer, Brooklyn Heights</div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardContent className="p-6">
+                <Quote className="h-8 w-8 text-primary mb-4" />
+                <p className="text-muted-foreground italic mb-4">
+                  "Our board package was flawless. The interview felt easy because we were prepared."
+                </p>
+                <div className="text-sm font-semibold">— Co-op Buyer, Chelsea</div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardContent className="p-6">
+                <Quote className="h-8 w-8 text-primary mb-4" />
+                <p className="text-muted-foreground italic mb-4">
+                  "Photos and video were top tier. The listing looked amazing, and the right buyers showed up."
+                </p>
+                <div className="text-sm font-semibold">— Seller, Williamsburg</div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardContent className="p-6">
+                <Quote className="h-8 w-8 text-primary mb-4" />
+                <p className="text-muted-foreground italic mb-4">
+                  "Negotiation was sharp. We saved money on repairs and kept our closing date."
+                </p>
+                <div className="text-sm font-semibold">— Buyer, Astoria</div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardContent className="p-6">
+                <Quote className="h-8 w-8 text-primary mb-4" />
+                <p className="text-muted-foreground italic mb-4">
+                  "As first time buyers, we had a lot of questions. Milton answered everything and kept the process simple."
+                </p>
+                <div className="text-sm font-semibold">— First-Time Buyer, Long Island City</div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardContent className="p-6">
+                <Quote className="h-8 w-8 text-primary mb-4" />
+                <p className="text-muted-foreground italic mb-4">
+                  "We moved from renting to owning in twelve weeks. The plan worked from day one."
+                </p>
+                <div className="text-sm font-semibold">— Renter to Buyer, Park Slope</div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardContent className="p-6">
+                <Quote className="h-8 w-8 text-primary mb-4" />
+                <p className="text-muted-foreground italic mb-4">
+                  "Weekly updates were clutch. We always knew next steps and deadlines."
+                </p>
+                <div className="text-sm font-semibold">— Buyer, Greenwich Village</div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardContent className="p-6">
+                <Quote className="h-8 w-8 text-primary mb-4" />
+                <p className="text-muted-foreground italic mb-4">
+                  "Milton protected our time, filtered out noise, and only showed real contenders."
+                </p>
+                <div className="text-sm font-semibold">— Buyer, Forest Hills</div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardContent className="p-6">
+                <Quote className="h-8 w-8 text-primary mb-4" />
+                <p className="text-muted-foreground italic mb-4">
+                  "Professional, calm, and effective. We would hire him again without hesitation."
+                </p>
+                <div className="text-sm font-semibold">— Seller, Harlem</div>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>

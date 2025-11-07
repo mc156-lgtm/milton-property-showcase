@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Link } from 'wouter';
-import { Camera, TrendingUp, DollarSign, Users, FileText, Key, Award, Target, Megaphone } from 'lucide-react';
+import { Camera, TrendingUp, DollarSign, Users, FileText, Key, Award, Target, Megaphone, Download } from 'lucide-react';
 
 export default function Sell() {
   return (
@@ -262,6 +262,12 @@ export default function Sell() {
                 <Button size="lg" variant="outline" className="border-gold text-gold hover:bg-gold/10">
                   Schedule Consultation
                 </Button>
+              </a>
+            </div>
+            <div className="mt-8">
+              <a href="/downloads/seller_prep_checklist.pdf" download className="inline-flex items-center gap-2 text-gold hover:text-gold/80 font-semibold">
+                <Download className="h-5 w-5" />
+                Download Free Seller Prep Checklist (PDF)
               </a>
             </div>
           </div>

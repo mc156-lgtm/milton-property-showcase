@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Link } from 'wouter';
-import { CheckCircle, Home, FileText, Search, DollarSign, Key, Users, TrendingUp, Award } from 'lucide-react';
+import { CheckCircle, Home, FileText, Search, DollarSign, Key, Users, TrendingUp, Award, Download } from 'lucide-react';
 import { APP_TITLE, getLoginUrl } from '@/const';
 
 export default function Buy() {
@@ -275,6 +275,12 @@ export default function Buy() {
                 <Button size="lg" variant="outline" className="border-gold text-gold hover:bg-gold/10">
                   Schedule Consultation
                 </Button>
+              </a>
+            </div>
+            <div className="mt-8">
+              <a href="/downloads/buyer_guide.pdf" download className="inline-flex items-center gap-2 text-gold hover:text-gold/80 font-semibold">
+                <Download className="h-5 w-5" />
+                Download Free NYC Buyer's Guide (PDF)
               </a>
             </div>
           </div>
