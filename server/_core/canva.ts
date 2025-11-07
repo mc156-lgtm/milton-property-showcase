@@ -151,42 +151,155 @@ export async function canvaApiRequest(
 /**
  * Get user profile
  */
-export async function getCanvaProfile(accessToken: string) {
-  return canvaApiRequest('/users/me/profile', accessToken);
+export async function getUserProfile(accessToken: string) {
+  const response = await fetch(`${CANVA_API_BASE}/users/me/profile`, {
+    headers: {
+      'Authorization': `Bearer ${accessToken}`,
+    },
+  });
+  
+  if (!response.ok) {
+    throw new Error(`Failed to get user profile: ${response.statusText}`);
+  }
+  
+  return response.json();
 }
 
 /**
- * Create design with autofill
+ * Upload an asset to Canva from a URL (async job-based)
+ */
+export async function uploadAssetFromUrl(
+  accessToken: string,
+  imageUrl: string,
+  fileName: string
+): Promise<{ id: string; url: string }> {
+  try {
+    console.log('[Canva] Starting asset upload job from URL:', imageUrl);
+
+    // Step 1: Create upload job from URL
+    const uploadResponse = await fetch(`${CANVA_API_BASE}/url-asset-uploads`, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${accessToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        url: imageUrl,
+        name: fileName,
+      }),
+    });
+
+    if (!uploadResponse.ok) {
+      const errorText = await uploadResponse.text();
+      throw new Error(`Failed to create upload job: ${uploadResponse.statusText} - ${errorText}`);
+    }
+
+    const uploadResult = await uploadResponse.json();
+    const jobId = uploadResult.job.id;
+    console.log('[Canva] Upload job created:', jobId);
+
+    // Step 2: Poll for job completion (max 30 seconds)
+    const maxAttempts = 15; // 15 attempts * 2 seconds = 30 seconds
+    for (let attempt = 0; attempt < maxAttempts; attempt++) {
+      // Wait 2 seconds between polls
+      await new Promise(resolve => setTimeout(resolve, 2000));
+
+      const statusResponse = await fetch(`${CANVA_API_BASE}/url-asset-uploads/${jobId}`, {
+        headers: {
+          'Authorization': `Bearer ${accessToken}`,
+        },
+      });
+
+      if (!statusResponse.ok) {
+        console.error('[Canva] Failed to check job status');
+        continue;
+      }
+
+      const statusResult = await statusResponse.json();
+      const status = statusResult.job.status;
+
+      if (status === 'success') {
+        console.log('[Canva] Asset uploaded successfully:', statusResult.job.asset.id);
+        return {
+          id: statusResult.job.asset.id,
+          url: statusResult.job.asset.thumbnail?.url || '',
+        };
+      } else if (status === 'failed') {
+        throw new Error(`Upload job failed: ${statusResult.job.error?.message || 'Unknown error'}`);
+      }
+
+      // Status is 'in_progress', continue polling
+      console.log(`[Canva] Upload job in progress (attempt ${attempt + 1}/${maxAttempts})`);
+    }
+
+    throw new Error('Upload job timed out after 30 seconds');
+  } catch (error) {
+    console.error('[Canva] Asset upload failed:', error);
+    throw error;
+  }
+}
+
+/**
+ * Create a new Canva design
+ */
+export async function createDesign(
+  accessToken: string,
+  title: string,
+  assetId?: string
+): Promise<{ id: string; editUrl: string; viewUrl: string }> {
+  try {
+    const body: any = {
+      design_type: {
+        type: 'preset',
+        name: 'presentation', // 16:9 format, good for property marketing
+      },
+      title,
+    };
+
+    // Add first image if provided
+    if (assetId) {
+      body.asset_id = assetId;
+    }
+
+    const response = await fetch(`${CANVA_API_BASE}/designs`, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${accessToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(body),
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      throw new Error(`Failed to create design: ${response.statusText} - ${errorText}`);
+    }
+
+    const data = await response.json();
+    return {
+      id: data.design.id,
+      editUrl: data.design.urls.edit_url,
+      viewUrl: data.design.urls.view_url,
+    };
+  } catch (error) {
+    console.error('[Canva] Design creation failed:', error);
+    throw error;
+  }
+}
+
+/**
+ * Create design with autofill (requires Autofill API access)
  */
 export async function createDesignWithAutofill(
   accessToken: string,
   templateId: string,
   data: Record<string, any>
 ) {
-  return canvaApiRequest('/designs', accessToken, {
+  return canvaApiRequest('/autofills', accessToken, {
     method: 'POST',
     body: JSON.stringify({
-      design_type: 'autofill',
-      asset_id: templateId,
+      brand_template_id: templateId,
       data,
-    }),
-  });
-}
-
-/**
- * Upload asset to Canva
- */
-export async function uploadAsset(
-  accessToken: string,
-  assetUrl: string,
-  name: string
-) {
-  return canvaApiRequest('/assets', accessToken, {
-    method: 'POST',
-    body: JSON.stringify({
-      type: 'image',
-      url: assetUrl,
-      name,
     }),
   });
 }

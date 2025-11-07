@@ -6,7 +6,8 @@ import { users, properties } from "../../drizzle/schema";
 import { 
   createDesignWithAutofill, 
   listBrandTemplates,
-  uploadAsset,
+  uploadAssetFromUrl,
+  createDesign,
   exportDesign,
   refreshAccessToken
 } from "../_core/canva";
@@ -78,26 +79,59 @@ export const canvaRouter = router({
       const property = propertyResult[0];
       const images = property.images ? JSON.parse(property.images) : [];
 
-      // For now, return a design URL that opens Canva's design creation page
-      // In a full implementation, you would:
-      // 1. Upload property images to Canva
-      // 2. Create a design with autofill API
-      // 3. Return the design ID and edit URL
+      // Upload property images to Canva (up to 5 images)
+      const imagesToUpload = images.slice(0, 5);
+      const uploadedAssets: Array<{ id: string; url: string }> = [];
 
-      // Generate Canva design URL (this opens Canva with ability to create new design)
-      const designUrl = `https://www.canva.com/create`;
+      for (let i = 0; i < imagesToUpload.length; i++) {
+        try {
+          // Convert relative paths to absolute URLs
+          let imageUrl = imagesToUpload[i];
+          if (imageUrl.startsWith('/')) {
+            // Relative path - convert to absolute HTTPS URL
+            // Canva requires HTTPS URLs for asset uploads
+            const baseUrl = process.env.NODE_ENV === 'production'
+              ? 'https://property-showcase.manus.space' // Update this after deployment
+              : 'https://3000-iwskmce9ljt065fj2sciy-34733604.manusvm.computer';
+            imageUrl = `${baseUrl}${imageUrl}`;
+          }
+
+          const asset = await uploadAssetFromUrl(
+            accessToken,
+            imageUrl,
+            `${property.address.replace(/[^a-zA-Z0-9]/g, '_')}_${i + 1}.jpg`
+          );
+          uploadedAssets.push(asset);
+        } catch (error) {
+          console.error(`Failed to upload image ${i + 1}:`, error);
+          // Continue with other images even if one fails
+        }
+      }
+
+      if (uploadedAssets.length === 0) {
+        throw new Error("Failed to upload any images to Canva");
+      }
+
+      // Create design with first image
+      const design = await createDesign(
+        accessToken,
+        `${property.address} - Marketing Material`,
+        uploadedAssets[0].id
+      );
 
       return {
         success: true,
-        designUrl,
+        designUrl: design.editUrl,
+        designId: design.id,
+        uploadedImages: uploadedAssets.length,
         property: {
           address: property.address,
           price: property.price,
           bedrooms: property.bedrooms,
           bathrooms: property.bathrooms,
-          images: images.slice(0, 5), // First 5 images
+          images: images.slice(0, 5),
         },
-        message: "Design creation initiated. You'll be redirected to Canva to create your marketing material.",
+        message: `Successfully uploaded ${uploadedAssets.length} image(s) and created design. Opening in Canva...`,
       };
     }),
 

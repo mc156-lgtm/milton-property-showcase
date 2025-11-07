@@ -48,11 +48,13 @@ export default function AdminCanvaCreate() {
   });
 
   const handlePropertySelect = async (propertyId: number) => {
+    console.log('[AdminCanvaCreate] handlePropertySelect called with propertyId:', propertyId);
     setSelectedProperty(propertyId);
     setCreatingDesign(true);
     setError(null);
 
     try {
+      console.log('[AdminCanvaCreate] Calling createDesignMutation...');
       const result = await createDesignMutation.mutateAsync({ propertyId });
       
       if (result.success && result.designUrl) {

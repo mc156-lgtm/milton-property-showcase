@@ -125,3 +125,27 @@
 - [x] Add loading states and error handling
 - [x] Open Canva in new tab for design editing
 - [x] Test complete property-to-design workflow with real property
+
+## Phase 13: Canva Integration - Phase 1 (Image Upload)
+- [x] Implement asset upload API endpoint using URL-based async jobs
+- [x] Fix Canva API endpoint (use /url-asset-uploads not /asset-uploads/url)
+- [x] Implement async job polling for upload completion (30 second timeout)
+- [x] Upload property images to Canva from URLs
+- [x] Create design API integration
+- [x] Add images to design programmatically
+- [x] Return design edit URL
+- [x] Fix image URL conversion (relative to absolute paths)
+- [x] Frontend integration with tRPC mutation
+- [x] Add loading states and user feedback
+- [x] Test image upload workflow with real property
+- [x] Add error handling for upload failures
+
+## Phase 14: Canva Integration - Phase 2 (Autofill API - After Approval)
+- [ ] Register for Autofill API access in Canva Developer Portal
+- [ ] Wait for Canva approval (typically 3-5 days)
+- [ ] Implement brand template listing endpoint
+- [ ] Build template selection UI
+- [ ] Implement autofill design creation
+- [ ] Map property data to template fields
+- [ ] Test with real Brand Template
+- [ ] Document template creation guide
