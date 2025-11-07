@@ -149,3 +149,18 @@
 - [ ] Map property data to template fields
 - [ ] Test with real Brand Template
 - [ ] Document template creation guide
+
+## Phase 15: Property Data Re-Import with Complete Field Mapping
+- [x] Read property field mapping document
+- [x] Create comprehensive import script with all CSV field mappings
+- [x] Map bedrooms, bathrooms, square feet, room count, year built, days on market
+- [x] Map amenities, features, transit stations, rental history
+- [x] Import 289 properties successfully from properties.json
+- [x] Images already stored locally (provided earlier)
+- [x] Update property listing views to display bedrooms/bathrooms/sqft
+- [x] Update property detail views with all new sections
+- [x] Add Property Details section (year built, days on market, room count)
+- [x] Add Nearby Transit section (stations, routes, distances)
+- [x] Add Rental History section (price history, status changes)
+- [x] Test complete data import and verify all fields populated
+- [x] Verified all sections display correctly on property detail pages

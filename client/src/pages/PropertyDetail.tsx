@@ -39,6 +39,8 @@ export default function PropertyDetail() {
   const images = property.images ? JSON.parse(property.images) : [];
   const amenities = property.amenities ? JSON.parse(property.amenities) : [];
   const features = property.features ? JSON.parse(property.features) : [];
+  const transitStations = property.transitStations ? JSON.parse(property.transitStations) : [];
+  const rentalHistory = property.rentalHistory ? JSON.parse(property.rentalHistory) : [];
 
   const nextImage = () => {
     setCurrentImageIndex((prev) => (prev + 1) % images.length);
@@ -179,6 +181,89 @@ export default function PropertyDetail() {
                         </ul>
                       </div>
                     )}
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
+            {/* Property Details */}
+            {(property.yearBuilt || property.daysOnMarket || property.roomCount) && (
+              <Card className="mb-6">
+                <CardContent className="p-6">
+                  <h2 className="font-serif text-2xl font-bold mb-4">Property Details</h2>
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                    {property.yearBuilt && (
+                      <div>
+                        <div className="text-sm text-muted-foreground mb-1">Year Built</div>
+                        <div className="font-semibold">{property.yearBuilt}</div>
+                      </div>
+                    )}
+                    {property.daysOnMarket && (
+                      <div>
+                        <div className="text-sm text-muted-foreground mb-1">Days on Market</div>
+                        <div className="font-semibold">{property.daysOnMarket} days</div>
+                      </div>
+                    )}
+                    {property.roomCount && (
+                      <div>
+                        <div className="text-sm text-muted-foreground mb-1">Total Rooms</div>
+                        <div className="font-semibold">{property.roomCount}</div>
+                      </div>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
+            {/* Transit Stations */}
+            {transitStations.length > 0 && (
+              <Card className="mb-6">
+                <CardContent className="p-6">
+                  <h2 className="font-serif text-2xl font-bold mb-4">Nearby Transit</h2>
+                  <div className="space-y-3">
+                    {transitStations.map((station: any, idx: number) => (
+                      <div key={idx} className="flex items-center justify-between border-b pb-3 last:border-0 last:pb-0">
+                        <div>
+                          <div className="font-semibold">{station.name}</div>
+                          <div className="text-sm text-muted-foreground">
+                            {station.distance} miles away
+                          </div>
+                        </div>
+                        <div className="flex gap-1">
+                          {station.routes && station.routes.map((route: string, rIdx: number) => (
+                            <Badge key={rIdx} variant="outline" className="font-mono">
+                              {route}
+                            </Badge>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
+            {/* Rental History */}
+            {rentalHistory.length > 0 && (
+              <Card className="mb-6">
+                <CardContent className="p-6">
+                  <h2 className="font-serif text-2xl font-bold mb-4">Rental History</h2>
+                  <div className="space-y-3">
+                    {rentalHistory.map((record: any, idx: number) => (
+                      <div key={idx} className="flex items-center justify-between border-b pb-3 last:border-0 last:pb-0">
+                        <div>
+                          <div className="font-semibold">${record.price?.toLocaleString()}/mo</div>
+                          <div className="text-sm text-muted-foreground">
+                            {record.date} • {record.status}
+                          </div>
+                        </div>
+                        {record.priceChange && (
+                          <Badge variant={record.priceChange > 0 ? "destructive" : "default"}>
+                            {record.priceChange > 0 ? '+' : ''}{record.priceChange}%
+                          </Badge>
+                        )}
+                      </div>
+                    ))}
                   </div>
                 </CardContent>
               </Card>
