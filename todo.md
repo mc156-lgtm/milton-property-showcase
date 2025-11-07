@@ -91,3 +91,11 @@
 - [x] Build Neighborhood detail pages with auto-populated properties
 - [x] Add market data and statistics to neighborhood pages
 - [x] Test neighborhood → property relationships
+
+## Phase 10: Blog System
+- [x] Add blog router procedures (list, getBySlug, create, update, delete)
+- [x] Build Blog listing page with categories and search
+- [x] Build Blog post detail page with SEO
+- [x] Build Admin blog management page (create/edit/delete)
+- [ ] Add featured blog posts section to homepage
+- [x] Create sample blog posts for demonstration (3 posts)

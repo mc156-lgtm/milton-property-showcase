@@ -2,7 +2,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Building2, Home, TrendingUp, Users } from "lucide-react";
+import { Building2, Home, TrendingUp, Users, FileText } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { getLoginUrl } from "@/const";
 
@@ -158,12 +158,12 @@ export default function Admin() {
             </CardContent>
           </Card>
 
-          <Card className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => setLocation('/admin/email-templates')}>
+          <Card className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => setLocation('/admin/blog')}>
             <CardContent className="p-6">
-              <Users className="h-12 w-12 text-primary mb-4" />
-              <h3 className="font-serif text-xl font-bold mb-2">Email Templates</h3>
+              <FileText className="h-12 w-12 text-primary mb-4" />
+              <h3 className="font-serif text-xl font-bold mb-2">Blog Management</h3>
               <p className="text-muted-foreground text-sm">
-                Create newsletters and marketing emails
+                Create and manage blog posts for SEO
               </p>
             </CardContent>
           </Card>

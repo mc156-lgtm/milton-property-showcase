@@ -276,11 +276,24 @@ export async function createNeighborhood(neighborhood: InsertNeighborhood) {
 }
 
 // Blog queries
-export async function getAllBlogPosts() {
+export async function getAllBlogPosts(filters?: { category?: string; search?: string }) {
   const db = await getDb();
   if (!db) return [];
 
-  return db.select().from(blogPosts).orderBy(desc(blogPosts.publishedAt));
+  let query = db.select().from(blogPosts);
+  
+  if (filters?.category) {
+    query = query.where(eq(blogPosts.category, filters.category)) as any;
+  }
+  
+  if (filters?.search) {
+    query = query.where(or(
+      like(blogPosts.title, `%${filters.search}%`),
+      like(blogPosts.content, `%${filters.search}%`)
+    )) as any;
+  }
+
+  return query.orderBy(desc(blogPosts.publishedAt));
 }
 
 export async function getBlogPostBySlug(slug: string) {
@@ -297,6 +310,22 @@ export async function createBlogPost(post: InsertBlogPost) {
 
   const result = await db.insert(blogPosts).values(post);
   return result;
+}
+
+export async function updateBlogPost(id: number, data: Partial<InsertBlogPost>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db.update(blogPosts).set(data).where(eq(blogPosts.id, id));
+  return { success: true };
+}
+
+export async function deleteBlogPost(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db.delete(blogPosts).where(eq(blogPosts.id, id));
+  return { success: true };
 }
 
 // Stats queries

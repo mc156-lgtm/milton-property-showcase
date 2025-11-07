@@ -173,14 +173,58 @@ export const appRouter = router({
 
   // Blog router
   blog: router({
-    list: publicProcedure.query(async () => {
-      return db.getAllBlogPosts();
+    list: publicProcedure
+      .input(z.object({
+        category: z.string().optional(),
+        search: z.string().optional(),
+      }).optional())
+      .query(async ({ input }) => {
+      return db.getAllBlogPosts(input);
     }),
 
     getBySlug: publicProcedure
       .input(z.string())
       .query(async ({ input }) => {
         return db.getBlogPostBySlug(input);
+      }),
+
+    create: adminProcedure
+      .input(z.object({
+        title: z.string(),
+        slug: z.string(),
+        excerpt: z.string().optional(),
+        content: z.string(),
+        category: z.string().optional(),
+        tags: z.string().optional(),
+        featuredImage: z.string().optional(),
+        publishedAt: z.date().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        return db.createBlogPost(input);
+      }),
+
+    update: adminProcedure
+      .input(z.object({
+        id: z.number(),
+        data: z.object({
+          title: z.string().optional(),
+          slug: z.string().optional(),
+          excerpt: z.string().optional(),
+          content: z.string().optional(),
+          category: z.string().optional(),
+          tags: z.string().optional(),
+          featuredImage: z.string().optional(),
+          publishedAt: z.date().optional(),
+        }),
+      }))
+      .mutation(async ({ input }) => {
+        return db.updateBlogPost(input.id, input.data);
+      }),
+
+    delete: adminProcedure
+      .input(z.number())
+      .mutation(async ({ input }) => {
+        return db.deleteBlogPost(input);
       }),
   }),
 
