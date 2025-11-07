@@ -93,13 +93,19 @@ export const neighborhoods = mysqlTable("neighborhoods", {
   name: varchar("name", { length: 100 }).notNull(),
   borough: varchar("borough", { length: 50 }),
   description: text("description"),
-  medianRent: int("medianRent"),
+  medianRent: varchar("medianRent", { length: 50 }), // e.g. "$2,815"
+  medianSalePrice: varchar("medianSalePrice", { length: 50 }), // e.g. "$520K"
+  pricePerSqFt: varchar("pricePerSqFt", { length: 50 }), // e.g. "$658"
+  yoyGrowth: varchar("yoyGrowth", { length: 50 }), // e.g. "+33.3%"
+  features: text("features"), // JSON with transit, parks, walkScore, etc.
   demographics: text("demographics"), // JSON
   schools: text("schools"), // JSON array
   restaurants: text("restaurants"), // JSON array
   transit: text("transit"), // JSON array
   parks: text("parks"), // JSON array
   images: text("images"), // JSON array
+  seoTitle: varchar("seoTitle", { length: 255 }),
+  seoDescription: text("seoDescription"),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });

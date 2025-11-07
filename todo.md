@@ -82,3 +82,12 @@
 - [x] Add affiliation logos to footer (Equal Housing, Realtor, REBNY)
 - [x] Build AI content generator admin page
 - [ ] Test AI description generation
+
+## Phase 9: Neighborhood System & Historical Data
+- [x] Mark all 338 imported properties as rented (historical data)
+- [x] Import neighborhood profiles data (29 neighborhoods)
+- [x] Link properties to neighborhoods in database
+- [x] Build Neighborhoods listing page
+- [x] Build Neighborhood detail pages with auto-populated properties
+- [x] Add market data and statistics to neighborhood pages
+- [x] Test neighborhood → property relationships

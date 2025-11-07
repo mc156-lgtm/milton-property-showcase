@@ -12,6 +12,8 @@ import Contact from "./pages/Contact";
 import Admin from "./pages/Admin";
 import AdminProperties from "./pages/AdminProperties";
 import AdminAIContent from "./pages/AdminAIContent";
+import Neighborhoods from "./pages/Neighborhoods";
+import NeighborhoodDetail from "./pages/NeighborhoodDetail";
 import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
 
@@ -29,6 +31,8 @@ function Router() {
           <Route path={"/admin"} component={Admin} />
           <Route path={"/admin/properties"} component={AdminProperties} />
           <Route path={"/admin/ai-content"} component={AdminAIContent} />
+          <Route path={"/neighborhoods"} component={Neighborhoods} />
+          <Route path={"/neighborhoods/:slug"} component={NeighborhoodDetail} />
           <Route path={"/404"} component={NotFound} />
           <Route component={NotFound} />
         </Switch>
