@@ -184,3 +184,12 @@
 - [x] Auto-fit bounds to show all properties on map
 - [x] Test map functionality - all features working perfectly
 - [x] Geocoded all 289 properties with latitude/longitude coordinates
+
+## Phase 18: Fix Google Maps and Property Slug Errors
+- [x] Fix PropertyDetail page to validate slug before querying (prevents empty string errors)
+- [x] Fix Properties.tsx template literal syntax error in InfoWindow content
+- [x] Restart dev server to clear cached Vite errors
+- [ ] Investigate property slug mismatch for "31 Park Terrace West #D9" (address has # symbol)
+- [ ] Fix Google Maps API being loaded multiple times on page (needs verification)
+- [ ] Test complete workflow in browser
+- [ ] Save checkpoint with fixes

@@ -222,17 +222,19 @@ export default function Properties() {
 
                     // Add click listener to show info window
                     marker.addListener('click', () => {
+                      const infoContent = [
+                        '<div style="padding: 8px; max-width: 200px;">',
+                        `<h3 style="font-weight: bold; margin-bottom: 4px;">${property.address}</h3>`,
+                        `<p style="color: #b8860b; font-weight: bold; margin-bottom: 4px;">$${property.price?.toLocaleString()}/mo</p>`,
+                        '<p style="font-size: 14px; color: #666;">',
+                        `${property.bedrooms || '0'} Bed • ${property.bathrooms || '0'} Bath`,
+                        '</p>',
+                        `<a href="/properties/${property.slug}" style="color: #b8860b; text-decoration: underline; font-size: 14px;">View Details →</a>`,
+                        '</div>'
+                      ].join('');
+                      
                       const infoWindow = new google.maps.InfoWindow({
-                        content: `
-                          <div style="padding: 8px; max-width: 200px;">
-                            <h3 style="font-weight: bold; margin-bottom: 4px;">${property.address}</h3>
-                            <p style="color: #b8860b; font-weight: bold; margin-bottom: 4px;">$${property.price?.toLocaleString()}/mo</p>
-                            <p style="font-size: 14px; color: #666;">
-                              ${property.bedrooms || '0'} Bed • ${property.bathrooms || '0'} Bath
-                            </p>
-                            <a href="/properties/${property.slug}" style="color: #b8860b; text-decoration: underline; font-size: 14px;">View Details →</a>
-                          </div>
-                        `
+                        content: infoContent
                       });
                       infoWindow.open(map, marker);
                     });

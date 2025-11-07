@@ -11,8 +11,25 @@ import { MapView } from "@/components/Map";
 
 export default function PropertyDetail() {
   const [, params] = useRoute("/properties/:slug");
-  const slug = params?.slug || "";
+  const slug = params?.slug;
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  // If no slug is provided, show error immediately without making a query
+  if (!slug) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <h1 className="text-2xl font-bold mb-4">Property Not Found</h1>
+          <p className="text-muted-foreground mb-4">
+            Invalid property URL.
+          </p>
+          <Link href="/properties">
+            <Button>Back to Properties</Button>
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   const { data: property, isLoading, error } = trpc.properties.getBySlug.useQuery(slug);
 
