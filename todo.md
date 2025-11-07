@@ -164,3 +164,10 @@
 - [x] Add Rental History section (price history, status changes)
 - [x] Test complete data import and verify all fields populated
 - [x] Verified all sections display correctly on property detail pages
+
+## Phase 16: Fix tRPC Query Errors
+- [x] Fix properties.getBySlug to throw NOT_FOUND error instead of returning undefined
+- [x] Update PropertyDetail page to handle 404 errors gracefully
+- [x] Add error message and back button to 404 state
+- [x] Test with non-existent property slug
+- [x] Verified error handling works correctly

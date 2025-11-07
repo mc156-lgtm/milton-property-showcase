@@ -13,7 +13,7 @@ export default function PropertyDetail() {
   const slug = params?.slug || "";
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
-  const { data: property, isLoading } = trpc.properties.getBySlug.useQuery(slug);
+  const { data: property, isLoading, error } = trpc.properties.getBySlug.useQuery(slug);
 
   if (isLoading) {
     return (
@@ -23,11 +23,14 @@ export default function PropertyDetail() {
     );
   }
 
-  if (!property) {
+  if (error || !property) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <h1 className="text-2xl font-bold mb-4">Property Not Found</h1>
+          <p className="text-muted-foreground mb-4">
+            The property you're looking for doesn't exist or has been removed.
+          </p>
           <Link href="/properties">
             <Button>Back to Properties</Button>
           </Link>
