@@ -9,13 +9,24 @@ export default function About() {
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-background via-muted to-background py-16">
         <div className="container">
-          <div className="max-w-3xl mx-auto text-center">
-            <h1 className="font-serif text-4xl md:text-5xl font-bold text-foreground mb-6">
-              About {AGENT_INFO.name}
-            </h1>
-            <p className="text-xl text-muted-foreground mb-8">
-              Your trusted NYC real estate partner with 25+ years of experience helping clients find their perfect home
-            </p>
+          <div className="max-w-4xl mx-auto">
+            <div className="flex flex-col md:flex-row items-center gap-8">
+              <div className="flex-shrink-0">
+                <img 
+                  src="/milton-headshot.jpg" 
+                  alt="Milton Coste" 
+                  className="w-48 h-48 md:w-64 md:h-64 rounded-full object-cover shadow-xl border-4 border-primary/20"
+                />
+              </div>
+              <div className="flex-1 text-center md:text-left">
+                <h1 className="font-serif text-4xl md:text-5xl font-bold text-foreground mb-6">
+                  About {AGENT_INFO.name}
+                </h1>
+                <p className="text-xl text-muted-foreground mb-8">
+                  Your trusted NYC real estate partner with 25+ years of experience helping clients find their perfect home
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>

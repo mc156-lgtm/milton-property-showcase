@@ -88,11 +88,21 @@ export default function Footer() {
                 <Twitter className="h-5 w-5" />
               </a>
             </div>
-            <div className="mt-6">
+            <div className="mt-6 flex gap-4 items-center">
               <img 
-                src="https://www.hud.gov/sites/dfiles/Main/images/eho_logo_large.png" 
+                src="/equal-housing.png" 
                 alt="Equal Housing Opportunity" 
-                className="h-12"
+                className="h-12 w-auto"
+              />
+              <img 
+                src="/realtor-logo.jpg" 
+                alt="Realtor" 
+                className="h-12 w-auto"
+              />
+              <img 
+                src="/rebny-logo.png" 
+                alt="REBNY" 
+                className="h-12 w-auto"
               />
             </div>
           </div>
