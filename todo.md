@@ -99,3 +99,18 @@
 - [x] Build Admin blog management page (create/edit/delete)
 - [ ] Add featured blog posts section to homepage
 - [x] Create sample blog posts for demonstration (3 posts)
+
+## Phase 11: Canva Integration for Marketing Materials
+- [x] Create OAuth 2.0 authentication flow with PKCE
+- [x] Build Canva API client wrapper
+- [x] Create backend endpoints for Canva operations (/auth, /callback, /status, /disconnect)
+- [x] Build admin interface for connecting Canva account
+- [x] Fix environment variable configuration (CANVA_CLIENT_SECRET)
+- [x] Implement HTTPS redirect URI handling
+- [x] Add Canva integration card to admin dashboard
+- [x] Test OAuth flow (successfully redirects to Canva authorization)
+- [ ] Create property-to-design automation (autofill API)
+- [ ] Add template selection interface
+- [ ] Implement design creation with property data
+- [ ] Add design export functionality
+- [ ] Test complete workflow with real property

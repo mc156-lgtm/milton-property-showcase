@@ -17,6 +17,7 @@ import NeighborhoodDetail from "./pages/NeighborhoodDetail";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import AdminBlog from "./pages/AdminBlog";
+import AdminCanva from "./pages/AdminCanva";
 import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
 
@@ -39,6 +40,7 @@ function Router() {
           <Route path={"/blog"} component={Blog} />
           <Route path={"/blog/:slug"} component={BlogPost} />
           <Route path={"/admin/blog"} component={AdminBlog} />
+          <Route path={"/admin/canva"} component={AdminCanva} />
           <Route path={"/404"} component={NotFound} />
           <Route component={NotFound} />
         </Switch>

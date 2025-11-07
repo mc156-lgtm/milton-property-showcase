@@ -13,6 +13,10 @@ export const users = mysqlTable("users", {
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
   lastSignedIn: timestamp("lastSignedIn").defaultNow().notNull(),
+  // Canva OAuth tokens
+  canvaAccessToken: text("canvaAccessToken"),
+  canvaRefreshToken: text("canvaRefreshToken"),
+  canvaTokenExpiry: timestamp("canvaTokenExpiry"),
 });
 
 export type User = typeof users.$inferSelect;
