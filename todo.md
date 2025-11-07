@@ -171,3 +171,16 @@
 - [x] Add error message and back button to 404 state
 - [x] Test with non-existent property slug
 - [x] Verified error handling works correctly
+
+## Phase 17: Google Maps Integration
+- [x] Add map to property detail page showing property location
+- [x] Display nearby transit stations on map with markers
+- [x] Add nearby places search (restaurants, parks, schools, grocery stores)
+- [x] Verified map loads with property marker, transit stations, and POI
+- [x] Create map view component for properties listing page
+- [x] Add toggle between grid view and map view (Grid/Map buttons)
+- [x] Implement interactive property markers with info windows
+- [x] Add automatic marker clustering for 289 properties
+- [x] Auto-fit bounds to show all properties on map
+- [x] Test map functionality - all features working perfectly
+- [x] Geocoded all 289 properties with latitude/longitude coordinates

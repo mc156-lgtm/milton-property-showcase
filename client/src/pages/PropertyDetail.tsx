@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { AGENT_INFO } from "@/const";
 import { Bed, Bath, Maximize, MapPin, Phone, Mail, Calendar, ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "wouter";
+import { MapView } from "@/components/Map";
 
 export default function PropertyDetail() {
   const [, params] = useRoute("/properties/:slug");
@@ -242,6 +243,81 @@ export default function PropertyDetail() {
                       </div>
                     ))}
                   </div>
+                </CardContent>
+              </Card>
+            )}
+
+            {/* Location Map */}
+            {property.latitude && property.longitude && (
+              <Card className="mb-6">
+                <CardContent className="p-6">
+                  <h2 className="font-serif text-2xl font-bold mb-4">Location</h2>
+                  <MapView
+                    className="h-[400px] rounded-lg"
+                    initialCenter={{
+                      lat: parseFloat(property.latitude),
+                      lng: parseFloat(property.longitude)
+                    }}
+                    initialZoom={16}
+                    onMapReady={(map) => {
+                      // Add property marker
+                      new google.maps.marker.AdvancedMarkerElement({
+                        map,
+                        position: {
+                          lat: parseFloat(property.latitude!),
+                          lng: parseFloat(property.longitude!)
+                        },
+                        title: property.address
+                      });
+
+                      // Add transit station markers
+                      if (transitStations.length > 0) {
+                        transitStations.forEach((station: any) => {
+                          if (station.latitude && station.longitude) {
+                            new google.maps.marker.AdvancedMarkerElement({
+                              map,
+                              position: {
+                                lat: parseFloat(station.latitude),
+                                lng: parseFloat(station.longitude)
+                              },
+                              title: `${station.name} - ${station.routes?.join(', ')}`
+                            });
+                          }
+                        });
+                      }
+
+                      // Search for nearby places
+                      const service = new google.maps.places.PlacesService(map);
+                      const location = new google.maps.LatLng(
+                        parseFloat(property.latitude!),
+                        parseFloat(property.longitude!)
+                      );
+
+                      // Find nearby restaurants, parks, and grocery stores
+                      ['restaurant', 'park', 'supermarket', 'cafe'].forEach(type => {
+                        service.nearbySearch(
+                          {
+                            location,
+                            radius: 500, // 500 meters
+                            type: type
+                          } as any,
+                          (results, status) => {
+                            if (status === google.maps.places.PlacesServiceStatus.OK && results) {
+                              results.slice(0, 3).forEach(place => {
+                                if (place.geometry?.location) {
+                                  new google.maps.marker.AdvancedMarkerElement({
+                                    map,
+                                    position: place.geometry.location,
+                                    title: place.name
+                                  });
+                                }
+                              });
+                            }
+                          }
+                        );
+                      });
+                    }}
+                  />
                 </CardContent>
               </Card>
             )}

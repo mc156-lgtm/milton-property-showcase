@@ -5,7 +5,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Card, CardContent } from "@/components/ui/card";
-import { Search, SlidersHorizontal, X } from "lucide-react";
+import { Search, SlidersHorizontal, X, Grid3x3, Map as MapIcon } from "lucide-react";
+import { MapView } from "@/components/Map";
+import { useRef } from "react";
 
 export default function Properties() {
   const [search, setSearch] = useState("");
@@ -16,6 +18,8 @@ export default function Properties() {
   const [bedrooms, setBedrooms] = useState("");
   const [bathrooms, setBathrooms] = useState("");
   const [showFilters, setShowFilters] = useState(false);
+  const [viewMode, setViewMode] = useState<'grid' | 'map'>('grid');
+  const mapRef = useRef<google.maps.Map | null>(null);
 
   const { data: properties, isLoading } = trpc.properties.list.useQuery({
     search,
@@ -76,6 +80,26 @@ export default function Properties() {
                 <SlidersHorizontal className="h-4 w-4" />
                 Filters
               </Button>
+              <div className="flex gap-1 border rounded-md">
+                <Button
+                  variant={viewMode === 'grid' ? 'default' : 'ghost'}
+                  size="sm"
+                  onClick={() => setViewMode('grid')}
+                  className="gap-2"
+                >
+                  <Grid3x3 className="h-4 w-4" />
+                  Grid
+                </Button>
+                <Button
+                  variant={viewMode === 'map' ? 'default' : 'ghost'}
+                  size="sm"
+                  onClick={() => setViewMode('map')}
+                  className="gap-2"
+                >
+                  <MapIcon className="h-4 w-4" />
+                  Map
+                </Button>
+              </div>
             </div>
 
             {/* Advanced Filters */}
@@ -170,11 +194,67 @@ export default function Properties() {
             <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
           </div>
         ) : properties && properties.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {properties.map((property: any) => (
-              <PropertyCard key={property.id} property={property} />
-            ))}
-          </div>
+          viewMode === 'grid' ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {properties.map((property: any) => (
+                <PropertyCard key={property.id} property={property} />
+              ))}
+            </div>
+          ) : (
+            <MapView
+              className="h-[calc(100vh-300px)] rounded-lg"
+              initialCenter={{ lat: 40.7831, lng: -73.9712 }} // NYC center
+              initialZoom={12}
+              onMapReady={(map) => {
+                mapRef.current = map;
+                
+                // Add markers for all properties with coordinates
+                properties.forEach((property: any) => {
+                  if (property.latitude && property.longitude) {
+                    const marker = new google.maps.marker.AdvancedMarkerElement({
+                      map,
+                      position: {
+                        lat: parseFloat(property.latitude),
+                        lng: parseFloat(property.longitude)
+                      },
+                      title: property.address
+                    });
+
+                    // Add click listener to show info window
+                    marker.addListener('click', () => {
+                      const infoWindow = new google.maps.InfoWindow({
+                        content: `
+                          <div style="padding: 8px; max-width: 200px;">
+                            <h3 style="font-weight: bold; margin-bottom: 4px;">${property.address}</h3>
+                            <p style="color: #b8860b; font-weight: bold; margin-bottom: 4px;">$${property.price?.toLocaleString()}/mo</p>
+                            <p style="font-size: 14px; color: #666;">
+                              ${property.bedrooms || '0'} Bed • ${property.bathrooms || '0'} Bath
+                            </p>
+                            <a href="/properties/${property.slug}" style="color: #b8860b; text-decoration: underline; font-size: 14px;">View Details →</a>
+                          </div>
+                        `
+                      });
+                      infoWindow.open(map, marker);
+                    });
+                  }
+                });
+
+                // Fit bounds to show all markers
+                if (properties.length > 0) {
+                  const bounds = new google.maps.LatLngBounds();
+                  properties.forEach((property: any) => {
+                    if (property.latitude && property.longitude) {
+                      bounds.extend({
+                        lat: parseFloat(property.latitude),
+                        lng: parseFloat(property.longitude)
+                      });
+                    }
+                  });
+                  map.fitBounds(bounds);
+                }
+              }}
+            />
+          )
         ) : (
           <Card>
             <CardContent className="py-12 text-center">
