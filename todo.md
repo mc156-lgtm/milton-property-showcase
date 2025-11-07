@@ -209,3 +209,202 @@
 - [x] Add house icon markers for properties on listing map view
 - [x] Test marker visibility and styling in browser (HMR updated successfully)
 - [x] Save checkpoint with improvements
+
+## Phase 20: Core Pages - Buy, Sell, Rent (Blueprint Section 1)
+- [ ] Build Buy page with process overview, NYC-specific steps, lender pre-approval CTA
+- [ ] Add buyer guide download to Buy page
+- [ ] Add FAQs section to Buy page
+- [ ] Build Sell page with pricing strategy and marketing plan
+- [ ] Add "What's my home worth" form to Sell page
+- [ ] Add seller testimonials section
+- [ ] Build Rent page with application steps and required docs
+- [ ] Add fair housing link and renter tips to Rent page
+- [ ] Add renters-to-buyers conversion CTA
+- [ ] Build Open Houses page with calendar list view
+- [ ] Add map view to Open Houses page
+- [ ] Add RSVP form and "add to calendar" functionality
+- [ ] Build Testimonials page with reviews and quote cards
+- [ ] Add star ratings and headshots to testimonials
+
+## Phase 21: Lead Capture & Conversion System (Blueprint Section 2)
+- [ ] Add above-the-fold CTAs: "Book a call", "Get pre-approved", "See it in person"
+- [ ] Implement sticky mobile call button (click-to-call)
+- [ ] Create Follow Up Boss integration for form submissions
+- [ ] Add hidden fields to forms (source, campaign, UTM parameters)
+- [ ] Implement auto-tagging and Smart Lists in FUB
+- [ ] Build saved search functionality with property alerts
+- [ ] Create downloadable buyer guide PDF
+- [ ] Create seller prep checklist PDF
+- [ ] Create NYC condo and co-op cheat sheets
+- [ ] Implement exit intent modals (subtle, mobile-friendly)
+- [ ] Add scroll intent triggers for lead capture
+
+## Phase 22: IDX Broker Integration (Blueprint Sections 5 & 7.1)
+- [ ] Set up IDX Broker account and API credentials
+- [ ] Build IDX wrapper template for custom styling
+- [ ] Create custom results page for IDX listings
+- [ ] Create custom detail pages for IDX properties
+- [ ] Add IDX embed blocks to neighborhood pages
+- [ ] Build open house calendar with IDX data
+- [ ] Implement saved search functionality
+- [ ] Connect IDX alerts to Follow Up Boss via email parser
+- [ ] Add IDX disclaimer and compliance text
+- [ ] Test IDX detail pages and open houses display
+
+## Phase 23: Enhanced Listing Features (Blueprint Section 3)
+- [ ] Add "Schedule Showing" button to property detail pages
+- [ ] Implement "Ask a Question" form on listings
+- [ ] Add social media share buttons (Facebook, Twitter, LinkedIn, Email)
+- [ ] Build "Save Property" / "Favorite" functionality with localStorage
+- [ ] Integrate Matterport for 3D virtual tours
+- [ ] Add YouTube video embed support for property tours
+- [ ] Build floor plan upload and display system
+- [ ] Create PDF feature sheet generator for properties
+- [ ] Add structured data (Product schema) for listings
+- [ ] Implement OneKey MLS and RLS source lines on custom listings
+
+## Phase 24: Follow Up Boss CRM Integration (Blueprint Section 7.2)
+- [ ] Install Follow Up Boss tracking pixel
+- [ ] Configure form posts to FUB API
+- [ ] Set up action plans to trigger on form submit
+- [ ] Create custom fields for UTM parameters
+- [ ] Build Smart Lists for lead segmentation
+- [ ] Test lead routing and auto-tagging
+- [ ] Set up stage progression automation
+- [ ] Configure Slack notifications for hot leads
+
+## Phase 25: Email Marketing System (Blueprint Section 7.4)
+- [ ] Set up SendGrid account and authenticate domain
+- [ ] Configure SPF, DKIM, and DMARC records
+- [ ] Set up branded links for email tracking
+- [ ] Create separate subdomain for marketing emails
+- [ ] Build email newsletter templates
+- [ ] Create drip campaign sequences
+- [ ] Set up property alert emails
+- [ ] Test email deliverability and spam scores
+
+## Phase 26: Analytics & Tracking (Blueprint Sections 7.6 & 9)
+- [ ] Install Google Analytics 4 (GA4)
+- [ ] Set up GA4 events: form submit, call click, Calendly booked
+- [ ] Add GA4 events: saved search, share listing, property view
+- [ ] Install Meta (Facebook) pixel for conversion tracking
+- [ ] Install LinkedIn Insight Tag
+- [ ] Set up Hotjar or Microsoft Clarity for heatmaps
+- [ ] Configure UTM parameters on all CTA links
+- [ ] Build weekly analytics dashboard
+- [ ] Track traffic, leads, showings, conversions
+- [ ] Set up conversion goals and funnels
+
+## Phase 27: Marketing Automation (Blueprint Section 7.7)
+- [ ] Set up n8n or Zapier account
+- [ ] Build lead routing workflows
+- [ ] Create tag hygiene automation
+- [ ] Set up Slack notifications for hot leads
+- [ ] Build automated follow-up sequences
+- [ ] Create lead scoring system
+- [ ] Implement auto-assignment rules
+- [ ] Test all automation workflows
+
+## Phase 28: AMcards Integration (Blueprint Section 7.5)
+- [ ] Set up AMcards account
+- [ ] Configure post-close touch campaigns
+- [ ] Set up birthday card automation
+- [ ] Set up home anniversary card queues
+- [ ] Create custom card templates
+- [ ] Test card sending workflow
+
+## Phase 29: SEO & Content System (Blueprint Section 5)
+- [ ] Add structured data: Organization schema
+- [ ] Add structured data: LocalBusiness schema
+- [ ] Add structured data: RealEstateAgent schema
+- [ ] Add structured data: VideoObject for property videos
+- [ ] Optimize images: Convert to WebP format
+- [ ] Implement lazy loading for images
+- [ ] Add proper canonical tags
+- [ ] Improve internal linking structure
+- [ ] Add unique meta descriptions to all pages
+- [ ] Add Open Graph tags for social sharing
+- [ ] Build blog with market update content
+- [ ] Write "How to buy a co-op in NYC" guide
+- [ ] Write "How HDFC works" guide
+- [ ] Write "FARE Act impacts" article
+- [ ] Create case studies from past transactions
+- [ ] Embed Google Business Profile on Contact page
+- [ ] Add driving directions widget
+- [ ] Ensure NAP (Name, Address, Phone) consistency
+
+## Phase 30: Reusable Components (Blueprint Section 10)
+- [ ] Build hero component with search and CTA
+- [ ] Enhance listing grid card with video/3D tags
+- [ ] Create testimonial slider with star ratings
+- [ ] Build neighborhood stat tiles (median price, DOM, inventory)
+- [ ] Create CTA sections for buyer/seller/landlord
+- [ ] Build renters-to-buyers conversion component
+- [ ] Create social proof badges component
+- [ ] Build trust indicators component
+
+## Phase 31: Off-Market & Special Cases (Blueprint Section 11)
+- [ ] Create private listing page template
+- [ ] Add compliance text for exclusive listings
+- [ ] Build new development building pages
+- [ ] Create unit stack pages for new developments
+- [ ] Add availability table for new developments
+- [ ] Implement non-jurisdiction listing labels
+- [ ] Add data source attribution
+
+## Phase 32: Performance & UX Optimization (Blueprint Section 8)
+- [ ] Optimize Core Web Vitals (target sub 2.5s LCP)
+- [ ] Reduce JavaScript bundle size
+- [ ] Implement code splitting
+- [ ] Build simple mega menu navigation
+- [ ] Make search prominent on mobile
+- [ ] Improve accessibility: alt text on all images
+- [ ] Add focus states for keyboard navigation
+- [ ] Verify color contrast ratios
+- [ ] Add ARIA labels where needed
+- [ ] Display trust badges prominently
+- [ ] Add recent transactions section
+- [ ] Add media logos if available
+
+## Phase 33: Security & Housekeeping (Blueprint Section 12)
+- [ ] Enable HSTS (HTTP Strict Transport Security)
+- [ ] Set up automated backups for media
+- [ ] Set up automated database backups
+- [ ] Create XML sitemap
+- [ ] Configure robots.txt
+- [ ] Build enhanced 404 page with search
+- [ ] Implement rate limiting on forms
+- [ ] Add CAPTCHA to prevent spam
+- [ ] Set up security headers
+- [ ] Configure CSP (Content Security Policy)
+
+## Phase 34: Launch Preparation (Blueprint Section 14)
+- [ ] Connect custom domain
+- [ ] Configure SSL certificate
+- [ ] Set up www and non-www redirects
+- [ ] Test IDX wrapper on all pages
+- [ ] Verify open house display
+- [ ] Test all forms with Follow Up Boss
+- [ ] Confirm tags and lead stages in FUB
+- [ ] Embed Calendly on all key pages
+- [ ] Test Calendly booking flow
+- [ ] Verify SendGrid authentication (SPF, DKIM, DMARC)
+- [ ] Test branded links
+- [ ] Add all compliance logos to footer
+- [ ] Add required disclaimers to custom pages
+- [ ] Wire all GA4 events
+- [ ] Test Meta pixel conversions
+- [ ] Submit XML sitemap to Google
+- [ ] Test Core Web Vitals on mobile
+- [ ] Fix any LCP or CLS issues
+- [ ] Final mobile responsiveness check
+- [ ] Final accessibility audit
+
+## Phase 35: Import ChatGPT Content - Buy/Sell/Rent Pages
+- [x] Create Buy page component with ChatGPT content
+- [x] Create Sell page component with ChatGPT content
+- [x] Create Rent page component with ChatGPT content
+- [x] Add routes to App.tsx
+- [x] Add navigation links to header
+- [x] Test all three pages (TypeScript shows no errors)
+- [x] Save checkpoint

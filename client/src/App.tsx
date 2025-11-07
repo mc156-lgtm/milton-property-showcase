@@ -19,6 +19,9 @@ import BlogPost from "./pages/BlogPost";
 import AdminBlog from "./pages/AdminBlog";
 import AdminCanva from "./pages/AdminCanva";
 import AdminCanvaCreate from "./pages/AdminCanvaCreate";
+import Buy from "./pages/Buy";
+import Sell from "./pages/Sell";
+import Rent from "./pages/Rent";
 import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
 
@@ -31,6 +34,9 @@ function Router() {
           <Route path={"/"} component={Home} />
           <Route path={"/properties"} component={Properties} />
           <Route path={"/properties/:slug"} component={PropertyDetail} />
+          <Route path={"/buy"} component={Buy} />
+          <Route path={"/sell"} component={Sell} />
+          <Route path={"/rent"} component={Rent} />
           <Route path={"/about"} component={About} />
           <Route path={"/contact"} component={Contact} />
           <Route path={"/admin"} component={Admin} />

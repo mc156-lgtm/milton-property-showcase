@@ -9,6 +9,9 @@ export default function Navigation() {
 
   const navLinks = [
     { href: "/", label: "Home" },
+    { href: "/buy", label: "Buy" },
+    { href: "/sell", label: "Sell" },
+    { href: "/rent", label: "Rent" },
     { href: "/properties", label: "Properties" },
     { href: "/neighborhoods", label: "Neighborhoods" },
     { href: "/about", label: "About" },
