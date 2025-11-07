@@ -1,28 +1,326 @@
+import { z } from "zod";
 import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
-import { publicProcedure, router } from "./_core/trpc";
+import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
+import { TRPCError } from "@trpc/server";
+import * as db from "./db";
+import { invokeLLM } from "./_core/llm";
+import { AGENT_BRANDING } from "../shared/agent-branding";
+
+// Admin-only procedure
+const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
+  if (ctx.user.role !== 'admin') {
+    throw new TRPCError({ code: 'FORBIDDEN', message: 'Admin access required' });
+  }
+  return next({ ctx });
+});
 
 export const appRouter = router({
-    // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
   system: systemRouter,
+  
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),
     logout: publicProcedure.mutation(({ ctx }) => {
       const cookieOptions = getSessionCookieOptions(ctx.req);
       ctx.res.clearCookie(COOKIE_NAME, { ...cookieOptions, maxAge: -1 });
-      return {
-        success: true,
-      } as const;
+      return { success: true } as const;
     }),
   }),
 
-  // TODO: add feature routers here, e.g.
-  // todo: router({
-  //   list: protectedProcedure.query(({ ctx }) =>
-  //     db.getUserTodos(ctx.user.id)
-  //   ),
-  // }),
+  // Properties router
+  properties: router({
+    list: publicProcedure
+      .input(z.object({
+        search: z.string().optional(),
+        neighborhood: z.string().optional(),
+        borough: z.string().optional(),
+        minPrice: z.number().optional(),
+        maxPrice: z.number().optional(),
+        bedrooms: z.string().optional(),
+        bathrooms: z.string().optional(),
+        propertyType: z.string().optional(),
+        availableOnly: z.boolean().optional(),
+      }).optional())
+      .query(async ({ input }) => {
+        return db.getAllProperties(input);
+      }),
+
+    getById: publicProcedure
+      .input(z.number())
+      .query(async ({ input }) => {
+        return db.getPropertyById(input);
+      }),
+
+    getBySlug: publicProcedure
+      .input(z.string())
+      .query(async ({ input }) => {
+        return db.getPropertyBySlug(input);
+      }),
+
+    getFeatured: publicProcedure
+      .input(z.number().optional())
+      .query(async ({ input }) => {
+        return db.getFeaturedProperties(input);
+      }),
+
+    create: adminProcedure
+      .input(z.object({
+        slug: z.string(),
+        address: z.string(),
+        buildingAddress: z.string().optional(),
+        unit: z.string().optional(),
+        neighborhood: z.string().optional(),
+        borough: z.string().optional(),
+        zipcode: z.string().optional(),
+        latitude: z.string().optional(),
+        longitude: z.string().optional(),
+        price: z.number(),
+        bedrooms: z.string().optional(),
+        bathrooms: z.string().optional(),
+        squareFeet: z.number().optional(),
+        rented: z.number().optional(),
+        status: z.string().optional(),
+        listingType: z.string().optional(),
+        propertyType: z.string().optional(),
+        featured: z.number().optional(),
+        images: z.string().optional(),
+        localImages: z.string().optional(),
+        localImage: z.string().optional(),
+        videoUrl: z.string().optional(),
+        matterportUrl: z.string().optional(),
+        hasVirtualTour: z.number().optional(),
+        description: z.string().optional(),
+        amenities: z.string().optional(),
+        features: z.string().optional(),
+        transitStations: z.string().optional(),
+        rentalHistory: z.string().optional(),
+        nearbyPlaces: z.string().optional(),
+        roomCount: z.string().optional(),
+        daysOnMarket: z.number().optional(),
+        yearBuilt: z.number().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        return db.createProperty(input);
+      }),
+
+    update: adminProcedure
+      .input(z.object({
+        id: z.number(),
+        data: z.object({
+          slug: z.string().optional(),
+          address: z.string().optional(),
+          price: z.number().optional(),
+          description: z.string().optional(),
+          featured: z.number().optional(),
+          rented: z.number().optional(),
+        }).passthrough(),
+      }))
+      .mutation(async ({ input }) => {
+        await db.updateProperty(input.id, input.data);
+        return { success: true };
+      }),
+
+    delete: adminProcedure
+      .input(z.number())
+      .mutation(async ({ input }) => {
+        await db.deleteProperty(input);
+        return { success: true };
+      }),
+
+    stats: publicProcedure.query(async () => {
+      return db.getPropertyStats();
+    }),
+  }),
+
+  // Buildings router
+  buildings: router({
+    list: publicProcedure.query(async () => {
+      return db.getAllBuildings();
+    }),
+
+    getBySlug: publicProcedure
+      .input(z.string())
+      .query(async ({ input }) => {
+        return db.getBuildingBySlug(input);
+      }),
+
+    getProperties: publicProcedure
+      .input(z.string())
+      .query(async ({ input }) => {
+        return db.getPropertiesByBuilding(input);
+      }),
+  }),
+
+  // Neighborhoods router
+  neighborhoods: router({
+    list: publicProcedure.query(async () => {
+      return db.getAllNeighborhoods();
+    }),
+
+    getBySlug: publicProcedure
+      .input(z.string())
+      .query(async ({ input }) => {
+        return db.getNeighborhoodBySlug(input);
+      }),
+
+    getProperties: publicProcedure
+      .input(z.string())
+      .query(async ({ input }) => {
+        return db.getPropertiesByNeighborhood(input);
+      }),
+  }),
+
+  // Blog router
+  blog: router({
+    list: publicProcedure.query(async () => {
+      return db.getAllBlogPosts();
+    }),
+
+    getBySlug: publicProcedure
+      .input(z.string())
+      .query(async ({ input }) => {
+        return db.getBlogPostBySlug(input);
+      }),
+  }),
+
+  // AI content generation router
+  ai: router({
+    generateDescription: adminProcedure
+      .input(z.object({
+        address: z.string(),
+        neighborhood: z.string(),
+        bedrooms: z.string(),
+        bathrooms: z.string(),
+        price: z.number(),
+        squareFeet: z.number().optional(),
+        amenities: z.array(z.string()).optional(),
+        features: z.array(z.string()).optional(),
+      }))
+      .mutation(async ({ input }) => {
+        const amenitiesList = input.amenities?.join(", ") || "N/A";
+        const featuresList = input.features?.join(", ") || "N/A";
+        
+        const prompt = `Generate a compelling, SEO-optimized property description for a NYC rental listing.
+
+Property Details:
+- Address: ${input.address}
+- Neighborhood: ${input.neighborhood}
+- Bedrooms: ${input.bedrooms}
+- Bathrooms: ${input.bathrooms}
+- Price: $${input.price}/month
+- Square Feet: ${input.squareFeet || "N/A"}
+- Amenities: ${amenitiesList}
+- Features: ${featuresList}
+
+Agent Information:
+- Name: ${AGENT_BRANDING.name}
+- Title: ${AGENT_BRANDING.title}
+- Company: ${AGENT_BRANDING.company}
+- Phone: ${AGENT_BRANDING.phone}
+- Email: ${AGENT_BRANDING.email}
+
+Write a professional, engaging description (200-300 words) that highlights the property's best features, neighborhood benefits, and includes a call-to-action to contact ${AGENT_BRANDING.name} for a showing. Include contact information at the end.`;
+
+        const response = await invokeLLM({
+          messages: [
+            { role: "system", content: "You are a professional real estate copywriter specializing in NYC rentals." },
+            { role: "user", content: prompt }
+          ],
+        });
+
+        return {
+          description: response.choices[0].message.content || "",
+        };
+      }),
+
+    generateSocialMedia: adminProcedure
+      .input(z.object({
+        platform: z.enum(["instagram", "facebook", "linkedin"]),
+        address: z.string(),
+        neighborhood: z.string(),
+        bedrooms: z.string(),
+        bathrooms: z.string(),
+        price: z.number(),
+        amenities: z.array(z.string()).optional(),
+      }))
+      .mutation(async ({ input }) => {
+        const amenitiesList = input.amenities?.join(", ") || "N/A";
+        
+        let platformInstructions = "";
+        if (input.platform === "instagram") {
+          platformInstructions = "Create an engaging Instagram caption with emojis and 30 relevant hashtags. Keep it concise and visually appealing.";
+        } else if (input.platform === "facebook") {
+          platformInstructions = "Create a detailed Facebook post with neighborhood information and property highlights. Include a call-to-action.";
+        } else if (input.platform === "linkedin") {
+          platformInstructions = "Create a professional LinkedIn post with market analysis and investment perspective. Keep it business-focused.";
+        }
+
+        const prompt = `${platformInstructions}
+
+Property Details:
+- Address: ${input.address}
+- Neighborhood: ${input.neighborhood}
+- Bedrooms: ${input.bedrooms}
+- Bathrooms: ${input.bathrooms}
+- Price: $${input.price}/month
+- Amenities: ${amenitiesList}
+
+Agent Information:
+- Name: ${AGENT_BRANDING.name}
+- Company: ${AGENT_BRANDING.company}
+- Phone: ${AGENT_BRANDING.phone}
+- Email: ${AGENT_BRANDING.email}
+- Instagram: ${AGENT_BRANDING.social.instagram}
+
+Include agent contact information and branding at the end.`;
+
+        const response = await invokeLLM({
+          messages: [
+            { role: "system", content: "You are a social media marketing expert for real estate." },
+            { role: "user", content: prompt }
+          ],
+        });
+
+        return {
+          content: response.choices[0].message.content || "",
+        };
+      }),
+
+    generateHashtags: adminProcedure
+      .input(z.object({
+        neighborhood: z.string(),
+        propertyType: z.string().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        const prompt = `Generate 30 relevant Instagram hashtags for a NYC rental property in ${input.neighborhood}. Include neighborhood-specific, NYC real estate, and general rental hashtags. Format as a space-separated list.`;
+
+        const response = await invokeLLM({
+          messages: [
+            { role: "system", content: "You are a social media hashtag expert." },
+            { role: "user", content: prompt }
+          ],
+        });
+
+        return {
+          hashtags: response.choices[0].message.content || "",
+        };
+      }),
+  }),
+
+  // Mortgage rates (mock data for now)
+  mortgage: router({
+    getRates: publicProcedure.query(async () => {
+      // In production, this would call a real mortgage rates API
+      return {
+        thirtyYear: 6.89,
+        fifteenYear: 6.15,
+        fha: 6.45,
+        va: 6.25,
+        lastUpdated: new Date().toISOString(),
+      };
+    }),
+  }),
 });
 
 export type AppRouter = typeof appRouter;

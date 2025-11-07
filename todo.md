@@ -1,0 +1,74 @@
+# Property Showcase Website - TODO
+
+## Phase 1: Database Schema & Setup
+- [x] Create properties table with all fields
+- [x] Create buildings table
+- [x] Create neighborhoods table
+- [x] Create blog posts table
+- [x] Push database schema
+
+## Phase 2: Backend API & Integrations
+- [x] Setup agent branding configuration
+- [x] Create property CRUD procedures
+- [ ] Create IDX Broker integration
+- [x] Create OpenAI content generation procedures
+- [ ] Create email template generation
+- [x] Create mortgage rates API integration
+- [x] Setup admin authentication middleware
+
+## Phase 3: Images & Assets
+- [x] Extract property images from tar.gz (2393 images)
+- [x] Copy images to public folder
+- [ ] Update image paths in database
+
+## Phase 4: Frontend Pages - Public
+- [x] Home page with hero and featured properties
+- [x] Properties listing page with filters
+- [x] Property detail page
+- [ ] Buildings listing page
+- [ ] Building detail page
+- [ ] Neighborhoods listing page
+- [ ] Neighborhood detail page
+- [ ] Map page with property markers
+- [ ] Virtual tours page
+- [ ] Videos page
+- [ ] Blog listing page
+- [ ] Blog post detail page
+- [x] About page
+- [x] Contact page with Calendly
+- [ ] Buy page
+- [ ] Sell page
+- [ ] Broker fees page
+
+## Phase 4: Frontend Components
+- [ ] Navigation with compliance links
+- [ ] Footer with social media and affiliations
+- [ ] Property card component
+- [ ] Property filters component
+- [ ] Property map component
+- [ ] Social media cards
+- [ ] Compliance modals
+
+## Phase 5: Admin System
+- [ ] Admin dashboard with stats
+- [ ] Admin properties management
+- [ ] AI content generator page
+- [ ] Email newsletter template generator
+- [ ] IDX sync interface
+
+## Phase 6: Data Import & Testing
+- [x] Import sample properties (3 featured properties added)
+- [ ] Import neighborhood data
+- [ ] Import building data
+- [ ] Test all public pages
+- [ ] Test admin functionality
+- [ ] Test AI content generation
+- [ ] Test IDX sync
+- [ ] Mobile responsiveness check
+
+## Phase 7: Final Polish
+- [ ] Add RENTED banners to properties
+- [ ] Optimize images
+- [ ] SEO meta tags
+- [ ] Accessibility improvements
+- [ ] Create checkpoint for deployment

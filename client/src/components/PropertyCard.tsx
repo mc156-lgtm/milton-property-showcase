@@ -1,0 +1,93 @@
+import { Link } from "wouter";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Bed, Bath, Maximize, MapPin } from "lucide-react";
+
+interface PropertyCardProps {
+  property: {
+    id: number;
+    slug: string;
+    address: string;
+    neighborhood?: string | null;
+    borough?: string | null;
+    price: number;
+    bedrooms?: string | null;
+    bathrooms?: string | null;
+    squareFeet?: number | null;
+    images?: string | null;
+    rented: number;
+    featured: number;
+  };
+}
+
+export default function PropertyCard({ property }: PropertyCardProps) {
+  const images = property.images ? JSON.parse(property.images) : [];
+  const imageUrl = images[0] || "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800";
+
+  return (
+    <Link href={`/properties/${property.slug}`}>
+      <Card className="overflow-hidden hover:shadow-lg transition-shadow cursor-pointer group">
+        <div className="relative aspect-[4/3] overflow-hidden">
+          <img
+            src={imageUrl}
+            alt={property.address}
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+          />
+          {property.rented === 1 && (
+            <div className="absolute top-0 right-0 bg-primary text-primary-foreground px-4 py-2 font-bold transform rotate-12 translate-x-8 translate-y-4">
+              RENTED
+            </div>
+          )}
+          {property.featured === 1 && (
+            <Badge className="absolute top-4 left-4 bg-accent text-accent-foreground">
+              Featured
+            </Badge>
+          )}
+        </div>
+        <CardContent className="p-4">
+          <div className="mb-2">
+            <h3 className="font-serif text-lg font-bold text-foreground mb-1">
+              {property.address}
+            </h3>
+            {(property.neighborhood || property.borough) && (
+              <div className="flex items-center gap-1 text-sm text-muted-foreground">
+                <MapPin className="h-3 w-3" />
+                <span>
+                  {[property.neighborhood, property.borough].filter(Boolean).join(", ")}
+                </span>
+              </div>
+            )}
+          </div>
+
+          <div className="flex items-center justify-between mb-3">
+            <div className="text-2xl font-bold text-primary">
+              ${property.price.toLocaleString()}
+              <span className="text-sm text-muted-foreground font-normal">/mo</span>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-4 text-sm text-muted-foreground">
+            {property.bedrooms && (
+              <div className="flex items-center gap-1">
+                <Bed className="h-4 w-4" />
+                <span>{property.bedrooms} Bed</span>
+              </div>
+            )}
+            {property.bathrooms && (
+              <div className="flex items-center gap-1">
+                <Bath className="h-4 w-4" />
+                <span>{property.bathrooms} Bath</span>
+              </div>
+            )}
+            {property.squareFeet && (
+              <div className="flex items-center gap-1">
+                <Maximize className="h-4 w-4" />
+                <span>{property.squareFeet} sqft</span>
+              </div>
+            )}
+          </div>
+        </CardContent>
+      </Card>
+    </Link>
+  );
+}
