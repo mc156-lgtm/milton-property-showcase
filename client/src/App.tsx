@@ -9,6 +9,8 @@ import Properties from "./pages/Properties";
 import PropertyDetail from "./pages/PropertyDetail";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
+import Admin from "./pages/Admin";
+import AdminProperties from "./pages/AdminProperties";
 import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
 
@@ -23,6 +25,8 @@ function Router() {
           <Route path={"/properties/:slug"} component={PropertyDetail} />
           <Route path={"/about"} component={About} />
           <Route path={"/contact"} component={Contact} />
+          <Route path={"/admin"} component={Admin} />
+          <Route path={"/admin/properties"} component={AdminProperties} />
           <Route path={"/404"} component={NotFound} />
           <Route component={NotFound} />
         </Switch>
