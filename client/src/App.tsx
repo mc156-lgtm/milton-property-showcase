@@ -1,7 +1,7 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
-import { Route, Switch } from "wouter";
+import { Route, Switch, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
@@ -25,8 +25,17 @@ import Rent from "./pages/Rent";
 import FAREAct from "./pages/FAREAct";
 import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
+import { trackPageView } from "./lib/analytics";
+import { useEffect } from "react";
 
 function Router() {
+  const [location] = useLocation();
+  
+  // Track page views on route changes
+  useEffect(() => {
+    trackPageView(location);
+  }, [location]);
+  
   return (
     <div className="flex flex-col min-h-screen">
       <Navigation />

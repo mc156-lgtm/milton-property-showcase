@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Link } from 'wouter';
 import { Camera, TrendingUp, DollarSign, Users, FileText, Key, Award, Target, Megaphone, Download } from 'lucide-react';
+import { trackEvent } from '@/lib/analytics';
 
 export default function Sell() {
   return (
@@ -18,12 +19,21 @@ export default function Sell() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/contact">
-                <Button size="lg" className="bg-gold hover:bg-gold/90 text-white">
+                <Button 
+                  size="lg" 
+                  className="bg-gold hover:bg-gold/90 text-white"
+                  onClick={() => trackEvent('contact_click', { source: 'sell_hero' })}
+                >
                   Get Free Market Analysis
                 </Button>
               </Link>
               <a href="https://calendly.com/mcoste" target="_blank" rel="noopener noreferrer">
-                <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
+                <Button 
+                  size="lg" 
+                  variant="outline" 
+                  className="border-white text-white hover:bg-white/10"
+                  onClick={() => trackEvent('calendly_click', { source: 'sell_hero' })}
+                >
                   Schedule Consultation
                 </Button>
               </a>
@@ -254,18 +264,32 @@ export default function Sell() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/contact">
-                <Button size="lg" className="bg-gold hover:bg-gold/90 text-white">
+                <Button 
+                  size="lg" 
+                  className="bg-gold hover:bg-gold/90 text-white"
+                  onClick={() => trackEvent('contact_click', { source: 'sell_cta' })}
+                >
                   Get Free Market Analysis
                 </Button>
               </Link>
               <a href="https://calendly.com/mcoste" target="_blank" rel="noopener noreferrer">
-                <Button size="lg" variant="outline" className="border-gold text-gold hover:bg-gold/10">
+                <Button 
+                  size="lg" 
+                  variant="outline" 
+                  className="border-gold text-gold hover:bg-gold/10"
+                  onClick={() => trackEvent('calendly_click', { source: 'sell_cta' })}
+                >
                   Schedule Consultation
                 </Button>
               </a>
             </div>
             <div className="mt-8">
-              <a href="/downloads/seller_prep_checklist.pdf" download className="inline-flex items-center gap-2 text-gold hover:text-gold/80 font-semibold">
+              <a 
+                href="/downloads/seller_prep_checklist.pdf" 
+                download 
+                className="inline-flex items-center gap-2 text-gold hover:text-gold/80 font-semibold"
+                onClick={() => trackEvent('pdf_download', { file: 'seller_prep_checklist', source: 'sell_page' })}
+              >
                 <Download className="h-5 w-5" />
                 Download Free Seller Prep Checklist (PDF)
               </a>

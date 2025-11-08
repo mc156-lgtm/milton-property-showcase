@@ -3,6 +3,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Link } from 'wouter';
 import { CheckCircle, Home, FileText, Search, DollarSign, Key, Users, TrendingUp, Award, Download } from 'lucide-react';
 import { APP_TITLE, getLoginUrl } from '@/const';
+import { trackEvent } from '@/lib/analytics';
 
 export default function Buy() {
   return (
@@ -19,7 +20,11 @@ export default function Buy() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/contact">
-                <Button size="lg" className="bg-gold hover:bg-gold/90 text-white">
+                <Button 
+                  size="lg" 
+                  className="bg-gold hover:bg-gold/90 text-white"
+                  onClick={() => trackEvent('contact_click', { source: 'buy_hero' })}
+                >
                   Schedule Consultation
                 </Button>
               </Link>
@@ -267,18 +272,32 @@ export default function Buy() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/contact">
-                <Button size="lg" className="bg-gold hover:bg-gold/90 text-white">
+                <Button 
+                  size="lg" 
+                  className="bg-gold hover:bg-gold/90 text-white"
+                  onClick={() => trackEvent('contact_click', { source: 'buy_cta' })}
+                >
                   Get Started Today
                 </Button>
               </Link>
               <a href="https://calendly.com/mcoste" target="_blank" rel="noopener noreferrer">
-                <Button size="lg" variant="outline" className="border-gold text-gold hover:bg-gold/10">
+                <Button 
+                  size="lg" 
+                  variant="outline" 
+                  className="border-gold text-gold hover:bg-gold/10"
+                  onClick={() => trackEvent('calendly_click', { source: 'buy_cta' })}
+                >
                   Schedule Consultation
                 </Button>
               </a>
             </div>
             <div className="mt-8">
-              <a href="/downloads/buyer_guide.pdf" download className="inline-flex items-center gap-2 text-gold hover:text-gold/80 font-semibold">
+              <a 
+                href="/downloads/buyer_guide.pdf" 
+                download 
+                className="inline-flex items-center gap-2 text-gold hover:text-gold/80 font-semibold"
+                onClick={() => trackEvent('pdf_download', { file: 'buyer_guide', source: 'buy_page' })}
+              >
                 <Download className="h-5 w-5" />
                 Download Free NYC Buyer's Guide (PDF)
               </a>

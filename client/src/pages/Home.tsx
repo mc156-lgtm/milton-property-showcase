@@ -4,6 +4,7 @@ import { AGENT_INFO } from "@/const";
 import PropertyCard from "@/components/PropertyCard";
 import { ArrowRight, Building2, MapPin, Award } from "lucide-react";
 import { Link } from "wouter";
+import { trackEvent } from "@/lib/analytics";
 
 export default function Home() {
   const { data: featuredProperties, isLoading } = trpc.properties.getFeatured.useQuery(6);
@@ -24,13 +25,21 @@ export default function Home() {
             </p>
             <div className="flex flex-wrap gap-4">
               <Link href="/properties">
-                <Button size="lg" className="bg-primary text-primary-foreground">
+                <Button 
+                  size="lg" 
+                  className="bg-primary text-primary-foreground"
+                  onClick={() => trackEvent('properties_click', { source: 'home_hero' })}
+                >
                   View All Properties
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
               </Link>
               <a href={AGENT_INFO.calendlyUrl} target="_blank" rel="noopener noreferrer">
-                <Button size="lg" variant="outline">
+                <Button 
+                  size="lg" 
+                  variant="outline"
+                  onClick={() => trackEvent('calendly_click', { source: 'home_hero' })}
+                >
                   Schedule Consultation
                 </Button>
               </a>

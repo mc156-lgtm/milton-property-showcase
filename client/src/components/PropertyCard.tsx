@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Bed, Bath, Maximize, MapPin } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 interface PropertyCardProps {
   property: {
@@ -24,8 +25,18 @@ export default function PropertyCard({ property }: PropertyCardProps) {
   const images = property.images ? JSON.parse(property.images) : [];
   const imageUrl = images[0] || "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800";
 
+  const handleClick = () => {
+    trackEvent('property_click', {
+      property_id: property.id,
+      property_address: property.address,
+      property_price: property.price,
+      property_neighborhood: property.neighborhood || 'unknown',
+      property_borough: property.borough || 'unknown',
+    });
+  };
+
   return (
-    <Link href={`/properties/${property.slug}`}>
+    <Link href={`/properties/${property.slug}`} onClick={handleClick}>
       <Card className="overflow-hidden hover:shadow-lg transition-shadow cursor-pointer group">
         <div className="relative aspect-[4/3] overflow-hidden">
           <img

@@ -8,6 +8,8 @@ import { AGENT_INFO } from "@/const";
 import { Bed, Bath, Maximize, MapPin, Phone, Mail, Calendar, ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "wouter";
 import { MapView } from "@/components/Map";
+import { trackEvent } from "@/lib/analytics";
+import { useEffect } from "react";
 
 export default function PropertyDetail() {
   const [, params] = useRoute("/properties/:slug");
@@ -62,6 +64,19 @@ export default function PropertyDetail() {
   const features = property.features ? JSON.parse(property.features) : [];
   const transitStations = property.transitStations ? JSON.parse(property.transitStations) : [];
   const rentalHistory = property.rentalHistory ? JSON.parse(property.rentalHistory) : [];
+
+  // Track property view
+  useEffect(() => {
+    if (property) {
+      trackEvent('property_view', {
+        property_id: property.id,
+        property_address: property.address,
+        property_price: property.price,
+        property_neighborhood: property.neighborhood || 'unknown',
+        property_borough: property.borough || 'unknown',
+      });
+    }
+  }, [property]);
 
   const nextImage = () => {
     setCurrentImageIndex((prev) => (prev + 1) % images.length);
@@ -443,21 +458,47 @@ export default function PropertyDetail() {
                 </div>
 
                 <div className="space-y-3">
-                  <a href={`tel:${AGENT_INFO.phone}`} className="block">
+                  <a 
+                    href={`tel:${AGENT_INFO.phone}`} 
+                    className="block"
+                    onClick={() => trackEvent('phone_click', { 
+                      source: 'property_detail', 
+                      property_id: property.id,
+                      property_address: property.address 
+                    })}
+                  >
                     <Button className="w-full gap-2" variant="default">
                       <Phone className="h-4 w-4" />
                       Call {AGENT_INFO.phone}
                     </Button>
                   </a>
 
-                  <a href={`mailto:${AGENT_INFO.email}?subject=Inquiry about ${property.address}`} className="block">
+                  <a 
+                    href={`mailto:${AGENT_INFO.email}?subject=Inquiry about ${property.address}`} 
+                    className="block"
+                    onClick={() => trackEvent('email_click', { 
+                      source: 'property_detail', 
+                      property_id: property.id,
+                      property_address: property.address 
+                    })}
+                  >
                     <Button className="w-full gap-2" variant="outline">
                       <Mail className="h-4 w-4" />
                       Email Agent
                     </Button>
                   </a>
 
-                  <a href={AGENT_INFO.calendlyUrl} target="_blank" rel="noopener noreferrer" className="block">
+                  <a 
+                    href={AGENT_INFO.calendlyUrl} 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="block"
+                    onClick={() => trackEvent('calendly_click', { 
+                      source: 'property_detail', 
+                      property_id: property.id,
+                      property_address: property.address 
+                    })}
+                  >
                     <Button className="w-full gap-2" variant="outline">
                       <Calendar className="h-4 w-4" />
                       Schedule Showing
@@ -469,6 +510,11 @@ export default function PropertyDetail() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="block"
+                    onClick={() => trackEvent('whatsapp_click', { 
+                      source: 'property_detail', 
+                      property_id: property.id,
+                      property_address: property.address 
+                    })}
                   >
                     <Button className="w-full gap-2" variant="outline">
                       WhatsApp

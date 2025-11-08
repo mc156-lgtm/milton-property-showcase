@@ -455,3 +455,21 @@
 - [x] Create COMPLIANCE-AUDIT-REPORT.md summary
 - [x] Create COMPLIANCE-CHECKLIST.md for ongoing use
 - [x] Save checkpoint with compliance fixes
+
+## Phase 40: Google Analytics 4 Implementation
+- [x] Create GA4 tracking utility with gtag.js integration
+- [x] Add GA4 Measurement ID to environment variables (VITE_GA4_MEASUREMENT_ID)
+- [x] Implement page view tracking on all routes
+- [x] Add conversion tracking for PDF downloads (buyer guide, seller checklist)
+- [x] Add conversion tracking for phone number clicks
+- [x] Add conversion tracking for email clicks
+- [x] Add conversion tracking for Calendly booking button clicks
+- [x] Add conversion tracking for "Schedule Consultation" buttons
+- [x] Add conversion tracking for "View Properties" clicks
+- [x] Add conversion tracking for property detail page views
+- [x] Add conversion tracking for contact form submissions
+- [x] Add conversion tracking for property card clicks
+- [x] Add conversion tracking for WhatsApp clicks
+- [ ] Test all tracking events in GA4 debug mode (user will test after adding Measurement ID)
+- [x] Document GA4 setup instructions for user (GA4-SETUP-INSTRUCTIONS.md)
+- [ ] Save checkpoint with GA4 tracking

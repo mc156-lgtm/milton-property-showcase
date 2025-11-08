@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Link } from 'wouter';
 import { FileCheck, Shield, Lightbulb, TrendingUp, CheckCircle, Home } from 'lucide-react';
+import { trackEvent } from '@/lib/analytics';
 
 export default function Rent() {
   return (
@@ -18,12 +19,21 @@ export default function Rent() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/properties">
-                <Button size="lg" className="bg-gold hover:bg-gold/90 text-white">
+                <Button 
+                  size="lg" 
+                  className="bg-gold hover:bg-gold/90 text-white"
+                  onClick={() => trackEvent('properties_click', { source: 'rent_hero' })}
+                >
                   View Available Rentals
                 </Button>
               </Link>
               <Link href="/contact">
-                <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
+                <Button 
+                  size="lg" 
+                  variant="outline" 
+                  className="border-white text-white hover:bg-white/10"
+                  onClick={() => trackEvent('contact_click', { source: 'rent_hero' })}
+                >
                   Get Help Finding a Rental
                 </Button>
               </Link>
@@ -274,7 +284,10 @@ export default function Rent() {
                 </p>
                 <div className="text-center">
                   <Link href="/buy">
-                    <Button className="bg-gold hover:bg-gold/90 text-white">
+                    <Button 
+                      className="bg-gold hover:bg-gold/90 text-white"
+                      onClick={() => trackEvent('buy_page_click', { source: 'rent_to_buy_section' })}
+                    >
                       Explore Buying Options
                     </Button>
                   </Link>
@@ -296,12 +309,21 @@ export default function Rent() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/contact">
-                <Button size="lg" className="bg-gold hover:bg-gold/90 text-white">
+                <Button 
+                  size="lg" 
+                  className="bg-gold hover:bg-gold/90 text-white"
+                  onClick={() => trackEvent('contact_click', { source: 'rent_cta' })}
+                >
                   Start Your Search
                 </Button>
               </Link>
               <a href="https://calendly.com/mcoste" target="_blank" rel="noopener noreferrer">
-                <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
+                <Button 
+                  size="lg" 
+                  variant="outline" 
+                  className="border-white text-white hover:bg-white/10"
+                  onClick={() => trackEvent('calendly_click', { source: 'rent_cta' })}
+                >
                   Schedule Consultation
                 </Button>
               </a>

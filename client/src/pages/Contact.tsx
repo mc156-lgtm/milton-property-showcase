@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { AGENT_INFO } from "@/const";
 import { Phone, Mail, MapPin, Clock, Instagram, Facebook, Linkedin, Youtube } from "lucide-react";
 import { toast } from "sonner";
+import { trackEvent } from "@/lib/analytics";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -19,6 +20,13 @@ export default function Contact() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+
+    // Track form submission
+    trackEvent('contact_form_submit', {
+      name: formData.name,
+      email: formData.email,
+      has_phone: !!formData.phone,
+    });
 
     // Simulate form submission
     setTimeout(() => {
@@ -130,7 +138,11 @@ export default function Contact() {
                       <Phone className="h-5 w-5 text-primary mt-1" />
                       <div>
                         <div className="font-medium">Phone</div>
-                        <a href={`tel:${AGENT_INFO.phone}`} className="text-muted-foreground hover:text-primary">
+                        <a 
+                          href={`tel:${AGENT_INFO.phone}`} 
+                          className="text-muted-foreground hover:text-primary"
+                          onClick={() => trackEvent('phone_click', { source: 'contact_page' })}
+                        >
                           {AGENT_INFO.phone}
                         </a>
                       </div>
@@ -198,7 +210,13 @@ export default function Contact() {
                   <p className="text-sm text-muted-foreground mb-4">
                     Book a convenient time to view properties or discuss your needs.
                   </p>
-                  <a href={AGENT_INFO.calendlyUrl} target="_blank" rel="noopener noreferrer" className="block">
+                  <a 
+                    href={AGENT_INFO.calendlyUrl} 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="block"
+                    onClick={() => trackEvent('calendly_click', { source: 'contact_sidebar' })}
+                  >
                     <Button className="w-full">
                       View Calendar
                     </Button>
