@@ -15,6 +15,8 @@ export default function Navigation() {
     { href: "/market-data", label: "Market Data" },
     { href: "/sell", label: "Sell" },
     { href: "/rent", label: "Rent" },
+    { href: "/rental-requirements", label: "Rental Guide" },
+    { href: "/transit-guide", label: "Transit Guide" },
     { href: "/properties", label: "Properties" },
     { href: "/neighborhoods", label: "Neighborhoods" },
     { href: "/about", label: "About" },

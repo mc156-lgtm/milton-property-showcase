@@ -561,4 +561,37 @@
 - [x] Verify navigation links work correctly (all pages accessible from nav menu)
 - [x] Test Closing Costs Calculator functionality ($1.5M condo = $56,000 costs)
 - [x] Verify Market Data page displays key insights and borough tables
+- [x] Save final checkpoint with all Gemini content pages complete (a4bb616c)
+
+## Phase 48: Build Rental Requirements Guide
+- [x] Read and analyze cleaned Topic 5 content (Rental Requirements)
+- [x] Create /rental-requirements page component
+- [x] Add income requirements (40x rule, guarantor 80-100x)
+- [x] Add credit score requirements (700+ minimum)
+- [x] Add required documents checklist (5 categories)
+- [x] Add application fees and legal limits ($20 max, 1 month security deposit)
+- [x] Add FARE Act implications for renters (broker fee shift)
+- [x] Add application timeline and process
+- [x] Add NYC renter rights and protections
+- [x] Add GA4 tracking for page views and CTA clicks
+- [x] Add route to App.tsx and navigation menu (Rental Guide)
+- [ ] Test page and verify all sections display correctly
+
+## Phase 49: Build Transit & Commute Guide
+- [x] Read and analyze cleaned Topic 7 content (Transit & Commute)
+- [x] Create /transit-guide page component
+- [x] Add key transit insights (55% car-free, fastest commutes, transit premium)
+- [x] Add Top 10 easiest commutes to Midtown ranking table
+- [x] Add Manhattan transit details table (8 neighborhoods)
+- [x] Add Brooklyn transit details table (10 neighborhoods)
+- [x] Add Queens transit details table (10 neighborhoods)
+- [x] Add walkability and car-free living section
+- [x] Add location value premium example (Hunters Point vs Sunnyside)
+- [x] Add GA4 tracking for page views and CTA clicks
+- [x] Add route to App.tsx and navigation menu (Transit Guide)
+- [ ] Test page and verify all sections display correctly
+
+## Phase 50: Final Testing and Checkpoint
+- [ ] Test both new pages
+- [ ] Verify navigation links work correctly
 - [ ] Save final checkpoint with all Gemini content pages complete
