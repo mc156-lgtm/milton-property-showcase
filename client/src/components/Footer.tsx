@@ -65,6 +65,11 @@ export default function Footer() {
                   NYC Renter's Rights
                 </a>
               </li>
+              <li>
+                <a href="/fare-act" className="hover:text-primary">
+                  FARE Act (Broker Fees)
+                </a>
+              </li>
             </ul>
           </div>
 

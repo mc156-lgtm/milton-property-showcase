@@ -22,6 +22,7 @@ import AdminCanvaCreate from "./pages/AdminCanvaCreate";
 import Buy from "./pages/Buy";
 import Sell from "./pages/Sell";
 import Rent from "./pages/Rent";
+import FAREAct from "./pages/FAREAct";
 import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
 
@@ -37,6 +38,7 @@ function Router() {
           <Route path={"/buy"} component={Buy} />
           <Route path={"/sell"} component={Sell} />
           <Route path={"/rent"} component={Rent} />
+          <Route path={"/fare-act"} component={FAREAct} />
           <Route path={"/about"} component={About} />
           <Route path={"/contact"} component={Contact} />
           <Route path={"/admin"} component={Admin} />

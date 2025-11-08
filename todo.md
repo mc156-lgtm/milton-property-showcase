@@ -419,3 +419,21 @@
 - [x] Save property description templates to templates/ folder
 - [x] Test all imports in browser (TypeScript: No errors, LSP: No errors)
 - [x] Save checkpoint
+
+## Phase 37: Test Video Generation for Active MLS Listings
+- [ ] Search for images of 715 West 189th St #24 on Zillow/StreetEasy
+- [ ] Search for images of 34-20 83rd St #2D on Zillow/StreetEasy
+- [ ] Search for images of 15 Fort Washington Ave #3A on Zillow/StreetEasy
+- [ ] Set up Google Gemini Veo 3.1 API integration
+- [ ] Generate test video for one property
+- [ ] Review video quality and constraints (aspect ratio, no hallucinations)
+- [ ] Show results to user for approval
+
+## Phase 38: FARE Act & Legal Compliance Integration
+- [x] Extract key information from FARE Act FAQs PDF
+- [x] Create FARE Act information page with official content
+- [x] Copy all legal compliance PDFs to downloads folder (6 PDFs)
+- [x] Add FARE Act route to App.tsx
+- [x] Update Footer with FARE Act link
+- [ ] Test FARE Act page and downloads in browser
+- [ ] Save checkpoint
