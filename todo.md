@@ -512,3 +512,17 @@
 - [x] Verify neighborhood pages display all sections correctly
 - [x] Tested Upper West Side page - all sections render perfectly
 - [ ] Save checkpoint with neighborhood content imported
+
+## Phase 43: Build Co-op vs Condo Comparison Guide
+- [x] Read and analyze cleaned Topic 2 content
+- [x] Create /coop-vs-condo page component
+- [x] Build side-by-side comparison cards (Co-op vs Condo overview)
+- [x] Build detailed comparison table (10 key features)
+- [x] Add financial requirements section (DTI and PCL)
+- [x] Add board approval process comparison
+- [x] Create decision guide (Choose Co-op if / Choose Condo if)
+- [x] Add GA4 tracking for page views and CTA clicks
+- [x] Add route to App.tsx
+- [x] Test page and verify all sections display correctly
+- [x] Verified hero, comparison cards, detailed table, financial requirements, board approval, and decision guide
+- [ ] Save checkpoint with Co-op vs Condo guide complete
