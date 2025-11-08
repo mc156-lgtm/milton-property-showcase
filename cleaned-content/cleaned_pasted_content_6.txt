@@ -1,0 +1,40 @@
+## Topic 8: Mortgage Lenders Comparison (NYC Focus)
+
+This comparison outlines key attributes, approximated rates, and specialties of national and local lending institutions relevant to the New York City real estate market in 2025. Given the complexity of co-op board approvals and variable rates, local expertise is a critical factor in successful transactions.[1]
+
+### Comparison Table: Top Mortgage Lenders for NYC (2025 Estimates)
+
+| Lender | Current Rates (30-Yr Fixed Range) [2, 3] | Min. Credit Score (Typical) [4, 5] | Down Payment Options (Min %) | NYC Co-op Friendly? | Specialty Programs | Closing Timeline (Typical Days) | Online Application? | Customer Rating (Approx.) |
+|---|---|---|---|---|---|---|---|---|
+| **Chase** | 6.1% – 6.6% | 620+ | 3% | Yes | Jumbo Loans, DreaMaker Mortgage | 45-60 | Yes | High |
+| **Bank of America** | 6.15% – 6.65% | 620+ | 3% | Yes | Affordable Loan Solution | 45-60 | Yes | High |
+| **Wells Fargo** | 6.2% – 6.7% | 620+ | 3% | Yes | Conventional, Jumbo Loans | 45-60 | Yes | Medium |
+| **Citi** | 6.1% – 6.6% | 620+ | 3% | Yes | Relationship Pricing, Jumbo Loans | 45-60 | Yes | Medium |
+| **TD Bank** | 6.2% – 6.7% | 640+ | 5% | Yes | Co-op Share Loans, Low Down Payment | 45-60 | Yes | Medium |
+| **Rocket Mortgage** | 6.26% – 6.75% | 580–620 | 0% – 3.5% | No/Limited | Fast Closing, VA Loans [5] | 30–45 [5] | Yes | High [5] |
+| **Better.com** | 6.2% – 6.7% | 620+ | 3% | Limited | Fast Digital Process | 30–45 | Yes | Medium |
+| **New York Community Bank** | 6.2% – 6.8% | 640+ | 5% | **Yes (Specialist)** | Local expertise, Co-op underwriting | 45-60 | Yes | N/A |
+| **Guaranteed Rate** | 6.26% – 6.75% | 620+ | 3% | Yes | Digital Mortgage Platform | 40–50 | Yes | High |
+| **CrossCountry Mortgage** | 6.3% – 6.8% | 620+ | 3% | Yes | Variety of Loan Products | 40–50 | Yes | High |
+| **Fairway Independent Mortgage** | 6.3% – 6.8% | 620+ | 3% | Yes | Specialty Programs | 40–50 | Yes | High |
+| **Movement Mortgage** | 6.3% – 6.8% | 620+ | 3% | Yes | Quick Underwriting | 30–45 | Yes | Medium |
+| **United Wholesale Mortgage** | 6.26% – 6.75% | 620+ | 3% | No (Wholesale only) | Broker-Intermediated Loans | 20–30 | No (Broker Required) | N/A |
+
+### Summary Recommendations
+
+#### Best for Co-op Purchases
+
+* **TD Bank / New York Community Bank:** Co-op transactions require lenders with deep local knowledge of the board approval process, strict Debt-to-Income (DTI) requirements (often <30%), and Post-Closing Liquidity (PCL) thresholds (12–24 months of reserves).[6, 7] Local banks like these, as well as specialized mortgage brokers (e.g. Alpine Mortgage [1]), are often indispensable for successfully navigating the co-op board's financial vetting.
+
+#### Best for First-Time Buyers
+
+* **Lower / Rocket Mortgage:** These national volume lenders offer lower minimum credit scores (down to 580 [4]) and the lowest down payment options (0% to 3.5% [5]). However, co-op boards may prefer more conventional financing.
+* **FHLBNY Members (Local Banks):** Buyers who qualify based on income (often up to 80% of Area Median Income) should seek lenders participating in Federal Home Loan Bank of New York programs like the Homebuyer Dream Program (HDP®) to access down payment and closing cost assistance.[8]
+
+#### Best for Fast Closings
+
+* **Rocket Mortgage / Movement Mortgage / United Wholesale Mortgage (via Broker):** Digital-first lenders and those with streamlined underwriting often promise faster closing timelines (as low as 30–45 days [5]). However, for NYC transactions, especially co-ops, the closing speed is frequently dictated by the slow pace of the building's board approval process, not the lender's efficiency.
+
+#### Best for Low Down Payment
+
+* **Lower / Rocket Mortgage / Chase / Bank of America:** Most major institutions offer conventional loan programs that allow for down payments as low as 3%–3.5% of the purchase price.[5] For the majority of co-op buildings in NYC, however, the minimum down payment requirement mandated by the board itself is typically **20%** or higher, regardless of the lender's guidelines.[6]

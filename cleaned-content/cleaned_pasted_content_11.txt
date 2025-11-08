@@ -1,0 +1,55 @@
+## Topic 6: Neighborhood Profiles (29 NYC Neighborhoods)
+
+Based on the research materials used to compile the comprehensive market report, the analysis focused on macro-level legal, financial, and structural trends (e.g. co-op requirements, transfer taxes, and city-wide rent affordability). Therefore, the granular data points required for full neighborhood profiles—specifically median rent by unit size (studio, 1BR, 2BR), population, median age, specific housing stock percentages (% rentals vs. owned), top amenities, and specific school ratings—were not available in the initial research set.
+
+Below is a summary of the neighborhoods covered in your list, categorized by the market insights and commute data that *was* compiled.
+
+### I. Manhattan Neighborhoods
+
+The Manhattan rental market recorded a median rent of **$4,800 per month** in April 2025.[1] Neighborhoods here benefit from near-perfect walkability, a characteristic shared with neighborhoods like Little Italy and West Village, with 55% of NYC households being car-free.[2]
+
+| Neighborhood | General Market Positioning | Walkability & Transit Access |
+|---|---|---|
+| **Upper West Side** | Highly established, historic housing stock; high cost of living. | Very high walkability, excellent subway access (A, B, C, D, 1, 2, 3 lines). |
+| **Upper East Side** | establishedluxury market; known for co-ops and private schools. | High walkability; access to 4, 5, 6, Q subway lines. |
+| **Chelsea** | High-density luxury condos and creative industry hub. | Excellent transit and central location for quick city access. |
+| **Greenwich Village** | Historic, highly desirable; high rental and sale price premium. | Near-perfect walkability; excellent subway access. |
+| **Tribeca** | Extreme luxury loft conversions; dominant cash buyer segment. | Excellent access to Lower Manhattan business districts. |
+| **Financial District** | Exemplifies high location affordability due to minimized commute time; median sale price in Lower Manhattan climbed 21% YoY in Q1 2025.[3] | Highly transit-rich and near-perfect walkability.[2] |
+| **Harlem (East)** | Recognized as a neighborhood with an "easy commute" to Midtown Manhattan.[4] | Good subway access (2, 3, 4, 5, 6 lines). |
+| **Washington Heights** | Lower average price point compared to Upper Manhattan; strong transit links. | Very good transit access; excellent regional connectivity. |
+
+### II. Brooklyn Neighborhoods
+
+The Brooklyn market set a new record high for median sales price at **$995,000** in Q1 2025, reflecting strong price appreciation.[5] The borough’s median rent was **$3,995 per month** in April 2025.[1]
+
+| Neighborhood | General Market Positioning | Transit & Commute Efficiency |
+|---|---|---|
+| **Williamsburg** | Prime luxury rental and condo market, high demand due to Manhattan proximity. | L train access; often experiences high pricing volatility. |
+| **Brooklyn Heights** | Recognized as a neighborhood with an "easy commute" to Midtown Manhattan.[4] | Excellent subway connectivity and historic architecture. |
+| **Park Slope** | Highly sought-after residential area, known for brownstones and family life. | Good access to multiple subway lines and Prospect Park. |
+| **DUMBO** | High-end condo conversions; extreme price premium for waterfront access. | Limited but direct transit access to Manhattan. |
+| **Fort Greene** | housing stock, adjacent to Fort Greene Park. | Excellent multi-line subway access. |
+| **Prospect Heights** | Highly transit-rich location, recognized as having one of the easiest commutes to Midtown (30–35 minutes) via A, N, Q, 2 lines.[4] | Exceptional, flexible commute options. |
+| **Carroll Gardens** | Historically owner-occupied, rowhouse character. | Good transit access, retains residential character. |
+| **Cobble Hill** | Recognized as a neighborhood with an "easy commute" to Midtown Manhattan.[4] | Good transit links, similar pricing to Boerum Hill (high value).[6] |
+| **Greenpoint** | Increasingly popular northern Brooklyn waterfront neighborhood. | Strong demand following post-pandemic development. |
+| **Bedford-Stuyvesant** | Historically high home price appreciation (East Brooklyn submarket saw 99% median price increase over 5–10 years).[7] | Strong demand due to relative affordability and growth potential. |
+
+### III. Queens Neighborhoods
+
+The Queens rental market saw a 2.7% YoY median rent increase in Q2 2025.[8] Neighborhoods adjacent to Manhattan business districts continue to see significant demand.[9]
+
+| Neighborhood | General Market Positioning | Transit & Commute Efficiency |
+|---|---|---|
+| **Astoria** | Recognized as a neighborhood with an "easy commute" to Midtown Manhattan.[4] | Excellent N/W subway access and amenities. |
+| **Long Island City (LIC)** | Recognized as a neighborhood with an "easy commute" to Midtown Manhattan.[4] | High-density luxury development with minimal commute times. |
+| **Forest Hills** | Residential focus with co-ops and private homes; high homeownership rate. | Excellent E, F, M, R subway and LIRR access. |
+| **Flushing** | Major economic and cultural center; high density, strong transit hub. | LIRR and 7 subway line terminus. |
+| **Jackson Heights** | High residential density, famous for historic garden apartments. | Good multi-line subway connectivity. |
+| **Sunnyside** | Recognized as a neighborhood with an "easy commute" to Midtown Manhattan.[4] | Commute is just one minute longer than Hunters Point, but real estate price is significantly lower ($632 per square foot vs. $1,029).[6] |
+| **Ridgewood** | Developing market straddling the Brooklyn/Queens border. | Strong historical housing stock. |
+| **Woodside** | Strong commuter base with LIRR and 7 subway line access. | Good local amenities and transit links. |
+| **Elmhurst** | Dense residential neighborhood, strong commercial activity. | Excellent transit access. |
+| **Rego Park** | Residential neighborhood; strong focus on co-ops and larger rental buildings. | Good transit links. |
+| **Kew Gardens** | Residential character, adjacent to Forest Park. | Good transit links. |

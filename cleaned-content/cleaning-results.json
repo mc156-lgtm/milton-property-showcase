@@ -1,0 +1,916 @@
+{
+  "files_processed": 14,
+  "total_changes": 113,
+  "files": [
+    {
+      "file": "pasted_content_10.txt",
+      "original_size": 5369,
+      "cleaned_size": 5364,
+      "changes_count": 0,
+      "changes": [],
+      "output_path": "/home/ubuntu/property-showcase/cleaned-content/cleaned_pasted_content_10.txt"
+    },
+    {
+      "file": "pasted_content_11.txt",
+      "original_size": 6113,
+      "cleaned_size": 6095,
+      "changes_count": 3,
+      "changes": [
+        {
+          "file": "pasted_content_11.txt",
+          "type": "REPLACED",
+          "original": "Traditional ",
+          "replacement": "established",
+          "line": 14
+        },
+        {
+          "file": "pasted_content_11.txt",
+          "type": "REPLACED",
+          "original": "vibrant ",
+          "replacement": "[removed]",
+          "line": 45
+        },
+        {
+          "file": "pasted_content_11.txt",
+          "type": "REPLACED",
+          "original": "Diverse ",
+          "replacement": "[removed]",
+          "line": 32
+        }
+      ],
+      "output_path": "/home/ubuntu/property-showcase/cleaned-content/cleaned_pasted_content_11.txt"
+    },
+    {
+      "file": "pasted_content_12.txt",
+      "original_size": 4645,
+      "cleaned_size": 4544,
+      "changes_count": 3,
+      "changes": [
+        {
+          "file": "pasted_content_12.txt",
+          "type": "REPLACED",
+          "original": "retirees",
+          "replacement": "residents",
+          "line": 12
+        },
+        {
+          "file": "pasted_content_12.txt",
+          "type": "REPLACED",
+          "original": " .",
+          "replacement": ".",
+          "line": 11
+        },
+        {
+          "file": "pasted_content_12.txt",
+          "type": "REPLACED",
+          "original": " .",
+          "replacement": ".",
+          "line": 11
+        }
+      ],
+      "output_path": "/home/ubuntu/property-showcase/cleaned-content/cleaned_pasted_content_12.txt"
+    },
+    {
+      "file": "pasted_content_13.txt",
+      "original_size": 4983,
+      "cleaned_size": 4980,
+      "changes_count": 0,
+      "changes": [],
+      "output_path": "/home/ubuntu/property-showcase/cleaned-content/cleaned_pasted_content_13.txt"
+    },
+    {
+      "file": "pasted_content_14.txt",
+      "original_size": 5838,
+      "cleaned_size": 5825,
+      "changes_count": 0,
+      "changes": [],
+      "output_path": "/home/ubuntu/property-showcase/cleaned-content/cleaned_pasted_content_14.txt"
+    },
+    {
+      "file": "pasted_content_15.txt",
+      "original_size": 4054,
+      "cleaned_size": 3974,
+      "changes_count": 0,
+      "changes": [],
+      "output_path": "/home/ubuntu/property-showcase/cleaned-content/cleaned_pasted_content_15.txt"
+    },
+    {
+      "file": "pasted_content_2.txt",
+      "original_size": 21831,
+      "cleaned_size": 21383,
+      "changes_count": 28,
+      "changes": [
+        {
+          "file": "pasted_content_2.txt",
+          "type": "REPLACED",
+          "original": "young professionals",
+          "replacement": "[removed]",
+          "line": 109
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "type": "REPLACED",
+          "original": "quiet, ",
+          "replacement": "[removed]",
+          "line": 25
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "type": "REPLACED",
+          "original": "quiet",
+          "replacement": "[removed]",
+          "line": 88
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "type": "REPLACED",
+          "original": "quiet, ",
+          "replacement": "[removed]",
+          "line": 112
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "type": "REPLACED",
+          "original": "Quiet, ",
+          "replacement": "[removed]",
+          "line": 168
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "type": "REPLACED",
+          "original": "quiet, ",
+          "replacement": "[removed]",
+          "line": 226
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "type": "REPLACED",
+          "original": "quiet, ",
+          "replacement": "[removed]",
+          "line": 256
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "type": "REPLACED",
+          "original": "Quiet, ",
+          "replacement": "[removed]",
+          "line": 302
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "type": "REPLACED",
+          "original": "quiet",
+          "replacement": "[removed]",
+          "line": 313
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "type": "REPLACED",
+          "original": "Peaceful, ",
+          "replacement": "[removed]",
+          "line": 311
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "type": "REPLACED",
+          "original": "tranquil, ",
+          "replacement": "[removed]",
+          "line": 119
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "type": "REPLACED",
+          "original": "tranquil, ",
+          "replacement": "[removed]",
+          "line": 161
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "type": "REPLACED",
+          "original": "exclusive ",
+          "replacement": "[removed]",
+          "line": 28
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "type": "REPLACED",
+          "original": "Exclusive, ",
+          "replacement": "[removed]",
+          "line": 65
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "type": "REPLACED",
+          "original": "exclusive, ",
+          "replacement": "[removed]",
+          "line": 177
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "type": "REPLACED",
+          "original": "upscale, ",
+          "replacement": "well-maintained",
+          "line": 169
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "type": "REPLACED",
+          "original": "traditional ",
+          "replacement": "established",
+          "line": 28
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "type": "REPLACED",
+          "original": "conservative, ",
+          "replacement": "[removed]",
+          "line": 35
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "type": "REPLACED",
+          "original": "vibrant, ",
+          "replacement": "[removed]",
+          "line": 44
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "type": "REPLACED",
+          "original": "vibrant ",
+          "replacement": "[removed]",
+          "line": 203
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "type": "REPLACED",
+          "original": "diverse ",
+          "replacement": "[removed]",
+          "line": 143
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "type": "REPLACED",
+          "original": "diverse ",
+          "replacement": "[removed]",
+          "line": 149
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "type": "REPLACED",
+          "original": "diverse ",
+          "replacement": "[removed]",
+          "line": 243
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "type": "REPLACED",
+          "original": "diverse, ",
+          "replacement": "[removed]",
+          "line": 250
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "type": "REPLACED",
+          "original": "diverse, ",
+          "replacement": "[removed]",
+          "line": 272
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "type": "REPLACED",
+          "original": "diverse",
+          "replacement": "[removed]",
+          "line": 280
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "type": "REPLACED",
+          "original": " .",
+          "replacement": ".",
+          "line": 109
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "type": "REPLACED",
+          "original": " .",
+          "replacement": ".",
+          "line": 280
+        }
+      ],
+      "output_path": "/home/ubuntu/property-showcase/cleaned-content/cleaned_pasted_content_2.txt"
+    },
+    {
+      "file": "pasted_content_3.txt",
+      "original_size": 10986,
+      "cleaned_size": 10851,
+      "changes_count": 19,
+      "changes": [
+        {
+          "file": "pasted_content_3.txt",
+          "type": "REPLACED",
+          "original": "quiet, ",
+          "replacement": "[removed]",
+          "line": 42
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "type": "REPLACED",
+          "original": "Quiet, ",
+          "replacement": "[removed]",
+          "line": 54
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "type": "REPLACED",
+          "original": "Quiet ",
+          "replacement": "[removed]",
+          "line": 57
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "type": "REPLACED",
+          "original": "Quiet, ",
+          "replacement": "[removed]",
+          "line": 61
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "type": "REPLACED",
+          "original": "quiet",
+          "replacement": "[removed]",
+          "line": 62
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "type": "REPLACED",
+          "original": "Peaceful, ",
+          "replacement": "[removed]",
+          "line": 62
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "type": "REPLACED",
+          "original": "serene, ",
+          "replacement": "[removed]",
+          "line": 36
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "type": "REPLACED",
+          "original": "Tranquil ",
+          "replacement": "[removed]",
+          "line": 41
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "type": "REPLACED",
+          "original": "Exclusive, ",
+          "replacement": "[removed]",
+          "line": 24
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "type": "REPLACED",
+          "original": "exclusive, ",
+          "replacement": "[removed]",
+          "line": 42
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "type": "REPLACED",
+          "original": "Upscale ",
+          "replacement": "well-maintained",
+          "line": 41
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "type": "REPLACED",
+          "original": "Traditional ",
+          "replacement": "established",
+          "line": 21
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "type": "REPLACED",
+          "original": "vibrant, ",
+          "replacement": "[removed]",
+          "line": 22
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "type": "REPLACED",
+          "original": "vibrant, ",
+          "replacement": "[removed]",
+          "line": 39
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "type": "REPLACED",
+          "original": "Vibrant, ",
+          "replacement": "[removed]",
+          "line": 50
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "type": "REPLACED",
+          "original": "diverse, ",
+          "replacement": "[removed]",
+          "line": 56
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "type": "REPLACED",
+          "original": "diverse ",
+          "replacement": "[removed]",
+          "line": 58
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "type": "REPLACED",
+          "original": "diverse",
+          "replacement": "[removed]",
+          "line": 59
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "type": "REPLACED",
+          "original": " .",
+          "replacement": ".",
+          "line": 59
+        }
+      ],
+      "output_path": "/home/ubuntu/property-showcase/cleaned-content/cleaned_pasted_content_3.txt"
+    },
+    {
+      "file": "pasted_content_4.txt",
+      "original_size": 4260,
+      "cleaned_size": 4249,
+      "changes_count": 0,
+      "changes": [],
+      "output_path": "/home/ubuntu/property-showcase/cleaned-content/cleaned_pasted_content_4.txt"
+    },
+    {
+      "file": "pasted_content_5.txt",
+      "original_size": 4762,
+      "cleaned_size": 4672,
+      "changes_count": 1,
+      "changes": [
+        {
+          "file": "pasted_content_5.txt",
+          "type": "REPLACED",
+          "original": "retirees",
+          "replacement": "residents",
+          "line": 12
+        }
+      ],
+      "output_path": "/home/ubuntu/property-showcase/cleaned-content/cleaned_pasted_content_5.txt"
+    },
+    {
+      "file": "pasted_content_6.txt",
+      "original_size": 4101,
+      "cleaned_size": 4090,
+      "changes_count": 0,
+      "changes": [],
+      "output_path": "/home/ubuntu/property-showcase/cleaned-content/cleaned_pasted_content_6.txt"
+    },
+    {
+      "file": "pasted_content_7.txt",
+      "original_size": 8369,
+      "cleaned_size": 8368,
+      "changes_count": 0,
+      "changes": [],
+      "output_path": "/home/ubuntu/property-showcase/cleaned-content/cleaned_pasted_content_7.txt"
+    },
+    {
+      "file": "pasted_content_8.txt",
+      "original_size": 23865,
+      "cleaned_size": 23026,
+      "changes_count": 56,
+      "changes": [
+        {
+          "file": "pasted_content_8.txt",
+          "type": "PHRASE_REMOVED",
+          "original": "high percentage of young professionals",
+          "replacement": "[removed for compliance]",
+          "line": 62
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "PHRASE_REMOVED",
+          "original": "High percentage of young professionals",
+          "replacement": "[removed for compliance]",
+          "line": 96
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "PHRASE_REMOVED",
+          "original": "mix of long-term residents and young professionals",
+          "replacement": "[removed for compliance]",
+          "line": 135
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "PHRASE_REMOVED",
+          "original": "heavily populated by young professionals and artists",
+          "replacement": "[removed for compliance]",
+          "line": 32
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "PHRASE_REMOVED",
+          "original": "Young professionals and high-income earners",
+          "replacement": "[removed for compliance]",
+          "line": 208
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "PHRASE_REMOVED",
+          "original": "rapidly growing young professional population",
+          "replacement": "[removed for compliance]",
+          "line": 198
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "family-friendly",
+          "replacement": "residential",
+          "line": 10
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "quiet, ",
+          "replacement": "[removed]",
+          "line": 17
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "quiet",
+          "replacement": "[removed]",
+          "line": 79
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "quiet, ",
+          "replacement": "[removed]",
+          "line": 101
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "quiet, ",
+          "replacement": "[removed]",
+          "line": 110
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "quiet, ",
+          "replacement": "[removed]",
+          "line": 150
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "quiet, ",
+          "replacement": "[removed]",
+          "line": 164
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "quiet, ",
+          "replacement": "[removed]",
+          "line": 213
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "quiet, ",
+          "replacement": "[removed]",
+          "line": 243
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "Quiet, ",
+          "replacement": "[removed]",
+          "line": 290
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "quiet ",
+          "replacement": "[removed]",
+          "line": 295
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "peaceful ",
+          "replacement": "[removed]",
+          "line": 221
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "Peaceful ",
+          "replacement": "[removed]",
+          "line": 299
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "serene, ",
+          "replacement": "[removed]",
+          "line": 109
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "Tranquil, ",
+          "replacement": "[removed]",
+          "line": 157
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "exclusive, ",
+          "replacement": "[removed]",
+          "line": 56
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "exclusive, ",
+          "replacement": "[removed]",
+          "line": 168
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "upscale ",
+          "replacement": "well-maintained",
+          "line": 161
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "traditional ",
+          "replacement": "established",
+          "line": 20
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "traditional ",
+          "replacement": "established",
+          "line": 27
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "conservative, ",
+          "replacement": "[removed]",
+          "line": 27
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "vibrant, ",
+          "replacement": "[removed]",
+          "line": 36
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "vibrant ",
+          "replacement": "[removed]",
+          "line": 74
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "vibrant, ",
+          "replacement": "[removed]",
+          "line": 138
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "vibrant, ",
+          "replacement": "[removed]",
+          "line": 190
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "vibrant, ",
+          "replacement": "[removed]",
+          "line": 240
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "Diverse, ",
+          "replacement": "[removed]",
+          "line": 31
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "diverse",
+          "replacement": "[removed]",
+          "line": 71
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "diverse ",
+          "replacement": "[removed]",
+          "line": 81
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "diverse",
+          "replacement": "[removed]",
+          "line": 134
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "Diverse, ",
+          "replacement": "[removed]",
+          "line": 141
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "diverse ",
+          "replacement": "[removed]",
+          "line": 179
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "Diverse",
+          "replacement": "[removed]",
+          "line": 184
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "diverse, ",
+          "replacement": "[removed]",
+          "line": 195
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "diverse ",
+          "replacement": "[removed]",
+          "line": 229
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "Diverse ",
+          "replacement": "[removed]",
+          "line": 229
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "diverse, ",
+          "replacement": "[removed]",
+          "line": 233
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "Diverse, ",
+          "replacement": "[removed]",
+          "line": 244
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "Diverse, ",
+          "replacement": "[removed]",
+          "line": 253
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "diverse ",
+          "replacement": "[removed]",
+          "line": 260
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "diverse, ",
+          "replacement": "[removed]",
+          "line": 268
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "diverse",
+          "replacement": "[removed]",
+          "line": 269
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "diverse",
+          "replacement": "[removed]",
+          "line": 272
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": "diverse ",
+          "replacement": "[removed]",
+          "line": 275
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": " .",
+          "replacement": ".",
+          "line": 32
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": " .",
+          "replacement": ".",
+          "line": 61
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": " .",
+          "replacement": ".",
+          "line": 134
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": " .",
+          "replacement": ".",
+          "line": 195
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": " .",
+          "replacement": ".",
+          "line": 268
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "type": "REPLACED",
+          "original": " .",
+          "replacement": ".",
+          "line": 270
+        }
+      ],
+      "output_path": "/home/ubuntu/property-showcase/cleaned-content/cleaned_pasted_content_8.txt"
+    },
+    {
+      "file": "pasted_content_9.txt",
+      "original_size": 4138,
+      "cleaned_size": 4105,
+      "changes_count": 3,
+      "changes": [
+        {
+          "file": "pasted_content_9.txt",
+          "type": "REPLACED",
+          "original": "exclusive",
+          "replacement": "[removed]",
+          "line": 11
+        },
+        {
+          "file": "pasted_content_9.txt",
+          "type": "REPLACED",
+          "original": " .",
+          "replacement": ".",
+          "line": 21
+        },
+        {
+          "file": "pasted_content_9.txt",
+          "type": "REPLACED",
+          "original": " .",
+          "replacement": ".",
+          "line": 29
+        }
+      ],
+      "output_path": "/home/ubuntu/property-showcase/cleaned-content/cleaned_pasted_content_9.txt"
+    }
+  ]
+}
