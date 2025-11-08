@@ -17,6 +17,7 @@ export default function Navigation() {
     { href: "/rent", label: "Rent" },
     { href: "/rental-requirements", label: "Rental Guide" },
     { href: "/transit-guide", label: "Transit Guide" },
+    { href: "/mortgage-lenders", label: "Mortgage Lenders" },
     { href: "/properties", label: "Properties" },
     { href: "/neighborhoods", label: "Neighborhoods" },
     { href: "/about", label: "About" },

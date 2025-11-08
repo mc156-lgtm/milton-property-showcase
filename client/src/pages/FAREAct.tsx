@@ -2,8 +2,18 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { AlertCircle, CheckCircle, FileText, Scale } from "lucide-react";
 import { Link } from "wouter";
+import { useEffect } from "react";
+import { trackEvent } from "@/lib/analytics";
 
 export default function FAREAct() {
+  useEffect(() => {
+    trackEvent('page_view', {
+      page_title: 'FARE Act - Fairness in Apartment Rental Expenses',
+      page_location: window.location.href,
+      page_path: '/fare-act'
+    });
+  }, []);
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
       {/* Hero Section */}
@@ -50,8 +60,102 @@ export default function FAREAct() {
         </div>
       </section>
 
+      {/* Market Impact Analysis */}
+      <section className="py-12 bg-white">
+        <div className="container">
+          <h2 className="text-3xl font-bold mb-8">Market Impact Analysis</h2>
+          
+          <Card className="mb-6">
+            <CardHeader>
+              <CardTitle>Post-Implementation Impact (After June 11, 2025)</CardTitle>
+              <CardDescription>
+                While the FARE Act reduces upfront costs for renters, market dynamics suggest potential long-term rent increases.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                  <div className="flex items-center gap-2 mb-2">
+                    <CheckCircle className="h-5 w-5 text-green-600" />
+                    <h3 className="font-semibold text-green-900">Upfront Cost Reduction</h3>
+                  </div>
+                  <p className="text-sm text-green-800">
+                    Tenants gain significant immediate financial benefit by eliminating the requirement to pay the landlord's broker fee, which often equals 12% to 15% of annual rent.
+                  </p>
+                </div>
+                
+                <div className="p-4 bg-amber-50 rounded-lg border border-amber-200">
+                  <div className="flex items-center gap-2 mb-2">
+                    <AlertCircle className="h-5 w-5 text-amber-600" />
+                    <h3 className="font-semibold text-amber-900">Long-Term Rent Inflation</h3>
+                  </div>
+                  <p className="text-sm text-amber-800">
+                    Manhattan's critically low vacancy rate (1.87% in April 2025) provides landlords with immense pricing power to integrate broker fees into base monthly rent.
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-6">
+                <h3 className="font-semibold mb-3">Key Market Factors</h3>
+                <ul className="space-y-2 text-sm text-gray-700">
+                  <li className="flex items-start gap-2">
+                    <span className="text-amber-600 font-bold mt-1">•</span>
+                    <span><strong>Landlord Pricing Power:</strong> With vacancy at 1.87%, landlords can easily pass broker costs to tenants through higher base rents</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-amber-600 font-bold mt-1">•</span>
+                    <span><strong>Cost Integration:</strong> Broker fees (now a business operating cost) are likely to be recovered through increased asking rents</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-amber-600 font-bold mt-1">•</span>
+                    <span><strong>Affordability Crisis:</strong> Median rent already consumes 55% of typical household income, far exceeding the 30% affordability threshold</span>
+                  </li>
+                </ul>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Stakeholder Recommendations */}
+          <Card>
+            <CardHeader>
+              <CardTitle>Recommendations for Stakeholders</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="border-b">
+                      <th className="text-left py-3 px-4 font-semibold">Stakeholder</th>
+                      <th className="text-left py-3 px-4 font-semibold">Pre-FARE Act (Before June 11, 2025)</th>
+                      <th className="text-left py-3 px-4 font-semibold">Post-FARE Act (After June 11, 2025)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr className="border-b">
+                      <td className="py-3 px-4 font-semibold">Renters</td>
+                      <td className="py-3 px-4 text-gray-600">Required to pay high upfront broker fees</td>
+                      <td className="py-3 px-4 text-gray-600">Avoid high upfront broker fees, but must anticipate higher base monthly rent over the long term</td>
+                    </tr>
+                    <tr className="border-b">
+                      <td className="py-3 px-4 font-semibold">Landlords</td>
+                      <td className="py-3 px-4 text-gray-600">Did not directly pay their own broker's fee</td>
+                      <td className="py-3 px-4 text-gray-600">Must now budget for broker fee as an operating expense, likely recovered through increased base rental prices</td>
+                    </tr>
+                    <tr className="border-b">
+                      <td className="py-3 px-4 font-semibold">Brokerage Firms</td>
+                      <td className="py-3 px-4 text-gray-600">Brokers representing landlords charged fees to tenants</td>
+                      <td className="py-3 px-4 text-gray-600">Brokers who exclusively represent tenants may continue to charge fees to their client (the tenant). Brokers who represent the landlord cannot charge the tenant.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
       {/* FAQ Section */}
-      <section className="py-16">
+      <section className="py-16 bg-gray-50">
         <div className="container max-w-4xl">
           <h2 className="text-3xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
           
