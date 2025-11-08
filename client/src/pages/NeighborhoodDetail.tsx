@@ -142,7 +142,59 @@ export default function NeighborhoodDetail() {
                 </Card>
               )}
 
-              {/* Transportation */}
+              {/* Housing Stock & Vibe */}
+              {(features.housing || features.vibe) && (
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center">
+                      <Home className="h-5 w-5 mr-2" />
+                      Housing & Character
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    {features.housing && (
+                      <div>
+                        <h4 className="font-semibold mb-2">Housing Stock</h4>
+                        <p className="text-muted-foreground">{features.housing}</p>
+                      </div>
+                    )}
+                    {features.vibe && (
+                      <div>
+                        <h4 className="font-semibold mb-2">Neighborhood Vibe</h4>
+                        <p className="text-muted-foreground">{features.vibe}</p>
+                      </div>
+                    )}
+                    {features.commuteTime && (
+                      <div className="p-4 bg-muted rounded-lg">
+                        <div className="flex items-center justify-between">
+                          <span className="font-semibold">Commute to Midtown</span>
+                          <span className="text-lg font-bold text-primary">{features.commuteTime} min</span>
+                        </div>
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+              )}
+
+              {/* Transit Information */}
+              {(() => {
+                const transit = neighborhood.transit ? JSON.parse(neighborhood.transit) : null;
+                return transit && transit.description ? (
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="flex items-center">
+                        <Train className="h-5 w-5 mr-2" />
+                        Transit & Commute
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-muted-foreground">{transit.description}</p>
+                    </CardContent>
+                  </Card>
+                ) : null;
+              })()}
+
+              {/* Transportation (Old Format - Keep for backward compatibility) */}
               {features.transitLines && (
                 <Card>
                   <CardHeader>
