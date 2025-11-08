@@ -526,3 +526,39 @@
 - [x] Test page and verify all sections display correctly
 - [x] Verified hero, comparison cards, detailed table, financial requirements, board approval, and decision guide
 - [ ] Save checkpoint with Co-op vs Condo guide complete
+
+## Phase 44: Add Co-op vs Condo to Navigation
+- [x] Update Navigation component to add Co-op vs Condo link
+- [x] Added after Buy link in main navigation
+- [x] Test navigation on all pages (verified Co-op vs Condo, Closing Costs, Market Data links)
+
+## Phase 45: Build Closing Costs Calculator
+- [x] Read and analyze cleaned Topic 3 content (Closing Costs)
+- [x] Create /closing-costs page component
+- [x] Build interactive calculator form (purchase price, property type, down payment inputs)
+- [x] Calculate and display itemized costs (MRT, mansion tax, title insurance, attorney fees, etc.)
+- [x] Add dynamic cost breakdown based on property type (condo vs co-op)
+- [x] Add detailed breakdown tables for both property types
+- [x] Add Mansion Tax threshold table (8 tiers)
+- [x] Add GA4 tracking for calculator usage and page views
+- [x] Add route to App.tsx and navigation menu
+- [x] Test calculator with different price points (tested $1.5M condo: $56,000 closing costs)
+
+## Phase 46: Build Market Data Dashboard
+- [x] Read and analyze cleaned Topic 1 content (Market Data)
+- [x] Create /market-data page component
+- [x] Display 2025 NYC market statistics (4 key insights cards)
+- [x] Show median prices by borough (Manhattan, Brooklyn, Queens)
+- [x] Add year-over-year trend data and vacancy rates
+- [x] Create borough overview cards with key metrics
+- [x] Add neighborhood tables for Manhattan, Brooklyn, Queens
+- [x] Add GA4 tracking for page views and CTA clicks
+- [x] Add route to App.tsx and navigation menu
+- [x] Test page and verify all data displays correctly (verified all sections render)
+
+## Phase 47: Final Testing and Checkpoint
+- [x] Test all three new pages (Co-op vs Condo, Closing Costs, Market Data)
+- [x] Verify navigation links work correctly (all pages accessible from nav menu)
+- [x] Test Closing Costs Calculator functionality ($1.5M condo = $56,000 costs)
+- [x] Verify Market Data page displays key insights and borough tables
+- [ ] Save final checkpoint with all Gemini content pages complete

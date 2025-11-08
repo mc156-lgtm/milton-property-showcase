@@ -25,6 +25,8 @@ import Rent from "./pages/Rent";
 import FAREAct from "./pages/FAREAct";
 import FairHousing from "./pages/FairHousing";
 import CoopVsCondo from "./pages/CoopVsCondo";
+import ClosingCosts from "./pages/ClosingCosts";
+import MarketData from "./pages/MarketData";
 import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
 import { trackPageView } from "./lib/analytics";
@@ -52,6 +54,8 @@ function Router() {
           <Route path={"/fare-act"} component={FAREAct} />
           <Route path={"/fair-housing"} component={FairHousing} />
           <Route path={"/coop-vs-condo"} component={CoopVsCondo} />
+          <Route path={"/closing-costs"} component={ClosingCosts} />
+          <Route path={"/market-data"} component={MarketData} />
           <Route path={"/about"} component={About} />
           <Route path={"/contact"} component={Contact} />
           <Route path={"/admin"} component={Admin} />

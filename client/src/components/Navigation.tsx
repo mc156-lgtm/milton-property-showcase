@@ -10,6 +10,9 @@ export default function Navigation() {
   const navLinks = [
     { href: "/", label: "Home" },
     { href: "/buy", label: "Buy" },
+    { href: "/coop-vs-condo", label: "Co-op vs Condo" },
+    { href: "/closing-costs", label: "Closing Costs" },
+    { href: "/market-data", label: "Market Data" },
     { href: "/sell", label: "Sell" },
     { href: "/rent", label: "Rent" },
     { href: "/properties", label: "Properties" },
