@@ -171,6 +171,21 @@ export const appRouter = router({
       .query(async ({ input }) => {
         return db.getPropertiesByNeighborhood(input);
       }),
+
+    batchUpdate: adminProcedure
+      .input(z.array(z.object({
+        name: z.string(),
+        data: z.object({
+          description: z.string().optional(),
+          features: z.string().optional(),
+          demographics: z.string().optional(),
+          transit: z.string().optional(),
+          schools: z.string().optional(),
+        }),
+      })))
+      .mutation(async ({ input }) => {
+        return db.batchUpdateNeighborhoods(input);
+      }),
   }),
 
   // Blog router

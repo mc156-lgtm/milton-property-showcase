@@ -490,7 +490,9 @@
 - [x] Create comprehensive import summary document
 - [ ] Execute 29 neighborhood database updates
 - [ ] Verify neighborhood pages display new content correctly
-- [ ] Create Fair Housing Notice page with DOS-2156 disclosure
+- [x] Create Fair Housing Notice page with DOS-2156 disclosure (/fair-housing)
+- [x] Add Equal Housing Opportunity logo to footer
+- [x] Link Fair Housing page from footer Legal section
 - [ ] Create Market Data page (Topic 1)
 - [ ] Create Co-op vs Condo Guide (Topic 2)
 - [ ] Create Closing Costs Calculator (Topic 3)

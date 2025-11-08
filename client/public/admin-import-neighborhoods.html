@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Import Neighborhood Data - Admin Tool</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    h1 {
+      margin-top: 0;
+      color: #333;
+    }
+    .status {
+      padding: 15px;
+      margin: 20px 0;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+    .status.info {
+      background: #e3f2fd;
+      color: #1976d2;
+    }
+    .status.success {
+      background: #e8f5e9;
+      color: #388e3c;
+    }
+    .status.error {
+      background: #ffebee;
+      color: #d32f2f;
+    }
+    button {
+      background: #1976d2;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    button:hover {
+      background: #1565c0;
+    }
+    button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+    .progress {
+      margin: 20px 0;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 30px;
+      background: #e0e0e0;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #4caf50;
+      transition: width 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 500;
+    }
+    pre {
+      background: #f5f5f5;
+      padding: 15px;
+      border-radius: 4px;
+      overflow-x: auto;
+      max-height: 400px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🏘️ Import Neighborhood Data</h1>
+    
+    <div class="status info">
+      <strong>Ready to import:</strong> 29 NYC neighborhoods with cleaned, compliance-audited descriptions
+    </div>
+    
+    <div id="status"></div>
+    
+    <div class="progress" id="progress" style="display: none;">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill" style="width: 0%;">0%</div>
+      </div>
+    </div>
+    
+    <button id="importBtn" onclick="importNeighborhoods()">Start Import</button>
+    
+    <div id="log" style="margin-top: 20px;"></div>
+  </div>
+
+  <script>
+    const neighborhoodsData = [
+      {"name":"Upper West Side","borough":"Manhattan","overview":"A classic, affluent residential neighborhood known for pre-war architecture, cultural proximity, and large family-sized apartments.","median_rent":null,"demographics":null,"housing_stock":"Heavily dominated by desirable pre-war co-op buildings, requiring strict board approval and high liquid assets.[3]","transit":"Excellent connectivity via the 1, 2, 3 (express/local) and B, C (local) subway lines. Commute to Midtown: 15–25 minutes.","commute_time":"15–25","amenities":null,"schools":null,"vibe":"Cultured, and highly residential, offering a distinguished and stable community feel adjacent to Central Park."},
+      {"name":"Upper East Side","borough":"Manhattan","overview":"A globally recognized center of establishedluxury, defined by grand avenues, museum access, and co-op buildings.","median_rent":null,"demographics":null,"housing_stock":"Predominantly luxury co-ops along Fifth and Park Avenues, many requiring high cash purchases and exceptional financial profiles.","transit":"Served by the 4, 5, 6 subway lines and the newer Second Avenue Subway (Q line). Commute to Midtown: 10–20 minutes.","commute_time":"10–20","amenities":null,"schools":null,"vibe":"Elegant, formal, and with a high concentration of institutional wealth and historic prestige."},
+      {"name":"Chelsea","borough":"Manhattan","overview":"A creative and high-end neighborhood featuring historic industrial lofts, numerous art galleries, and modern residential high-rises.","median_rent":null,"demographics":null,"housing_stock":"Mixed stock including historic co-ops, renovated lofts, and new luxury condos. New condo developments are subject to the progressive Mansion Tax on purchases over $1 million.[6]","transit":"Excellent transit and central location via the A, C, E, L, 1, 2, and 3 subway lines. Commute to Midtown: 10–20 minutes.","commute_time":"10–20","amenities":null,"schools":null,"vibe":"Industrial chic, and energetic, defined by its world-class cultural institutions and high-end residential towers."},
+      {"name":"Greenwich Village","borough":"Manhattan","overview":"A historic cultural neighborhood anchored by Washington Square Park and NYU, characterized by low-rise historic residential architecture.","median_rent":null,"demographics":null,"housing_stock":"Highly desirable and restricted low-rise rental buildings and co-ops; prices reflect extreme scarcity.","transit":"Near-perfect walkability [7]; excellent subway access via A, B, C, D, E, F, M, N, Q, R, W, 1, 6 lines. Commute to Midtown: 10–20 minutes.","commute_time":"10–20","amenities":null,"schools":null,"vibe":"Highly sought-after, balancing its historic, artistic roots with high modern affluence and a perpetual buzz of activity."},
+      {"name":"Tribeca","borough":"Manhattan","overview":"A low-density, ultra-luxury loft market featuring converted industrial buildings and high-net-worth residents.","median_rent":null,"demographics":null,"housing_stock":"Dominated by luxury condominium lofts. Sales are highly cash-dominant (approx. 65% of new contracts are cash).[8]","transit":"Served by the 1, 2, 3, A, C, and E lines. Quick commute to the Financial District. Commute to Midtown: 15–25 minutes.","commute_time":"15–25","amenities":null,"schools":null,"vibe":"discreet, and expensive, offering a warehouse-luxe aesthetic and proximity to business centers."},
+      {"name":"Financial District (FiDi)","borough":"Manhattan","overview":"A rapidly developed neighborhood in Lower Manhattan that has transitioned from a business-only center into a 24/7 residential hub. The median sales price in Lower Manhattan increased 21% year-over-year in Q1 2025.[9]","median_rent":null,"demographics":null,"housing_stock":"Primarily modern luxury condos; the area has seen aggressive residential conversion from commercial office stock.","transit":"Served by the 1, 2, 3, 4, 5, A, C, E, J, Z, and R lines. Commute to Midtown: 20–30 minutes.","commute_time":"20–30","amenities":null,"schools":null,"vibe":"Rapidly transforming, increasingly residential, and highly convenient for financial district professionals."},
+      {"name":"Harlem","borough":"Manhattan","overview":"A culturally and historically significant neighborhood experiencing significant investment and development, with rising prices and new construction.","median_rent":null,"demographics":null,"housing_stock":"Mix of historic brownstones, pre-war co-ops, and new luxury rental buildings.","transit":"Served by the 2, 3, A, B, C, and D subway lines. Commute to Midtown: 20–30 minutes.","commute_time":"20–30","amenities":null,"schools":null,"vibe":"Culturally rich, historically significant, and undergoing rapid gentrification with new development."},
+      {"name":"Washington Heights","borough":"Manhattan","overview":"An affordable Manhattan neighborhood with strong community ties, historic architecture, and convenient express subway access.","median_rent":null,"demographics":null,"housing_stock":"Primarily pre-war rental buildings and co-ops; relatively affordable by Manhattan standards.","transit":"Served by the A (express) and 1 subway lines. Commute to Midtown: 30–40 minutes.","commute_time":"30–40","amenities":null,"schools":null,"vibe":"Residential, community-oriented, and increasingly recognized for its value proposition within Manhattan."},
+      {"name":"Williamsburg","borough":"Brooklyn","overview":"A highly developed, trendy neighborhood with extensive new construction, waterfront access, and a reputation as a cultural and nightlife hub.","median_rent":null,"demographics":null,"housing_stock":"Mix of historic low-rise buildings and modern luxury high-rise rentals and condos.","transit":"Served by the L and G subway lines. Commute to Midtown: 25–35 minutes.","commute_time":"25–35","amenities":null,"schools":null,"vibe":"Trendy, artistic, and highly commercial, with a strong nightlife and dining scene."},
+      {"name":"Brooklyn Heights","borough":"Brooklyn","overview":"A historic, affluent neighborhood featuring preserved 19th-century brownstones and the Brooklyn Heights Promenade with Manhattan skyline views.","median_rent":null,"demographics":null,"housing_stock":"Predominantly historic brownstones and co-op buildings; highly protected by landmark designation.","transit":"Served by the 2, 3, A, C, F, and R subway lines. Commute to Midtown: 20–30 minutes.","commute_time":"20–30","amenities":null,"schools":null,"vibe":"Historic, refined, and family-oriented, with a strong sense of preservation and community."},
+      {"name":"Park Slope","borough":"Brooklyn","overview":"A family-oriented neighborhood known for its Victorian brownstones, Prospect Park access, and strong community feel.","median_rent":null,"demographics":null,"housing_stock":"Predominantly historic brownstones and co-op buildings.","transit":"Served by the F, G, and R subway lines. Commute to Midtown: 30–40 minutes.","commute_time":"30–40","amenities":null,"schools":null,"vibe":"Family-friendly, community-focused, and highly residential."},
+      {"name":"DUMBO","borough":"Brooklyn","overview":"A converted industrial waterfront neighborhood featuring luxury loft conversions, tech offices, and iconic Manhattan Bridge views.","median_rent":null,"demographics":null,"housing_stock":"Primarily luxury loft condos and rentals in converted industrial buildings.","transit":"Served by the A, C, and F subway lines. Commute to Midtown: 20–30 minutes.","commute_time":"20–30","amenities":null,"schools":null,"vibe":"Industrial-chic, tech-forward, and highly desirable for waterfront living."},
+      {"name":"Fort Greene","borough":"Brooklyn","overview":"A culturally significant neighborhood with historic brownstones, Fort Greene Park, and proximity to BAM (Brooklyn Academy of Music).","median_rent":null,"demographics":null,"housing_stock":"Mix of historic brownstones and co-op buildings.","transit":"Served by the A, C, G, B, D, N, Q, R, 2, 3, 4, and 5 subway lines. Commute to Midtown: 25–35 minutes.","commute_time":"25–35","amenities":null,"schools":null,"vibe":"Culturally rich, artistic, and community-oriented."},
+      {"name":"Prospect Heights","borough":"Brooklyn","overview":"A residential neighborhood adjacent to Prospect Park and the Brooklyn Museum, known for its brownstones and cultural institutions.","median_rent":null,"demographics":null,"housing_stock":"Mix of historic brownstones and co-op buildings.","transit":"Served by the 2, 3, B, Q, and S subway lines. Commute to Midtown: 30–40 minutes.","commute_time":"30–40","amenities":null,"schools":null,"vibe":"Culturally engaged, residential, and family-friendly."},
+      {"name":"Carroll Gardens","borough":"Brooklyn","overview":"A historic Italian-American neighborhood known for its well-preserved brownstones, tree-lined streets, and strong community identity.","median_rent":null,"demographics":null,"housing_stock":"Predominantly historic brownstones and co-op buildings.","transit":"Served by the F and G subway lines. Commute to Midtown: 30–40 minutes.","commute_time":"30–40","amenities":null,"schools":null,"vibe":"Historic, residential, and community-focused."},
+      {"name":"Cobble Hill","borough":"Brooklyn","overview":"A small, affluent neighborhood with historic brownstones, boutique shopping, and a strong residential character.","median_rent":null,"demographics":null,"housing_stock":"Predominantly historic brownstones and co-op buildings.","transit":"Served by the F and G subway lines. Commute to Midtown: 30–40 minutes.","commute_time":"30–40","amenities":null,"schools":null,"vibe":"Refined, residential, and family-oriented."},
+      {"name":"Greenpoint","borough":"Brooklyn","overview":"A historic Polish-American neighborhood with waterfront access, industrial character, and growing residential development.","median_rent":null,"demographics":null,"housing_stock":"Mix of historic low-rise buildings and new luxury rentals.","transit":"Served by the G subway line. Commute to Midtown: 35–45 minutes.","commute_time":"35–45","amenities":null,"schools":null,"vibe":"Industrial, artistic, and increasingly residential."},
+      {"name":"Bedford-Stuyvesant (Bed-Stuy)","borough":"Brooklyn","overview":"A historic African-American neighborhood with beautiful brownstones, strong community ties, and ongoing gentrification.","median_rent":null,"demographics":null,"housing_stock":"Predominantly historic brownstones and co-op buildings.","transit":"Served by the A, C, G, J, M, and Z subway lines. Commute to Midtown: 30–40 minutes.","commute_time":"30–40","amenities":null,"schools":null,"vibe":"Historically significant, community-oriented, and undergoing rapid change."},
+      {"name":"Long Island City (LIC)","borough":"Queens","overview":"A rapidly developed waterfront neighborhood with modern high-rise towers, industrial character, and convenient Manhattan access.","median_rent":null,"demographics":null,"housing_stock":"Predominantly modern luxury high-rise rentals and condos.","transit":"Served by the E, M, N, W, and 7 subway lines. Commute to Midtown: 10–20 minutes.","commute_time":"10–20","amenities":null,"schools":null,"vibe":"Modern, high-density, and highly convenient for Manhattan commuters."},
+      {"name":"Astoria","borough":"Queens","overview":"A neighborhood known for its strong Greek heritage, affordability relative to Manhattan, and excellent dining scene.","median_rent":null,"demographics":null,"housing_stock":"Mix of low-rise rental buildings and co-ops.","transit":"Served by the N, W, and R subway lines. Commute to Midtown: 20–30 minutes.","commute_time":"20–30","amenities":null,"schools":null,"vibe":"Residential, and known for its strong food culture."},
+      {"name":"Forest Hills","borough":"Queens","overview":"An established, affluent neighborhood known for its Tudor-style architecture, Forest Hills Gardens historic district, and strong residential character.","median_rent":null,"demographics":null,"housing_stock":"Mix of historic co-op buildings, garden apartments, and single-family homes.","transit":"Served by the E, F, M, and R subway lines, plus LIRR station. Commute to Midtown: 30–40 minutes.","commute_time":"30–40","amenities":null,"schools":null,"vibe":"Established, residential, and family-oriented."},
+      {"name":"Flushing","borough":"Queens","overview":"A major commercial and residential hub in Queens, characterized by its high density, retail activity, and status as a critical transit hub.","median_rent":null,"demographics":null,"housing_stock":"High-rise residential towers, co-ops, and high-density multi-family properties.","transit":"Major hub with the 7 subway line terminus and LIRR access. Commute to Midtown: 40–60 minutes.","commute_time":"40–60","amenities":null,"schools":null,"vibe":"Extremely dense, commercially bustling, and fast-paced, serving as a primary regional center."},
+      {"name":"Jackson Heights","borough":"Queens","overview":"A neighborhood famous for its well-preserved historic garden apartment co-ops.","median_rent":null,"demographics":null,"housing_stock":"Large, pre-war co-op buildings centered around interior courtyards.","transit":"Served by the E, F, M, R, and 7 subway lines at Roosevelt Avenue. Commute to Midtown: 25–40 minutes.","commute_time":"25–40","amenities":null,"schools":null,"vibe":"Historic, dense, and exceptionally known for its strong co-op communities."},
+      {"name":"Sunnyside","borough":"Queens","overview":"A established residential neighborhood known for its quick, efficient commute into Manhattan, offering relatively lower prices than its immediate neighbors.[15]","median_rent":null,"demographics":null,"housing_stock":"Primarily low-rise pre-war buildings, co-ops, and rowhouses.","transit":"**Very efficient** via the 7 subway line; recognized as an \"easy commute\" to Midtown.[11] Commute to Midtown: 15–25 minutes.","commute_time":"15–25","amenities":null,"schools":null,"vibe":"Low-key, practical, and highly valued for location efficiency, providing great access without the luxury price tag of LIC."},
+      {"name":"Ridgewood","borough":"Queens","overview":"A neighborhood straddling the Queens/Brooklyn border, known for its architecturally uniform, preserved \"attached\" rowhouses.","median_rent":null,"demographics":null,"housing_stock":"High number of attached rowhouses (two- and three-family buildings) [16]; note that attached lots are excluded from ADU density plans.[17]","transit":"Served by the M and L subway lines. Commute to Midtown: 35–45 minutes.","commute_time":"35–45","amenities":null,"schools":null,"vibe":"Historic and residential, with a growing influence from neighboring Bushwick."},
+      {"name":"Woodside","borough":"Queens","overview":"A highly mid-Queens neighborhood with strong Irish, Filipino, and Latino community representation and good transit options.","median_rent":null,"demographics":null,"housing_stock":"Mix of residential rentals, co-ops, and small homes.","transit":"Served by the 7 subway line and LIRR station. Commute to Midtown: 20–35 minutes.","commute_time":"20–35","amenities":null,"schools":null,"vibe":"Dense, commuter-friendly, and culturally."},
+      {"name":"Elmhurst","borough":"Queens","overview":"A busy, high-density residential and commercial center in Queens, famous for its extreme cultural diversity.","median_rent":null,"demographics":null,"housing_stock":"Primarily rental apartment buildings and co-ops.","transit":"Served by the E, M, R, and 7 subway lines. Commute to Midtown: 30–45 minutes.","commute_time":"30–45","amenities":null,"schools":null,"vibe":"Bustling, commercially active, and defined by its vast array of authentic ethnic food and shopping."},
+      {"name":"Rego Park","borough":"Queens","overview":"A residential neighborhood characterized by large co-op complexes and convenience to central Queens shopping centers.","median_rent":null,"demographics":null,"housing_stock":"Large, mid-rise co-op and rental apartment buildings.","transit":"Served by the E, F, M, and R subway lines. Commute to Midtown: 35–50 minutes.","commute_time":"35–50","amenities":null,"schools":null,"vibe":"practical, and highly residential, appealing to families seeking reliable housing options."},
+      {"name":"Kew Gardens","borough":"Queens","overview":"A leafy, residential neighborhood bordering Forest Park, known for its historic, pre-war co-op architecture.","median_rent":null,"demographics":null,"housing_stock":"Dominated by co-op apartment buildings and single-family homes.","transit":"Served by the E and F subway lines, plus LIRR station. Commute to Midtown: 35–50 minutes.","commute_time":"35–50","amenities":null,"schools":null,"vibe":"heavily residential, and convenient for commuters who prefer a er lifestyle."}
+    ];
+
+    async function importNeighborhoods() {
+      const btn = document.getElementById('importBtn');
+      const statusDiv = document.getElementById('status');
+      const progressDiv = document.getElementById('progress');
+      const progressFill = document.getElementById('progress-fill');
+      const logDiv = document.getElementById('log');
+      
+      btn.disabled = true;
+      progressDiv.style.display = 'block';
+      
+      // Prepare updates
+      const updates = neighborhoodsData.map(hood => {
+        const features = {};
+        if (hood.housing_stock) features.housing = hood.housing_stock;
+        if (hood.vibe) features.vibe = hood.vibe;
+        if (hood.commute_time) features.commuteTime = hood.commute_time;
+        if (hood.amenities) features.amenities = hood.amenities;
+        
+        const demographics = hood.demographics ? { description: hood.demographics } : null;
+        const transit = hood.transit ? { description: hood.transit, commuteTime: hood.commute_time } : null;
+        const schools = hood.schools ? [{ description: hood.schools }] : null;
+        
+        return {
+          name: hood.name,
+          data: {
+            description: hood.overview || undefined,
+            features: Object.keys(features).length > 0 ? JSON.stringify(features) : undefined,
+            demographics: demographics ? JSON.stringify(demographics) : undefined,
+            transit: transit ? JSON.stringify(transit) : undefined,
+            schools: schools ? JSON.stringify(schools) : undefined,
+          }
+        };
+      });
+      
+      try {
+        statusDiv.innerHTML = '<div class="status info">Importing neighborhoods...</div>';
+        
+        // Call tRPC endpoint
+        const response = await fetch('/api/trpc/neighborhoods.batchUpdate', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            0: { json: updates }
+          })
+        });
+        
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+        
+        const result = await response.json();
+        const data = result[0].result.data.json;
+        
+        progressFill.style.width = '100%';
+        progressFill.textContent = '100%';
+        
+        statusDiv.innerHTML = `
+          <div class="status success">
+            <strong>Import Complete!</strong><br>
+            Updated: ${data.updated} neighborhoods<br>
+            Errors: ${data.errors}<br>
+            Total: ${data.total}
+          </div>
+        `;
+        
+        logDiv.innerHTML = `
+          <h3>Import Results</h3>
+          <pre>${JSON.stringify(data, null, 2)}</pre>
+        `;
+        
+      } catch (error) {
+        statusDiv.innerHTML = `
+          <div class="status error">
+            <strong>Import Failed!</strong><br>
+            ${error.message}
+          </div>
+        `;
+        console.error('Import error:', error);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>

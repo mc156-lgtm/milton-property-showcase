@@ -278,6 +278,34 @@ export async function createNeighborhood(neighborhood: InsertNeighborhood) {
   return result;
 }
 
+export async function updateNeighborhood(name: string, data: Partial<InsertNeighborhood>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db.update(neighborhoods).set(data).where(eq(neighborhoods.name, name));
+  return { success: true };
+}
+
+export async function batchUpdateNeighborhoods(updates: Array<{ name: string; data: Partial<InsertNeighborhood> }>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  let updated = 0;
+  let errors = 0;
+
+  for (const update of updates) {
+    try {
+      await db.update(neighborhoods).set(update.data).where(eq(neighborhoods.name, update.name));
+      updated++;
+    } catch (error) {
+      console.error(`Failed to update ${update.name}:`, error);
+      errors++;
+    }
+  }
+
+  return { updated, errors, total: updates.length };
+}
+
 // Blog queries
 export async function getAllBlogPosts(filters?: { category?: string; search?: string }) {
   const db = await getDb();

@@ -46,7 +46,7 @@ export default function Footer() {
             <h3 className="font-semibold mb-4">Legal</h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <a href={COMPLIANCE_URLS.fairHousing} target="_blank" rel="noopener noreferrer" className="hover:text-primary">
+                <a href="/fair-housing" className="hover:text-primary">
                   Fair Housing Notice
                 </a>
               </li>
@@ -93,27 +93,17 @@ export default function Footer() {
                 <Twitter className="h-5 w-5" />
               </a>
             </div>
-            <div className="mt-6 flex gap-4 items-center">
-              <img 
-                src="/equal-housing.png" 
-                alt="Equal Housing Opportunity" 
-                className="h-12 w-auto"
-              />
-              <img 
-                src="/realtor-logo.jpg" 
-                alt="Realtor" 
-                className="h-12 w-auto"
-              />
-              <img 
-                src="/rebny-logo.png" 
-                alt="REBNY" 
-                className="h-12 w-auto"
-              />
-              <img 
-                src="/equal-housing-logo.png" 
-                alt="Equal Housing Opportunity" 
-                className="h-12 w-auto"
-              />
+            <div className="mt-6">
+              <a href="/fair-housing" className="inline-block hover:opacity-80 transition-opacity">
+                <img 
+                  src="https://www.hud.gov/sites/dfiles/PA/images/equalhousinglogo.png" 
+                  alt="Equal Housing Opportunity" 
+                  className="h-16 w-auto"
+                />
+              </a>
+              <p className="text-xs text-muted-foreground mt-2">
+                Equal Housing Opportunity
+              </p>
             </div>
           </div>
         </div>
