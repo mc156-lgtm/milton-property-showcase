@@ -126,11 +126,15 @@ export default function PropertyDetail() {
                         {[property.neighborhood, property.borough, property.zipcode]
                           .filter(Boolean)
                           .join(", ")}
-                      </span>
-                    </div>
-                  )}
+                  </span>
                 </div>
-                <div className="text-right">
+              )}
+              {/* Listing Broker Disclosure - NYS DOS Compliance */}
+              <div className="mt-2 text-sm text-muted-foreground">
+                Listing Provided by {AGENT_INFO.name}, {AGENT_INFO.title} | {AGENT_INFO.company}
+              </div>
+            </div>
+            <div className="text-right">
                   <div className="text-3xl font-bold text-primary">
                     ${property.price.toLocaleString()}
                     <span className="text-base text-muted-foreground font-normal">/mo</span>

@@ -109,6 +109,11 @@ export default function Footer() {
                 alt="REBNY" 
                 className="h-12 w-auto"
               />
+              <img 
+                src="/equal-housing-logo.png" 
+                alt="Equal Housing Opportunity" 
+                className="h-12 w-auto"
+              />
             </div>
           </div>
         </div>

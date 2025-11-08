@@ -20,7 +20,7 @@ export default function Home() {
             </h1>
             <p className="text-xl text-muted-foreground mb-8">
               Expert guidance for Manhattan, Brooklyn, and Queens rentals with {AGENT_INFO.name}, 
-              your trusted {AGENT_INFO.company} broker with 25+ years of experience.
+              your trusted {AGENT_INFO.company} Licensed Associate Real Estate Broker with 25+ years of experience.
             </p>
             <div className="flex flex-wrap gap-4">
               <Link href="/properties">
