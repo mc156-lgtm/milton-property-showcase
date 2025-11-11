@@ -5,11 +5,28 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { AGENT_INFO } from "@/const";
-import { Bed, Bath, Maximize, MapPin, Phone, Mail, Calendar, ChevronLeft, ChevronRight, Home, Building2, TrendingUp, TrendingDown } from "lucide-react";
+import { Bed, Bath, Maximize, MapPin, Phone, Mail, Calendar, ChevronLeft, ChevronRight, Home, Building2 } from "lucide-react";
 import { Link } from "wouter";
 import { MapView } from "@/components/Map";
 import { trackEvent } from "@/lib/analytics";
 import { useEffect, useState } from "react";
+import { FaInstagram, FaFacebook, FaLinkedin, FaYoutube, FaTiktok, FaTwitter, FaWhatsapp } from "react-icons/fa";
+
+// NYC Subway line colors (official MTA colors)
+const SUBWAY_COLORS: Record<string, string> = {
+  "1": "#EE352E", "2": "#EE352E", "3": "#EE352E",
+  "4": "#00933C", "5": "#00933C", "6": "#00933C",
+  "7": "#B933AD",
+  "A": "#0039A6", "C": "#0039A6", "E": "#0039A6",
+  "B": "#FF6319", "D": "#FF6319", "F": "#FF6319", "M": "#FF6319",
+  "G": "#6CBE45",
+  "J": "#996633", "Z": "#996633",
+  "L": "#A7A9AC",
+  "N": "#FCCC0A", "Q": "#FCCC0A", "R": "#FCCC0A", "W": "#FCCC0A",
+  "S": "#808183",
+  "LIRR": "#00985F",
+  "Metro-North": "#0039A6",
+};
 
 export default function PropertyDetail() {
   const [, params] = useRoute("/properties/:slug");
@@ -73,11 +90,36 @@ export default function PropertyDetail() {
     );
   }
 
-  const images = property.images ? JSON.parse(property.images) : [];
+  const images = property.localImages ? JSON.parse(property.localImages) : 
+                 property.images ? JSON.parse(property.images) : [];
   const amenities = property.amenities ? JSON.parse(property.amenities) : [];
   const features = property.features ? JSON.parse(property.features) : [];
   const transitStations = property.transitStations ? JSON.parse(property.transitStations) : [];
-  const rentalHistory = property.rentalHistory ? JSON.parse(property.rentalHistory) : [];
+
+  // Determine watermark
+  const getWatermarkText = () => {
+    if (property.rented === 1 || property.status === "rented") return "Rented";
+    if (property.status === "sold") return "Sold";
+    if (property.listingType === "sale") return "For Sale";
+    return "For Rent";
+  };
+
+  const getWatermarkColor = () => {
+    const watermark = getWatermarkText();
+    if (watermark === "Rented") return "bg-yellow-500/80";
+    if (watermark === "Sold") return "bg-gray-600/80";
+    if (watermark === "For Sale") return "bg-blue-600/80";
+    return "bg-green-600/80";
+  };
+
+  // Format amenity text
+  const formatAmenity = (amenity: string) => {
+    return amenity
+      .replace(/_/g, ' ')
+      .split(' ')
+      .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+      .join(' ');
+  };
 
   const nextImage = () => {
     setCurrentImageIndex((prev) => (prev + 1) % images.length);
@@ -97,21 +139,29 @@ export default function PropertyDetail() {
             alt={`${property.address} - Image ${currentImageIndex + 1}`}
             className="w-full h-full object-cover"
           />
+          
+          {/* Status Badge - Top Left */}
+          <div className="absolute top-4 left-4 z-10">
+            <div className={`${getWatermarkColor()} text-white px-4 py-2 text-lg font-bold shadow-lg rounded`}>
+              {getWatermarkText()}
+            </div>
+          </div>
+          
           {images.length > 1 && (
             <>
               <button
                 onClick={prevImage}
-                className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-3 rounded-full transition"
+                className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-3 rounded-full transition z-10"
               >
                 <ChevronLeft className="h-6 w-6" />
               </button>
               <button
                 onClick={nextImage}
-                className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-3 rounded-full transition"
+                className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-3 rounded-full transition z-10"
               >
                 <ChevronRight className="h-6 w-6" />
               </button>
-              <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-black/60 text-white px-4 py-2 rounded-full text-sm font-medium">
+              <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-black/60 text-white px-4 py-2 rounded-full text-sm font-medium z-10">
                 {currentImageIndex + 1} / {images.length}
               </div>
             </>
@@ -156,6 +206,11 @@ export default function PropertyDetail() {
                 <Badge variant="secondary" className="ml-2">
                   {property.listingType === 'sale' ? 'For Sale' : 'For Rent'}
                 </Badge>
+                {(property.rented === 1 || property.status === "rented") && (
+                  <Badge className="ml-2 bg-yellow-500 text-white hover:bg-yellow-600 ring-2 ring-yellow-300">
+                    ⚠️ Rented
+                  </Badge>
+                )}
               </div>
 
               {/* Key Stats */}
@@ -224,7 +279,7 @@ export default function PropertyDetail() {
                   <ul className="space-y-2">
                     {features.map((feature: string, idx: number) => (
                       <li key={idx} className="text-muted-foreground">
-                        {feature}
+                        {formatAmenity(feature)}
                       </li>
                     ))}
                   </ul>
@@ -241,11 +296,11 @@ export default function PropertyDetail() {
                 <CardContent>
                   <div className="space-y-4">
                     <div>
-                      <h3 className="font-semibold mb-2">Services and facilities</h3>
+                      <h3 className="font-semibold mb-3">Services and facilities</h3>
                       <ul className="space-y-2">
                         {amenities.map((amenity: string, idx: number) => (
                           <li key={idx} className="text-muted-foreground">
-                            {amenity}
+                            {formatAmenity(amenity)}
                           </li>
                         ))}
                       </ul>
@@ -266,7 +321,9 @@ export default function PropertyDetail() {
                     <div>
                       <h3 className="font-semibold text-lg">{property.buildingAddress}</h3>
                       <p className="text-muted-foreground">
-                        {property.buildingAddress}, {property.borough}, NY {property.zipcode}
+                        {[property.buildingAddress, property.borough, `NY ${property.zipcode}`]
+                          .filter(Boolean)
+                          .join(", ")}
                       </p>
                     </div>
                     {property.propertyType && (
@@ -311,26 +368,43 @@ export default function PropertyDetail() {
                   <CardTitle>Transit</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="space-y-4">
-                    {transitStations.map((station: any, idx: number) => (
-                      <div key={idx} className="flex justify-between items-center">
-                        <div>
-                          <div className="flex items-center gap-2 mb-1">
-                            {station.routes && station.routes.length > 0 && (
-                              <div className="flex gap-1">
-                                {station.routes.map((route: string, rIdx: number) => (
-                                  <Badge key={rIdx} variant="outline" className="font-mono font-bold">
-                                    {route}
-                                  </Badge>
-                                ))}
-                              </div>
-                            )}
-                            <span className="font-medium">at {station.name}</span>
-                          </div>
-                        </div>
-                        <span className="text-sm text-muted-foreground">{station.distance}</span>
-                      </div>
-                    ))}
+                  <div className="overflow-x-auto">
+                    <table className="w-full">
+                      <thead>
+                        <tr className="border-b">
+                          <th className="text-left py-2 px-2 font-semibold text-sm">Lines</th>
+                          <th className="text-left py-2 px-2 font-semibold text-sm">Station</th>
+                          <th className="text-right py-2 px-2 font-semibold text-sm">Distance (miles)</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {transitStations.map((station: any, idx: number) => (
+                          <tr key={idx} className="border-b last:border-0">
+                            <td className="py-3 px-2">
+                              {station.routes && station.routes.length > 0 && (
+                                <div className="flex gap-1 flex-wrap">
+                                  {station.routes.map((route: string, rIdx: number) => (
+                                    <div
+                                      key={rIdx}
+                                      className="w-7 h-7 rounded-full flex items-center justify-center text-white font-bold text-sm"
+                                      style={{ backgroundColor: SUBWAY_COLORS[route] || '#808183' }}
+                                    >
+                                      {route}
+                                    </div>
+                                  ))}
+                                </div>
+                              )}
+                            </td>
+                            <td className="py-3 px-2">
+                              <span className="font-medium">at {station.name}</span>
+                            </td>
+                            <td className="py-3 px-2 text-right text-sm text-muted-foreground">
+                              {station.distance ? parseFloat(station.distance).toFixed(2) : 'N/A'}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
                   </div>
                 </CardContent>
               </Card>
@@ -401,26 +475,40 @@ export default function PropertyDetail() {
                 </p>
               </CardHeader>
               <CardContent className="space-y-4">
+                {/* Agent Photo */}
+                <div className="flex justify-center">
+                  <img 
+                    src="/milton-headshot.jpg" 
+                    alt={AGENT_INFO.name}
+                    className="w-32 h-32 rounded-full object-cover border-4 border-primary/20"
+                    onError={(e) => {
+                      // Fallback if image doesn't exist
+                      (e.target as HTMLImageElement).style.display = 'none';
+                    }}
+                  />
+                </div>
+
                 <div className="text-center pb-4 border-b">
                   <div className="font-semibold text-lg">{AGENT_INFO.name}</div>
                   <div className="text-sm text-muted-foreground">{AGENT_INFO.title}</div>
                   <div className="text-sm text-muted-foreground">{AGENT_INFO.company}</div>
                 </div>
 
-                <div className="space-y-3">
+                {/* Phone Number */}
+                <div className="text-center">
                   <a 
                     href={`tel:${AGENT_INFO.phone}`}
+                    className="text-2xl font-bold text-primary hover:underline"
                     onClick={() => trackEvent('phone_click', { 
                       source: 'property_detail', 
                       property_id: property.id 
                     })}
                   >
-                    <Button className="w-full gap-2" size="lg">
-                      <Phone className="h-4 w-4" />
-                      Show phone number
-                    </Button>
+                    {AGENT_INFO.phone}
                   </a>
+                </div>
 
+                <div className="space-y-3">
                   <a 
                     href={`mailto:${AGENT_INFO.email}?subject=Inquiry about ${property.address}`}
                     onClick={() => trackEvent('email_click', { 
@@ -448,6 +536,84 @@ export default function PropertyDetail() {
                       Schedule showing
                     </Button>
                   </a>
+
+                  <a 
+                    href={`https://wa.me/${AGENT_INFO.whatsapp}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackEvent('whatsapp_click', { 
+                      source: 'property_detail', 
+                      property_id: property.id 
+                    })}
+                  >
+                    <Button className="w-full gap-2" variant="outline">
+                      <FaWhatsapp className="h-4 w-4" />
+                      WhatsApp
+                    </Button>
+                  </a>
+                </div>
+
+                <Separator />
+
+                {/* Social Media Icons */}
+                <div>
+                  <p className="text-sm font-semibold mb-3 text-center">Connect with me</p>
+                  <div className="flex justify-center gap-3 flex-wrap">
+                    <a 
+                      href={AGENT_INFO.social.instagram} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="text-2xl hover:text-primary transition-colors"
+                      aria-label="Instagram"
+                    >
+                      <FaInstagram />
+                    </a>
+                    <a 
+                      href={AGENT_INFO.social.facebook} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="text-2xl hover:text-primary transition-colors"
+                      aria-label="Facebook"
+                    >
+                      <FaFacebook />
+                    </a>
+                    <a 
+                      href={AGENT_INFO.social.linkedin} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="text-2xl hover:text-primary transition-colors"
+                      aria-label="LinkedIn"
+                    >
+                      <FaLinkedin />
+                    </a>
+                    <a 
+                      href={AGENT_INFO.social.youtube} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="text-2xl hover:text-primary transition-colors"
+                      aria-label="YouTube"
+                    >
+                      <FaYoutube />
+                    </a>
+                    <a 
+                      href={AGENT_INFO.social.tiktok} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="text-2xl hover:text-primary transition-colors"
+                      aria-label="TikTok"
+                    >
+                      <FaTiktok />
+                    </a>
+                    <a 
+                      href={AGENT_INFO.social.twitter} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="text-2xl hover:text-primary transition-colors"
+                      aria-label="Twitter"
+                    >
+                      <FaTwitter />
+                    </a>
+                  </div>
                 </div>
 
                 <Separator />

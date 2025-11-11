@@ -1,8 +1,9 @@
 import { Link } from "wouter";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Bed, Bath, Maximize, MapPin, Train, Calendar } from "lucide-react";
+import { Bed, Bath, Maximize } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import { APP_LOGO } from "@/const";
 
 interface PropertyCardProps {
   property: {
@@ -19,6 +20,9 @@ interface PropertyCardProps {
     localImage?: string | null;
     localImages?: string | null;
     rented: number;
+    status?: string | null;
+    listingType?: string | null;
+    propertyType?: string | null;
     featured: number;
     daysOnMarket?: number | null;
     transitStations?: string | null;
@@ -43,9 +47,14 @@ export default function PropertyCard({ property }: PropertyCardProps) {
     }
   }
 
-  // Parse transit stations
-  const transitStations = property.transitStations ? JSON.parse(property.transitStations) : [];
-  const hasTransit = transitStations.length > 0;
+  // Determine status text
+  const getStatusText = () => {
+    if (property.rented === 1 || property.status === "rented") return "Rented";
+    if (property.status === "sold") return "Sold";
+    return null;
+  };
+
+  const statusText = getStatusText();
 
   const handleClick = () => {
     trackEvent('property_click', {
@@ -67,82 +76,48 @@ export default function PropertyCard({ property }: PropertyCardProps) {
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
           />
           
-          {/* Status Badges */}
-          <div className="absolute top-4 left-4 flex flex-col gap-2">
-            {property.featured === 1 && (
-              <Badge className="bg-amber-500 text-white hover:bg-amber-600 shadow-lg">
-                ⭐ Featured
+          {/* Status Badge - Top Left (only if sold/rented) */}
+          {statusText && (
+            <div className="absolute top-3 left-3 z-10">
+              <Badge 
+                className={`${
+                  statusText === "Rented" 
+                    ? "bg-yellow-600 hover:bg-yellow-700" 
+                    : "bg-gray-700 hover:bg-gray-800"
+                } text-white shadow-lg font-semibold`}
+              >
+                {statusText}
               </Badge>
-            )}
-            {property.neighborhood && (
-              <Badge variant="secondary" className="bg-white/90 text-foreground shadow-lg backdrop-blur-sm">
-                <MapPin className="h-3 w-3 mr-1" />
-                {property.neighborhood}
-              </Badge>
-            )}
-          </div>
-
-          {/* Rented Banner */}
-          {property.rented === 1 && (
-            <div className="absolute top-0 right-0 bg-primary text-primary-foreground px-4 py-2 font-bold transform rotate-12 translate-x-8 translate-y-4 shadow-lg">
-              RENTED
             </div>
           )}
 
-          {/* Days on Market */}
-          {!property.rented && property.daysOnMarket !== null && property.daysOnMarket !== undefined && (
-            <Badge className="absolute bottom-4 right-4 bg-blue-500 text-white shadow-lg">
-              <Calendar className="h-3 w-3 mr-1" />
-              {property.daysOnMarket} {property.daysOnMarket === 1 ? 'day' : 'days'}
-            </Badge>
-          )}
+
         </div>
 
-        <CardContent className="p-4">
-          <div className="mb-2">
-            <h3 className="font-serif text-lg font-bold text-foreground mb-1">
-              {property.address}
-            </h3>
-            {property.borough && (
-              <div className="flex items-center gap-1 text-sm text-muted-foreground">
-                <MapPin className="h-3 w-3" />
-                <span>{property.borough}</span>
-              </div>
-            )}
+        <CardContent className="p-4 space-y-2">
+          {/* Price */}
+          <div className="text-3xl font-bold">
+            ${property.price.toLocaleString()}
           </div>
 
-          <div className="flex items-center justify-between mb-3">
-            <div className="text-2xl font-bold text-primary">
-              ${property.price.toLocaleString()}
-              <span className="text-sm text-muted-foreground font-normal">/mo</span>
-            </div>
-            {hasTransit && (
-              <Badge variant="outline" className="flex items-center gap-1">
-                <Train className="h-3 w-3" />
-                <span className="text-xs">Transit</span>
-              </Badge>
-            )}
+          {/* Property Details with Status */}
+          <div className="text-base text-muted-foreground">
+            {[
+              property.bedrooms && `${property.bedrooms} bd${property.bedrooms !== "1" ? "s" : ""}`,
+              property.bathrooms && `${property.bathrooms} ba`,
+              property.squareFeet && `${property.squareFeet.toLocaleString()} sqft`,
+              statusText && `${statusText}`
+            ].filter(Boolean).join(" | ")}
           </div>
 
-          <div className="flex items-center gap-4 text-sm text-muted-foreground">
-            {property.bedrooms && (
-              <div className="flex items-center gap-1">
-                <Bed className="h-4 w-4" />
-                <span>{property.bedrooms} Bed</span>
-              </div>
-            )}
-            {property.bathrooms && (
-              <div className="flex items-center gap-1">
-                <Bath className="h-4 w-4" />
-                <span>{property.bathrooms} Bath</span>
-              </div>
-            )}
-            {property.squareFeet && (
-              <div className="flex items-center gap-1">
-                <Maximize className="h-4 w-4" />
-                <span>{property.squareFeet.toLocaleString()} sqft</span>
-              </div>
-            )}
+          {/* Address */}
+          <div className="text-base font-medium text-foreground">
+            {property.address}
+          </div>
+
+          {/* Broker Info */}
+          <div className="text-sm text-muted-foreground uppercase">
+            KELLER WILLIAMS NYC
           </div>
         </CardContent>
       </Card>

@@ -338,3 +338,35 @@
 - [x] Add price history, building info, transit sections
 - [x] Test new PropertyDetail layout (dev server running, no errors)
 - [ ] Save checkpoint with complete property data and redesign (IN PROGRESS)
+
+
+## Phase 33: UI Fixes and Enhancements (Current)
+- [x] Fix property cards with "Apartment for Rent", "Condo For Sale", "Co-op for Sale" labels
+- [x] Add watermarks to property card images (For Rent, For Sale, Rented, Sold)
+- [x] Fix property detail images visibility
+- [x] Add watermarks to property detail images
+- [x] Remove old diagonal watermarks
+- [x] Update contact card with social media icons
+- [x] Add agent headshot to contact card
+- [x] Display phone number directly (not "Show phone number")
+- [x] Fix equal housing logo in footer
+- [x] Add proper subway line colors to transit section
+- [x] Add distance header column to transit table
+- [x] Fix double comma in building address
+- [x] Format amenities properly (remove underscores, proper capitalization)
+- [x] Highlight "Rented" status prominently
+- [x] Test all fixes (dev server running, no errors)
+- [ ] Save checkpoint (IN PROGRESS)
+
+
+## Phase 34: Redesign Property Cards to Match Zillow Style (Current)
+- [x] Remove transit badge from property cards
+- [x] Remove neighborhood badge from property cards
+- [x] Remove days on market badge from property cards
+- [x] Remove diagonal watermark from property cards
+- [x] Add small status badge in top-left (Sold, For Sale, For Rent)
+- [x] No heart icon (per user request)
+- [x] Clean up card layout to match Zillow style
+- [x] Update property detail watermarks to be cleaner and more subtle
+- [x] Test new design (dev server running, no errors)
+- [ ] Save checkpoint (IN PROGRESS)

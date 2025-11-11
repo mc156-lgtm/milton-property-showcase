@@ -95,11 +95,12 @@ export default function Footer() {
             </div>
             <div className="mt-6">
               <a href="/fair-housing" className="inline-block hover:opacity-80 transition-opacity">
-                <img 
-                  src="https://www.hud.gov/sites/dfiles/PA/images/equalhousinglogo.png" 
-                  alt="Equal Housing Opportunity" 
-                  className="h-16 w-auto"
-                />
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" className="h-16 w-16">
+                  <rect width="100" height="100" fill="#003366"/>
+                  <path d="M50 20 L80 50 L70 50 L70 80 L60 80 L60 60 L40 60 L40 80 L30 80 L30 50 L20 50 Z" fill="white"/>
+                  <circle cx="50" cy="50" r="45" fill="none" stroke="white" stroke-width="3"/>
+                  <path d="M50 10 A40 40 0 0 1 90 50 A40 40 0 0 1 50 90 A40 40 0 0 1 10 50 A40 40 0 0 1 50 10" fill="none" stroke="white" stroke-width="2"/>
+                </svg>
               </a>
               <p className="text-xs text-muted-foreground mt-2">
                 Equal Housing Opportunity
