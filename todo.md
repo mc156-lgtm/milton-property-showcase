@@ -299,3 +299,15 @@
 - [ ] Test IDX integration with live listings (pending API key)
 - [x] Create admin interface for manual IDX sync
 - [ ] Save checkpoint with all enhancements (IN PROGRESS)
+
+
+## Phase 29: IDX Configuration & Property Card Enhancements (Current)
+- [ ] Request IDX Broker API key from user
+- [ ] Test IDX connection with API key
+- [ ] Sync first batch of featured properties from IDX
+- [x] Enhance property card UI components
+- [x] Add neighborhood badges to property listings
+- [x] Add transit icons to property cards
+- [x] Add "Days on Market" indicators
+- [x] Test enhanced property cards on all pages (dev server confirmed working)
+- [ ] Save checkpoint with visual enhancements
