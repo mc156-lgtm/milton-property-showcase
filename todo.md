@@ -387,3 +387,10 @@
 - [x] Add video embed section to property detail page
 - [x] Test carousel and video functionality (dev server running, no errors)
 - [ ] Save checkpoint (IN PROGRESS)
+
+
+## Phase 37: Fix tRPC Validation Error (Current)
+- [x] Identify source of "expected string, received object" error (properties.list had .optional() wrapper)
+- [x] Fix query parameter type mismatch in Properties page (removed .optional() wrapper)
+- [x] Test Properties page (dev server running, no errors)
+- [ ] Save checkpoint (IN PROGRESS)

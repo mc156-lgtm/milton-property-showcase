@@ -82,7 +82,7 @@ export const appRouter = router({
         bathrooms: z.string().optional(),
         propertyType: z.string().optional(),
         availableOnly: z.boolean().optional(),
-      }).optional())
+      }))
       .query(async ({ input }) => {
         return db.getAllProperties(input);
       }),
