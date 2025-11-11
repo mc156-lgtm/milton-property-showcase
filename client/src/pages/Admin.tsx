@@ -2,7 +2,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Building2, Home, TrendingUp, Users, FileText, Palette, MessageSquare } from "lucide-react";
+import { Building2, Home, TrendingUp, Users, FileText, Palette, MessageSquare, RefreshCw } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { getLoginUrl } from "@/const";
 
@@ -184,6 +184,16 @@ export default function Admin() {
               <h3 className="font-serif text-xl font-bold mb-2">AI Assistant</h3>
               <p className="text-muted-foreground text-sm">
                 Create listings, generate content, modify your website
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => setLocation('/admin/idx')}>
+            <CardContent className="p-6">
+              <RefreshCw className="h-12 w-12 text-primary mb-4" />
+              <h3 className="font-serif text-xl font-bold mb-2">IDX Broker Sync</h3>
+              <p className="text-muted-foreground text-sm">
+                Import live listings from IDX Broker
               </p>
             </CardContent>
           </Card>

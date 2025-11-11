@@ -9,6 +9,7 @@ import { TRPCError } from "@trpc/server";
 import * as db from "./db";
 import { invokeLLM } from "./_core/llm";
 import { AGENT_BRANDING } from "../shared/agent-branding";
+import { syncFeaturedProperties, syncPropertiesBySearch } from "./idx-sync";
 
 // Admin-only procedure
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -30,6 +31,42 @@ export const appRouter = router({
       ctx.res.clearCookie(COOKIE_NAME, { ...cookieOptions, maxAge: -1 });
       return { success: true } as const;
     }),
+  }),
+
+  // IDX Broker sync router
+  idx: router({
+    syncFeatured: adminProcedure
+      .mutation(async () => {
+        const result = await syncFeaturedProperties();
+        return result;
+      }),
+
+    syncBySearch: adminProcedure
+      .input(z.object({
+        city: z.string().optional(),
+        minPrice: z.number().optional(),
+        maxPrice: z.number().optional(),
+        bedrooms: z.number().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        const result = await syncPropertiesBySearch(input);
+        return result;
+      }),
+
+    testConnection: adminProcedure
+      .query(async () => {
+        const { getIDXClient } = await import("./idx-broker");
+        const client = getIDXClient();
+        if (!client) {
+          throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'IDX Broker API key not configured' });
+        }
+        try {
+          await client.getApprovedMLS();
+          return { success: true, message: 'IDX Broker connection successful' };
+        } catch (error: any) {
+          throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: `IDX Broker connection failed: ${error.message}` });
+        }
+      }),
   }),
 
   // Properties router

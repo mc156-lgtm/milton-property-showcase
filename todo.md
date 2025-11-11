@@ -287,3 +287,15 @@
 - [ ] Fix any accessibility issues
 - [ ] Create final checkpoint for deployment
 - [ ] Deploy to production
+
+
+## Phase 28: Property Data Enhancement & IDX Integration (Current)
+- [ ] Parse original CSV to extract complete property data
+- [ ] Update database with bedrooms, bathrooms, square footage, prices
+- [x] Verify all 287 properties display images correctly (API confirmed images present)
+- [x] Research IDX Broker API documentation
+- [x] Set up IDX Broker API credentials (needs user to add API key)
+- [x] Build IDX sync script for automatic property import
+- [ ] Test IDX integration with live listings (pending API key)
+- [x] Create admin interface for manual IDX sync
+- [ ] Save checkpoint with all enhancements (IN PROGRESS)
