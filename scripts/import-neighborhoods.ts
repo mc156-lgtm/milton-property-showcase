@@ -44,7 +44,7 @@ interface NeighborhoodData {
 }
 
 async function importNeighborhoods() {
-  const filePath = "/home/ubuntu/upload/neighborhood_profiles_enriched_v12.json";
+  const filePath = "/home/ubuntu/property-showcase/neighborhood-data/neighborhoods.json";
   const data: NeighborhoodData[] = JSON.parse(fs.readFileSync(filePath, "utf-8"));
   
   console.log(`Found ${data.length} neighborhoods to import`);

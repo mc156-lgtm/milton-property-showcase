@@ -1,0 +1,16 @@
+{
+  "query": "SELECT \n  (SELECT COUNT(*) FROM properties) as properties_count,\n  (SELECT COUNT(*) FROM neighborhoods) as neighborhoods_count,\n  (SELECT COUNT(*) FROM blogPosts) as blog_posts_count,\n  (SELECT COUNT(*) FROM chatConversations) as chat_conversations_count",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user LPLKGFNyZjaeZBf.bca11f9691b7 --database XbrcSUjsTWJKP9DahW4HFF --execute SELECT \n  (SELECT COUNT(*) FROM properties) as properties_count,\n  (SELECT COUNT(*) FROM neighborhoods) as neighborhoods_count,\n  (SELECT COUNT(*) FROM blogPosts) as blog_posts_count,\n  (SELECT COUNT(*) FROM chatConversations) as chat_conversations_count",
+  "rows": [
+    {
+      "properties_count": "287",
+      "neighborhoods_count": "29",
+      "blog_posts_count": "3",
+      "chat_conversations_count": "8"
+    }
+  ],
+  "messages": [],
+  "stdout": "properties_count\tneighborhoods_count\tblog_posts_count\tchat_conversations_count\n287\t29\t3\t8\n",
+  "stderr": "",
+  "execution_time_ms": 54
+}
