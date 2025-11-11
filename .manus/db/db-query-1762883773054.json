@@ -1,0 +1,25 @@
+{
+  "query": "SELECT address FROM properties LIMIT 5",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user LPLKGFNyZjaeZBf.bca11f9691b7 --database XbrcSUjsTWJKP9DahW4HFF --execute SELECT address FROM properties LIMIT 5",
+  "rows": [
+    {
+      "address": "101 Wadsworth Avenue #20D"
+    },
+    {
+      "address": "101 Wadsworth Avenue #30E"
+    },
+    {
+      "address": "101 Wadsworth Avenue #3E"
+    },
+    {
+      "address": "109 Gold Street #2B"
+    },
+    {
+      "address": "109 Gold Street #2C"
+    }
+  ],
+  "messages": [],
+  "stdout": "address\n101 Wadsworth Avenue #20D\n101 Wadsworth Avenue #30E\n101 Wadsworth Avenue #3E\n109 Gold Street #2B\n109 Gold Street #2C\n",
+  "stderr": "",
+  "execution_time_ms": 118
+}

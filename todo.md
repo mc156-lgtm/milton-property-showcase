@@ -326,3 +326,15 @@
 - [x] Clean node_modules and rebuild dependencies
 - [x] Test application after fix (dev server running without errors)
 - [ ] Save checkpoint with fix (IN PROGRESS)
+
+
+## Phase 32: Import Complete Property Data & Redesign PropertyDetail (Current)
+- [x] Parse dataset.csv to extract all property data (prices, neighborhoods, transit, etc.)
+- [x] Create comprehensive import script
+- [x] Match CSV properties to database properties by address
+- [x] Update all property fields with complete data (336 properties updated)
+- [x] Verify all data displays correctly on website
+- [x] Redesign PropertyDetail page to match StreetEasy structure
+- [x] Add price history, building info, transit sections
+- [x] Test new PropertyDetail layout (dev server running, no errors)
+- [ ] Save checkpoint with complete property data and redesign (IN PROGRESS)
