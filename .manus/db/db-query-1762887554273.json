@@ -1,0 +1,9 @@
+{
+  "query": "UPDATE properties SET neighborhood = 'Inwood' WHERE neighborhood = 'Fort George'",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user LPLKGFNyZjaeZBf.bca11f9691b7 --database XbrcSUjsTWJKP9DahW4HFF --execute UPDATE properties SET neighborhood = 'Inwood' WHERE neighborhood = 'Fort George'",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 349
+}

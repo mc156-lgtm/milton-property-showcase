@@ -412,3 +412,14 @@
 - [x] Add DialogTitle to carousel modal for screen readers (added sr-only title)
 - [x] Test carousel accessibility (dev server running, no warnings)
 - [ ] Save checkpoint (IN PROGRESS)
+
+
+## Phase 41: Highlight Rented Status (Current)
+- [ ] Make "Rented" status more prominent on property cards
+- [ ] Test property cards with different statuses
+- [ ] Save checkpoint
+
+## Phase 44: Fort George to Inwood & Rented Status Highlighting (Current)
+- [x] Change all "Fort George" neighborhoods to display as "Inwood" in database
+- [x] Enhance "Rented" status highlighting on property cards with yellow/gold badge
+- [ ] Test changes and save checkpoint

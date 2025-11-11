@@ -82,9 +82,9 @@ export default function PropertyCard({ property }: PropertyCardProps) {
               <Badge 
                 className={`${
                   statusText === "Rented" 
-                    ? "bg-yellow-600 hover:bg-yellow-700" 
-                    : "bg-gray-700 hover:bg-gray-800"
-                } text-white shadow-lg font-semibold`}
+                    ? "bg-yellow-500 hover:bg-yellow-600 text-gray-900" 
+                    : "bg-gray-700 hover:bg-gray-800 text-white"
+                } shadow-xl font-bold text-sm px-3 py-1.5`}
               >
                 {statusText}
               </Badge>
@@ -100,13 +100,12 @@ export default function PropertyCard({ property }: PropertyCardProps) {
             ${property.price.toLocaleString()}
           </div>
 
-          {/* Property Details with Status */}
+          {/* Property Details */}
           <div className="text-base text-muted-foreground">
             {[
               property.bedrooms && `${property.bedrooms} bd${property.bedrooms !== "1" ? "s" : ""}`,
               property.bathrooms && `${property.bathrooms} ba`,
-              property.squareFeet && `${property.squareFeet.toLocaleString()} sqft`,
-              statusText && `${statusText}`
+              property.squareFeet && `${property.squareFeet.toLocaleString()} sqft`
             ].filter(Boolean).join(" | ")}
           </div>
 
