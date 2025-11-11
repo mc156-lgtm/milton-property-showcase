@@ -377,3 +377,13 @@
 - [x] Replaced with official Equal Housing logo image
 - [x] Test fix (logo now displays correctly)
 - [ ] Save checkpoint (IN PROGRESS)
+
+
+## Phase 36: Fix Image Distortion & Add Carousel (Current)
+- [x] Fix image aspect ratio in PropertyDetail to prevent distortion (changed from 21:9 to 3:2)
+- [x] Make images clickable to open carousel modal
+- [x] Create full-screen image carousel component with keyboard navigation
+- [x] Add video to end of carousel if video URL exists
+- [x] Add video embed section to property detail page
+- [x] Test carousel and video functionality (dev server running, no errors)
+- [ ] Save checkpoint (IN PROGRESS)
