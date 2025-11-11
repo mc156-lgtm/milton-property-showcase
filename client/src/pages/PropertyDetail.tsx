@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useRoute } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
@@ -9,14 +8,32 @@ import { Bed, Bath, Maximize, MapPin, Phone, Mail, Calendar, ChevronLeft, Chevro
 import { Link } from "wouter";
 import { MapView } from "@/components/Map";
 import { trackEvent } from "@/lib/analytics";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 export default function PropertyDetail() {
   const [, params] = useRoute("/properties/:slug");
-  const slug = params?.slug;
+  const slug = params?.slug || "";
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
-  // If no slug is provided, show error immediately without making a query
+  // All hooks must be called before any conditional returns
+  const { data: property, isLoading, error } = trpc.properties.getBySlug.useQuery(slug, {
+    enabled: !!slug, // Only run query if slug exists
+  });
+
+  // Track property view
+  useEffect(() => {
+    if (property) {
+      trackEvent('property_view', {
+        property_id: property.id,
+        property_address: property.address,
+        property_price: property.price,
+        property_neighborhood: property.neighborhood || 'unknown',
+        property_borough: property.borough || 'unknown',
+      });
+    }
+  }, [property]);
+
+  // Now handle conditional rendering after all hooks
   if (!slug) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -32,8 +49,6 @@ export default function PropertyDetail() {
       </div>
     );
   }
-
-  const { data: property, isLoading, error } = trpc.properties.getBySlug.useQuery(slug);
 
   if (isLoading) {
     return (
@@ -64,19 +79,6 @@ export default function PropertyDetail() {
   const features = property.features ? JSON.parse(property.features) : [];
   const transitStations = property.transitStations ? JSON.parse(property.transitStations) : [];
   const rentalHistory = property.rentalHistory ? JSON.parse(property.rentalHistory) : [];
-
-  // Track property view
-  useEffect(() => {
-    if (property) {
-      trackEvent('property_view', {
-        property_id: property.id,
-        property_address: property.address,
-        property_price: property.price,
-        property_neighborhood: property.neighborhood || 'unknown',
-        property_borough: property.borough || 'unknown',
-      });
-    }
-  }, [property]);
 
   const nextImage = () => {
     setCurrentImageIndex((prev) => (prev + 1) % images.length);
