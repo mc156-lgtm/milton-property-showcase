@@ -19,6 +19,7 @@ import BlogPost from "./pages/BlogPost";
 import AdminBlog from "./pages/AdminBlog";
 import AdminCanva from "./pages/AdminCanva";
 import AdminCanvaCreate from "./pages/AdminCanvaCreate";
+import AdminAIChat from "./pages/AdminAIChat";
 import Buy from "./pages/Buy";
 import Sell from "./pages/Sell";
 import Rent from "./pages/Rent";
@@ -74,11 +75,12 @@ function Router() {
           <Route path={"/admin/blog"} component={AdminBlog} />
           <Route path={"/admin/canva"} component={AdminCanva} />
           <Route path={"/admin/canva/create"} component={AdminCanvaCreate} />
+          <Route path={"/admin/ai-chat"} component={AdminAIChat} />
           <Route path={"/404"} component={NotFound} />
           <Route component={NotFound} />
         </Switch>
       </main>
-      <Footer />
+      {location !== '/admin/ai-chat' && <Footer />}
     </div>
   );
 }

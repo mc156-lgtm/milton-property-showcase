@@ -4,6 +4,7 @@ import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import { canvaRouter } from "./routers/canva";
+import { chatRouter } from "./chatRouter";
 import { TRPCError } from "@trpc/server";
 import * as db from "./db";
 import { invokeLLM } from "./_core/llm";
@@ -20,6 +21,7 @@ const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
 export const appRouter = router({
   system: systemRouter,
   canva: canvaRouter,
+  chat: chatRouter,
   
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),

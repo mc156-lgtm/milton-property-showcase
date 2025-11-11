@@ -29,6 +29,48 @@
       "when": 1762539440821,
       "tag": "0003_previous_miek",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1762638283057,
+      "tag": "0004_bouncy_wong",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "5",
+      "when": 1762821220826,
+      "tag": "0005_sturdy_nehzno",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1762827727130,
+      "tag": "0006_free_serpent_society",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "5",
+      "when": 1762834072230,
+      "tag": "0007_pink_colonel_america",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "5",
+      "when": 1762834279650,
+      "tag": "0008_absent_lady_vermin",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "5",
+      "when": 1762834567211,
+      "tag": "0009_elite_vampiro",
+      "breakpoints": true
     }
   ]
 }
