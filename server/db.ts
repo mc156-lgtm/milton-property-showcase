@@ -1,6 +1,6 @@
-import { eq } from "drizzle-orm";
+import { eq, desc, and, or, like, gte, lte, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import { InsertUser, users, properties, buildings, neighborhoods, blogPosts, InsertProperty, InsertBuilding, InsertNeighborhood, InsertBlogPost } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -89,4 +89,304 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+// Property queries
+export async function getAllProperties(filters?: {
+  search?: string;
+  neighborhood?: string;
+  borough?: string;
+  minPrice?: number;
+  maxPrice?: number;
+  bedrooms?: string;
+  bathrooms?: string;
+  propertyType?: string;
+  availableOnly?: boolean;
+}) {
+  const db = await getDb();
+  if (!db) return [];
+
+  const conditions = [eq(properties.active, 1)];
+
+  if (filters?.search) {
+    conditions.push(
+      or(
+        like(properties.address, `%${filters.search}%`),
+        like(properties.neighborhood, `%${filters.search}%`),
+        like(properties.borough, `%${filters.search}%`)
+      )!
+    );
+  }
+
+  if (filters?.neighborhood) {
+    conditions.push(eq(properties.neighborhood, filters.neighborhood));
+  }
+
+  if (filters?.borough) {
+    conditions.push(eq(properties.borough, filters.borough));
+  }
+
+  if (filters?.minPrice) {
+    conditions.push(gte(properties.price, filters.minPrice));
+  }
+
+  if (filters?.maxPrice) {
+    conditions.push(lte(properties.price, filters.maxPrice));
+  }
+
+  if (filters?.bedrooms) {
+    conditions.push(eq(properties.bedrooms, filters.bedrooms));
+  }
+
+  if (filters?.bathrooms) {
+    conditions.push(eq(properties.bathrooms, filters.bathrooms));
+  }
+
+  if (filters?.propertyType) {
+    conditions.push(eq(properties.propertyType, filters.propertyType));
+  }
+
+  if (filters?.availableOnly) {
+    conditions.push(eq(properties.rented, 0));
+  }
+
+  return db
+    .select()
+    .from(properties)
+    .where(and(...conditions))
+    .orderBy(desc(properties.createdAt));
+}
+
+export async function getPropertyById(id: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+
+  const result = await db.select().from(properties).where(eq(properties.id, id)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function getPropertyBySlug(slug: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  const result = await db.select().from(properties).where(eq(properties.slug, slug)).limit(1);
+  if (result.length === 0) {
+    throw new Error(`Property not found: ${slug}`);
+  }
+  return result[0];
+}
+
+export async function getFeaturedProperties(limit: number = 6) {
+  const db = await getDb();
+  if (!db) return [];
+
+  return db
+    .select()
+    .from(properties)
+    .where(and(eq(properties.active, 1), eq(properties.featured, 1)))
+    .orderBy(desc(properties.createdAt))
+    .limit(limit);
+}
+
+export async function createProperty(property: InsertProperty) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  const result = await db.insert(properties).values(property);
+  return result;
+}
+
+export async function updateProperty(id: number, property: Partial<InsertProperty>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db.update(properties).set(property).where(eq(properties.id, id));
+}
+
+export async function deleteProperty(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db.delete(properties).where(eq(properties.id, id));
+}
+
+// Building queries
+export async function getAllBuildings() {
+  const db = await getDb();
+  if (!db) return [];
+
+  return db.select().from(buildings).orderBy(desc(buildings.createdAt));
+}
+
+export async function getBuildingBySlug(slug: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+
+  const result = await db.select().from(buildings).where(eq(buildings.slug, slug)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function getPropertiesByBuilding(buildingAddress: string) {
+  const db = await getDb();
+  if (!db) return [];
+
+  return db
+    .select()
+    .from(properties)
+    .where(and(eq(properties.active, 1), eq(properties.buildingAddress, buildingAddress)))
+    .orderBy(desc(properties.createdAt));
+}
+
+export async function createBuilding(building: InsertBuilding) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  const result = await db.insert(buildings).values(building);
+  return result;
+}
+
+// Neighborhood queries
+export async function getAllNeighborhoods() {
+  const db = await getDb();
+  if (!db) return [];
+
+  return db.select().from(neighborhoods).orderBy(neighborhoods.name);
+}
+
+export async function getNeighborhoodBySlug(slug: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+
+  const result = await db.select().from(neighborhoods).where(eq(neighborhoods.slug, slug)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function getPropertiesByNeighborhood(neighborhoodName: string) {
+  const db = await getDb();
+  if (!db) return [];
+
+  return db
+    .select()
+    .from(properties)
+    .where(and(eq(properties.active, 1), eq(properties.neighborhood, neighborhoodName)))
+    .orderBy(desc(properties.createdAt));
+}
+
+export async function createNeighborhood(neighborhood: InsertNeighborhood) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  const result = await db.insert(neighborhoods).values(neighborhood);
+  return result;
+}
+
+export async function updateNeighborhood(name: string, data: Partial<InsertNeighborhood>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db.update(neighborhoods).set(data).where(eq(neighborhoods.name, name));
+  return { success: true };
+}
+
+export async function batchUpdateNeighborhoods(updates: Array<{ name: string; data: Partial<InsertNeighborhood> }>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  let updated = 0;
+  let errors = 0;
+
+  for (const update of updates) {
+    try {
+      await db.update(neighborhoods).set(update.data).where(eq(neighborhoods.name, update.name));
+      updated++;
+    } catch (error) {
+      console.error(`Failed to update ${update.name}:`, error);
+      errors++;
+    }
+  }
+
+  return { updated, errors, total: updates.length };
+}
+
+// Blog queries
+export async function getAllBlogPosts(filters?: { category?: string; search?: string }) {
+  const db = await getDb();
+  if (!db) return [];
+
+  let query = db.select().from(blogPosts);
+  
+  if (filters?.category) {
+    query = query.where(eq(blogPosts.category, filters.category)) as any;
+  }
+  
+  if (filters?.search) {
+    query = query.where(or(
+      like(blogPosts.title, `%${filters.search}%`),
+      like(blogPosts.content, `%${filters.search}%`)
+    )) as any;
+  }
+
+  return query.orderBy(desc(blogPosts.publishedAt));
+}
+
+export async function getBlogPostBySlug(slug: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+
+  const result = await db.select().from(blogPosts).where(eq(blogPosts.slug, slug)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function createBlogPost(post: InsertBlogPost) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  const result = await db.insert(blogPosts).values(post);
+  return result;
+}
+
+export async function updateBlogPost(id: number, data: Partial<InsertBlogPost>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db.update(blogPosts).set(data).where(eq(blogPosts.id, id));
+  return { success: true };
+}
+
+export async function deleteBlogPost(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db.delete(blogPosts).where(eq(blogPosts.id, id));
+  return { success: true };
+}
+
+// Stats queries
+export async function getPropertyStats() {
+  const db = await getDb();
+  if (!db) return { total: 0, available: 0, rented: 0, buildings: 0 };
+
+  const [totalResult] = await db
+    .select({ count: sql<number>`count(*)` })
+    .from(properties)
+    .where(eq(properties.active, 1));
+
+  const [availableResult] = await db
+    .select({ count: sql<number>`count(*)` })
+    .from(properties)
+    .where(and(eq(properties.active, 1), eq(properties.rented, 0)));
+
+  const [rentedResult] = await db
+    .select({ count: sql<number>`count(*)` })
+    .from(properties)
+    .where(and(eq(properties.active, 1), eq(properties.rented, 1)));
+
+  const [buildingsResult] = await db
+    .select({ count: sql<number>`count(*)` })
+    .from(buildings);
+
+  return {
+    total: Number(totalResult?.count || 0),
+    available: Number(availableResult?.count || 0),
+    rented: Number(rentedResult?.count || 0),
+    buildings: Number(buildingsResult?.count || 0),
+  };
+}

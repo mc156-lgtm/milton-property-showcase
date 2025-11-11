@@ -1,0 +1,2174 @@
+{
+  "files_scanned": 14,
+  "total_violations": 10,
+  "total_warnings": 143,
+  "total_info": 75,
+  "files": [
+    {
+      "file": "pasted_content_10.txt",
+      "violations": [],
+      "warnings": [],
+      "info": [],
+      "total_issues": 0
+    },
+    {
+      "file": "pasted_content_11.txt",
+      "violations": [],
+      "warnings": [
+        {
+          "file": "pasted_content_11.txt",
+          "line": 32,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "Diverse",
+          "context": "mium for waterfront access. | Limited but direct transit access to Manhattan. | | **Fort Greene** | >>>Diverse<<< housing stock, adjacent to Fort Greene Park. | Excellent multi-line subway access. | | **Prospect H",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_11.txt",
+          "line": 45,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "vibrant",
+          "context": "as a neighborhood with an \"easy commute\" to Midtown Manhattan.[4] | Excellent N/W subway access and >>>vibrant<<< amenities. | | **Long Island City (LIC)** | Recognized as a neighborhood with an \"easy commute\" to",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_11.txt",
+          "line": 13,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "established",
+          "context": "al Market Positioning | Walkability & Transit Access | |---|---|---| | **Upper West Side** | Highly >>>established<<<, historic housing stock; high cost of living. | Very high walkability, excellent subway access (A,",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_11.txt",
+          "line": 14,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "Traditional",
+          "context": "ry high walkability, excellent subway access (A, B, C, D, 1, 2, 3 lines). | | **Upper East Side** | >>>Traditional<<< luxury market; known for co-ops and private schools. | High walkability; access to 4, 5, 6, Q subwa",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_11.txt",
+          "line": 14,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "ability, excellent subway access (A, B, C, D, 1, 2, 3 lines). | | **Upper East Side** | Traditional >>>luxury<<< market; known for co-ops and private schools. | High walkability; access to 4, 5, 6, Q subway lines",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_11.txt",
+          "line": 15,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "vate schools. | High walkability; access to 4, 5, 6, Q subway lines. | | **Chelsea** | High-density >>>luxury<<< condos and creative industry hub. | Excellent transit and central location for quick city access. |",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_11.txt",
+          "line": 17,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "sale price premium. | Near-perfect walkability; excellent subway access. | | **Tribeca** | Extreme >>>luxury<<< loft conversions; dominant cash buyer segment. | Excellent access to Lower Manhattan business distr",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_11.txt",
+          "line": 28,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "eneral Market Positioning | Transit & Commute Efficiency | |---|---|---| | **Williamsburg** | Prime >>>luxury<<< rental and condo market, high demand due to Manhattan proximity. | L train access; often experience",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_11.txt",
+          "line": 46,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "IC)** | Recognized as a neighborhood with an \"easy commute\" to Midtown Manhattan.[4] | High-density >>>luxury<<< development with minimal commute times. | | **Forest Hills** | Residential focus with co-ops and pr",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        }
+      ],
+      "info": [
+        {
+          "file": "pasted_content_11.txt",
+          "line": 3,
+          "type": "PROTECTED_CLASS_AGE",
+          "severity": "INFO",
+          "text": "age",
+          "context": "neighborhood profiles\u2014specifically median rent by unit size (studio, 1BR, 2BR), population, median >>>age<<<, specific housing stock percentages (% rentals vs. owned), top amenities, and specific school ratin",
+          "recommendation": "Verify \"age\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_11.txt",
+          "line": 30,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "family",
+          "context": "architecture. | | **Park Slope** | Highly sought-after residential area, known for brownstones and >>>family<<< life. | Good access to multiple subway lines and Prospect Park. | | **DUMBO** | High-end condo conv",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        }
+      ],
+      "total_issues": 9
+    },
+    {
+      "file": "pasted_content_12.txt",
+      "violations": [
+        {
+          "file": "pasted_content_12.txt",
+          "line": 12,
+          "type": "AGE_DISCRIMINATION",
+          "severity": "HIGH",
+          "text": "retirees",
+          "context": "y, or Connecticut) . *   **Self-Employed Applicants:** Self-employed or non-employed persons (e.g., >>>retirees<<<) face enhanced scrutiny due to variable income.[3] Landlords may require comprehensive evidence of",
+          "recommendation": "Remove age-related language. Never specify age preferences like \"young professionals\" or \"seniors\"."
+        }
+      ],
+      "warnings": [],
+      "info": [],
+      "total_issues": 1
+    },
+    {
+      "file": "pasted_content_13.txt",
+      "violations": [],
+      "warnings": [],
+      "info": [],
+      "total_issues": 0
+    },
+    {
+      "file": "pasted_content_14.txt",
+      "violations": [],
+      "warnings": [],
+      "info": [],
+      "total_issues": 0
+    },
+    {
+      "file": "pasted_content_15.txt",
+      "violations": [],
+      "warnings": [],
+      "info": [
+        {
+          "file": "pasted_content_15.txt",
+          "line": 7,
+          "type": "PROTECTED_CLASS_MARITAL_STATUS",
+          "severity": "INFO",
+          "text": "single",
+          "context": "e overall median sale price for the boroughs, rather than a specific breakdown by co-op, condo, and >>>single<<<-family home.  | Borough/Area | Median Sales Price (Q1 2025) | Year-over-Year (YoY) Change | Trend |",
+          "recommendation": "Verify \"marital_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_15.txt",
+          "line": 7,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "family",
+          "context": "ll median sale price for the boroughs, rather than a specific breakdown by co-op, condo, and single->>>family<<< home.  | Borough/Area | Median Sales Price (Q1 2025) | Year-over-Year (YoY) Change | Trend | |---|-",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        }
+      ],
+      "total_issues": 0
+    },
+    {
+      "file": "pasted_content_2.txt",
+      "violations": [
+        {
+          "file": "pasted_content_2.txt",
+          "line": 109,
+          "type": "AGE_DISCRIMINATION",
+          "severity": "HIGH",
+          "text": "young professionals",
+          "context": "8.  **Vibe:** Highly fashionable, energetic, and development-heavy, retaining a constant influx of >>>young professionals<<<.  ## Brooklyn Heights 1.  **Overview:** A protected historic district known for its elegant brownst",
+          "recommendation": "Remove age-related language. Never specify age preferences like \"young professionals\" or \"seniors\"."
+        }
+      ],
+      "warnings": [
+        {
+          "file": "pasted_content_2.txt",
+          "line": 25,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "quiet",
+          "context": "**Top Amenities:** Data not available. 7.  **Schools:** Data not available. 8.  **Vibe:** Cultured, >>>quiet<<<, and highly residential, offering a distinguished and stable community feel adjacent to Central Par",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 112,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "quiet",
+          "context": "Brooklyn Heights 1.  **Overview:** A protected historic district known for its elegant brownstones, >>>quiet<<<, tree-lined streets, and stunning harbor views. 2.  **Median Rent:** Data not available. 3.  **Demo",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 119,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "tranquil",
+          "context": "a not available. 7.  **Schools:** Data not available. 8.  **Vibe:** Picturesque, sophisticated, and >>>tranquil<<<, commanding a significant price premium (approx. $1,172 per square foot).[15]  ## Park Slope 1.  **",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 162,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "tranquil",
+          "context": "value, offering strong convenience and cultural amenities.  ## Carroll Gardens 1.  **Overview:** A >>>tranquil<<<, residential neighborhood known for its historic brownstones and unique deep front gardens. 2.  **M",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 169,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "Quiet",
+          "context": "utes. 6.  **Top Amenities:** Data not available. 7.  **Schools:** Data not available. 8.  **Vibe:** >>>Quiet<<<, small-town atmosphere with strong community roots and high-quality local retail.  ## Cobble Hill 1",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 226,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "quiet",
+          "context": "ium price point (Hunters Point is $1,029 per square foot).[15]  ## Forest Hills 1.  **Overview:** A >>>quiet<<<, residential neighborhood famous for its Tudor-style homes and the historic, high-homeownership For",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 256,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "quiet",
+          "context": "nd exceptionally diverse, known for its strong co-op communities.  ## Sunnyside 1.  **Overview:** A >>>quiet<<<, established residential neighborhood known for its quick, efficient commute into Manhattan, offeri",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 303,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "Quiet",
+          "context": "utes. 6.  **Top Amenities:** Data not available. 7.  **Schools:** Data not available. 8.  **Vibe:** >>>Quiet<<<, practical, and highly residential, appealing to families seeking reliable housing options.  ## Kew",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 313,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "Peaceful",
+          "context": "utes. 6.  **Top Amenities:** Data not available. 7.  **Schools:** Data not available. 8.  **Vibe:** >>>Peaceful<<<, heavily residential, and convenient for commuters who prefer a quieter lifestyle.",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 45,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "vibrant",
+          "context": "menities:** Data not available. 7.  **Schools:** Data not available. 8.  **Vibe:** Industrial chic, >>>vibrant<<<, and energetic, defined by its world-class cultural institutions and high-end residential towers.",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 145,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "diverse",
+          "context": "dian Rent:** Data not available. 3.  **Demographics:** Data not available. 4.  **Housing Stock:** A >>>diverse<<< mix of owner-occupied historic rowhouses and larger rental developments. 5.  **Transit Access:** Ex",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 152,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "diverse",
+          "context": "oric character and central convenience.  ## Prospect Heights 1.  **Overview:** A centrally located, >>>diverse<<< neighborhood offering exceptional transit access and bordering cultural institutions. 2.  **Median",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 206,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "vibrant",
+          "context": "ian asking rent increased 2.7% year-over-year in Q2 2025.[2]  ## Astoria 1.  **Overview:** A large, >>>vibrant<<< neighborhood known for its strong food scene, diversity, and efficient transit into Manhattan. 2.",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 246,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "diverse",
+          "context": "ling, and fast-paced, serving as a primary regional center.  ## Jackson Heights 1.  **Overview:** A >>>diverse<<< neighborhood famous for its well-preserved historic garden apartment co-ops. 2.  **Median Rent:** D",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 253,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "diverse",
+          "context": "ot available. 7.  **Schools:** Data not available. 8.  **Vibe:** Historic, dense, and exceptionally >>>diverse<<<, known for its strong co-op communities.  ## Sunnyside 1.  **Overview:** A quiet, established resid",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 276,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "diverse",
+          "context": "ential, with a growing influence from neighboring Bushwick.  ## Woodside 1.  **Overview:** A highly >>>diverse<<<, mid-Queens neighborhood with strong Irish, Filipino, and Latino community representation and good",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 283,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "diverse",
+          "context": "ilable. 7.  **Schools:** Data not available. 8.  **Vibe:** Dense, commuter-friendly, and culturally >>>diverse<<<.  ## Elmhurst 1.  **Overview:** A busy, high-density residential and commercial center in Queens, f",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 293,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "ethnic",
+          "context": "available. 8.  **Vibe:** Bustling, commercially active, and defined by its vast array of authentic >>>ethnic<<< food and shopping.  ## Rego Park 1.  **Overview:** A residential neighborhood characterized by larg",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 28,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "traditional",
+          "context": "eel adjacent to Central Park.  ## Upper East Side 1.  **Overview:** A globally recognized center of >>>traditional<<< luxury, defined by grand avenues, museum access, and exclusive co-op buildings. 2.  **Median Rent:*",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 35,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "conservative",
+          "context": "ties:** Data not available. 7.  **Schools:** Data not available. 8.  **Vibe:** Elegant, formal, and >>>conservative<<<, with a high concentration of institutional wealth and historic prestige.  ## Chelsea 1.  **Overvie",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 256,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "established",
+          "context": "ptionally diverse, known for its strong co-op communities.  ## Sunnyside 1.  **Overview:** A quiet, >>>established<<< residential neighborhood known for its quick, efficient commute into Manhattan, offering relatively",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 28,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "to Central Park.  ## Upper East Side 1.  **Overview:** A globally recognized center of traditional >>>luxury<<<, defined by grand avenues, museum access, and exclusive co-op buildings. 2.  **Median Rent:** Data",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 28,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "exclusive",
+          "context": "** A globally recognized center of traditional luxury, defined by grand avenues, museum access, and >>>exclusive<<< co-op buildings. 2.  **Median Rent:** Data not available. 3.  **Demographics:** Data not available.",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 31,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "Data not available. 3.  **Demographics:** Data not available. 4.  **Housing Stock:** Predominantly >>>luxury<<< co-ops along Fifth and Park Avenues, many requiring high cash purchases and exceptional financial p",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 41,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "t available. 4.  **Housing Stock:** Mixed stock including historic co-ops, renovated lofts, and new >>>luxury<<< condos. New condo developments are subject to the progressive Mansion Tax on purchases over $1 mill",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 58,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "dern affluence and a perpetual buzz of activity.  ## Tribeca 1.  **Overview:** A low-density, ultra->>>luxury<<< loft market featuring converted industrial buildings and high-net-worth residents. 2.  **Median Ren",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 61,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "* Data not available. 3.  **Demographics:** Data not available. 4.  **Housing Stock:** Dominated by >>>luxury<<< condominium lofts. Sales are highly cash-dominant (approx. 65% of new contracts are cash).[8] 5.  *",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 65,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "Exclusive",
+          "context": "utes. 6.  **Top Amenities:** Data not available. 7.  **Schools:** Data not available. 8.  **Vibe:** >>>Exclusive<<<, discreet, and expensive, offering a warehouse-luxe aesthetic and proximity to business centers.  #",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 71,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "available. 3.  **Demographics:** Data not available. 4.  **Housing Stock:** Predominantly high-rise >>>luxury<<< condo conversions and rentals. 5.  **Transit Access:** Highly efficient, transit-rich location [10]",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 102,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "5.[13] The median rent was $3,995 per month.[5]  ## Williamsburg 1.  **Overview:** Brooklyn's prime >>>luxury<<< market, defined by high-rise residential towers and exceptional desirability due to direct proximit",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 105,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "available. 3.  **Demographics:** Data not available. 4.  **Housing Stock:** Dominant market for new >>>luxury<<< condos and rentals; new construction units are subject to the highest closing costs (approx. 6% or",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 132,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "mercial and residential neighborhood situated beneath the Manhattan and Brooklyn bridges, featuring >>>luxury<<< waterfront housing. 2.  **Median Rent:** Data not available. 3.  **Demographics:** Data not availab",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 135,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "Luxury",
+          "context": "Median Rent:** Data not available. 3.  **Demographics:** Data not available. 4.  **Housing Stock:** >>>Luxury<<< condominium loft conversions, reflecting some of the highest pricing in the borough. 5.  **Transit",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 172,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "upscale",
+          "context": "ere with strong community roots and high-quality local retail.  ## Cobble Hill 1.  **Overview:** An >>>upscale<<<, historic brownstone neighborhood, appealing for its quaint residential feel and proximity to the w",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 179,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "exclusive",
+          "context": "**Top Amenities:** Data not available. 7.  **Schools:** Data not available. 8.  **Vibe:** Charming, >>>exclusive<<<, and highly residential, similar to Brooklyn Heights but often considered more intimate.  ## Greenp",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 185,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "3.  **Demographics:** Data not available. 4.  **Housing Stock:** Older housing stock mixed with new >>>luxury<<< waterfront rentals and condos. 5.  **Transit Access:** Primarily the G subway line; ferry access to",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 219,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "* Data not available. 3.  **Demographics:** Data not available. 4.  **Housing Stock:** Dominated by >>>luxury<<< condo and rental high-rise towers (new construction). 5.  **Transit Access:** **Exceptional** via E",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 263,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "* Low-key, practical, and highly valued for location efficiency, providing great access without the >>>luxury<<< price tag of LIC.  ## Ridgewood 1.  **Overview:** A neighborhood straddling the Queens/Brooklyn bor",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 199,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "demographic change",
+          "context": "t available. 8.  **Vibe:** Grand, historic, and community-driven, experiencing rapid investment and >>>demographic change<<<.  ### III. Queens Neighborhoods  The Queens median asking rent increased 2.7% year-over-year in Q2",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        }
+      ],
+      "info": [
+        {
+          "file": "pasted_content_2.txt",
+          "line": 11,
+          "type": "PROTECTED_CLASS_RACE",
+          "severity": "INFO",
+          "text": "race",
+          "context": "d marketing must adhere to the New York State Human Rights Law, prohibiting discrimination based on >>>race<<<, disability, familial status, and other protected characteristics.[1]  ### I. Manhattan Neighborhoo",
+          "recommendation": "Verify \"race\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 276,
+          "type": "PROTECTED_CLASS_RACE",
+          "severity": "INFO",
+          "text": "Latino",
+          "context": "odside 1.  **Overview:** A highly diverse, mid-Queens neighborhood with strong Irish, Filipino, and >>>Latino<<< community representation and good transit options. 2.  **Median Rent:** Data not available. 3.  **D",
+          "recommendation": "Verify \"race\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 109,
+          "type": "PROTECTED_CLASS_AGE",
+          "severity": "INFO",
+          "text": "young",
+          "context": "8.  **Vibe:** Highly fashionable, energetic, and development-heavy, retaining a constant influx of >>>young<<< professionals.  ## Brooklyn Heights 1.  **Overview:** A protected historic district known for its e",
+          "recommendation": "Verify \"age\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 11,
+          "type": "PROTECTED_CLASS_DISABILITY",
+          "severity": "INFO",
+          "text": "disability",
+          "context": "eting must adhere to the New York State Human Rights Law, prohibiting discrimination based on race, >>>disability<<<, familial status, and other protected characteristics.[1]  ### I. Manhattan Neighborhoods  Manhatta",
+          "recommendation": "Verify \"disability\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 91,
+          "type": "PROTECTED_CLASS_MARITAL_STATUS",
+          "severity": "INFO",
+          "text": "single",
+          "context": "e. 4.  **Housing Stock:** Primarily pre-war co-ops and rentals. Properties classified as \"attached\" >>>single<<<-family homes exist in certain parts of the Bronx/Upper Manhattan.[12] 5.  **Transit Access:** Relia",
+          "recommendation": "Verify \"marital_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 115,
+          "type": "PROTECTED_CLASS_MARITAL_STATUS",
+          "severity": "INFO",
+          "text": "single",
+          "context": "a not available. 4.  **Housing Stock:** Dominated by highly valuable historic rowhouses and co-ops; >>>single<<<-family homes here are expensive and rare. 5.  **Transit Access:** Highly efficient transit links (2",
+          "recommendation": "Verify \"marital_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 229,
+          "type": "PROTECTED_CLASS_MARITAL_STATUS",
+          "severity": "INFO",
+          "text": "single",
+          "context": "ble. 3.  **Demographics:** Data not available. 4.  **Housing Stock:** Strong presence of co-ops and >>>single<<<-family houses. Co-op boards operate here as they do in Manhattan, requiring careful financial vetti",
+          "recommendation": "Verify \"marital_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 309,
+          "type": "PROTECTED_CLASS_MARITAL_STATUS",
+          "severity": "INFO",
+          "text": "single",
+          "context": "mographics:** Data not available. 4.  **Housing Stock:** Dominated by co-op apartment buildings and >>>single<<<-family homes. 5.  **Transit Access:** Served by the E and F subway lines, plus LIRR station. Commut",
+          "recommendation": "Verify \"marital_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 18,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "family",
+          "context": "ic, affluent residential neighborhood known for pre-war architecture, cultural proximity, and large >>>family<<<-sized apartments. 2.  **Median Rent:** Data not available. 3.  **Demographics:** Data not available",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 91,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "family",
+          "context": "**Housing Stock:** Primarily pre-war co-ops and rentals. Properties classified as \"attached\" single->>>family<<< homes exist in certain parts of the Bronx/Upper Manhattan.[12] 5.  **Transit Access:** Reliable sub",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 115,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "family",
+          "context": "vailable. 4.  **Housing Stock:** Dominated by highly valuable historic rowhouses and co-ops; single->>>family<<< homes here are expensive and rare. 5.  **Transit Access:** Highly efficient transit links (2, 3, 4,",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 122,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "family",
+          "context": "t price premium (approx. $1,172 per square foot).[15]  ## Park Slope 1.  **Overview:** A desirable, >>>family<<<-centric neighborhood renowned for its well-maintained brownstones and bordering Prospect Park. 2.",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 129,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "families",
+          "context": "able. 7.  **Schools:** Data not available. 8.  **Vibe:** Charming, stable, and highly desirable for >>>families<<<, offering a quintessential Brooklyn residential experience.  ## DUMBO 1.  **Overview:** A high-end",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 229,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "family",
+          "context": "**Demographics:** Data not available. 4.  **Housing Stock:** Strong presence of co-ops and single->>>family<<< houses. Co-op boards operate here as they do in Manhattan, requiring careful financial vetting.[3]",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 239,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "family",
+          "context": "not available. 4.  **Housing Stock:** High-rise residential towers, co-ops, and high-density multi->>>family<<< properties. 5.  **Transit Access:** Major hub with the 7 subway line terminus and LIRR access. Comm",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 269,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "family",
+          "context": "ics:** Data not available. 4.  **Housing Stock:** High number of attached rowhouses (two- and three->>>family<<< buildings) [16]; note that attached lots are excluded from ADU density plans.[17] 5.  **Transit Acc",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 303,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "families",
+          "context": "Schools:** Data not available. 8.  **Vibe:** Quiet, practical, and highly residential, appealing to >>>families<<< seeking reliable housing options.  ## Kew Gardens 1.  **Overview:** A leafy, residential neighborho",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_2.txt",
+          "line": 309,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "family",
+          "context": "ics:** Data not available. 4.  **Housing Stock:** Dominated by co-op apartment buildings and single->>>family<<< homes. 5.  **Transit Access:** Served by the E and F subway lines, plus LIRR station. Commute to Mi",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        }
+      ],
+      "total_issues": 40
+    },
+    {
+      "file": "pasted_content_3.txt",
+      "violations": [],
+      "warnings": [
+        {
+          "file": "pasted_content_3.txt",
+          "line": 36,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "serene",
+          "context": "t transit (2, 3, 4, 5, A, C, R) - \"Easy commute\".[12] (20\u201330 min) | Picturesque, sophisticated, and >>>serene<<<, characterized by high historical value. | | **Park Slope** | Classic family neighborhood known for",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "line": 41,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "Tranquil",
+          "context": "ed historic rowhouses and \"attached\" homes.[13] | Served by the F and G subway lines. (30\u201340 min) | >>>Tranquil<<< and small-town feel with strong community roots. | | **Cobble Hill** | Upscale historic brownstone",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "line": 42,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "quiet",
+          "context": "community roots. | | **Cobble Hill** | Upscale historic brownstone neighborhood, appealing for its >>>quiet<<<, quaint feel. | Protected historic townhouses and residential co-ops. | Served by the F, G, A, C, a",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "line": 54,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "Quiet",
+          "context": "dern, and high-energy, offering minimal commute times at a high price point. | | **Forest Hills** | >>>Quiet<<<, residential neighborhood known for Tudor homes and high homeownership. | Strong presence of co-ops",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "line": 57,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "Quiet",
+          "context": "n) | Historic, dense, and exceptionally diverse, with strong co-op communities. | | **Sunnyside** | >>>Quiet<<< residential area famous for its quick, value-driven Manhattan commute. | Primarily low-rise pre-war",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "line": 61,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "Quiet",
+          "context": "Large, mid-rise co-op and rental apartment buildings. | E, F, M, and R subway lines. (35\u201350 min) | >>>Quiet<<<, practical, and highly residential, known for its convenience to shopping. | | **Kew Gardens** | Le",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "line": 62,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "Peaceful",
+          "context": "artment buildings and single-family homes. | E and F subway lines, plus LIRR station. (35\u201350 min) | >>>Peaceful<<<, heavily residential, and convenient for commuters seeking a quieter lifestyle. |",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "line": 22,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "vibrant",
+          "context": "nd new luxury condos. | Excellent hub via A, C, E, L, 1, 2, 3 lines. (10\u201320 min) | Industrial chic, >>>vibrant<<<, and energetic cultural center. | | **Greenwich Village** | Historic cultural heart of NYC, centere",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "line": 39,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "vibrant",
+          "context": "owers. | Excellent multi-line subway access (B, Q, R, 2, 3, 4, 5, D, N). (25\u201335 min) | Cultured and >>>vibrant<<<, balancing historic preservation with artistic energy. | | **Prospect Heights** | Central location",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "line": 52,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "Vibrant",
+          "context": "tock/Sale Type | Transit Access (Commute to Midtown) | Vibe | |---|---|---|---|---| | **Astoria** | >>>Vibrant<<<, large neighborhood with strong Greek/international heritage and food scene. | Mix of pre-war low-r",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "line": 56,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "diverse",
+          "context": "s. | Excellent via E, F, M, R, and 7 subway lines. (25\u201340 min) | Historic, dense, and exceptionally >>>diverse<<<, with strong co-op communities. | | **Sunnyside** | Quiet residential area famous for its quick, va",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "line": 59,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "diverse",
+          "context": "| Historic and residential, known for its strong architectural character. | | **Woodside** | Highly >>>diverse<<< mid-Queens neighborhood with strong LIRR and subway links. | Mix of residential rentals, co-ops, an",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "line": 59,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "diverse",
+          "context": "all homes. | 7 subway line and LIRR station. (20\u201335 min) | Dense, commuter-friendly, and culturally >>>diverse<<<. | | **Elmhurst** | Busy commercial and high-density residential center. | Primarily rental apartme",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "line": 21,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "Traditional",
+          "context": "B, C lines. (15\u201325 min) | Sophisticated and stable residential community. | | **Upper East Side** | >>>Traditional<<< luxury core, known for grand co-ops and institutions. | Predominantly luxury co-ops; often requires",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "line": 21,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "established",
+          "context": "es. | 4, 5, 6, and Q (Second Ave Subway) lines. (10\u201320 min) | Elegant, formal, and characterized by >>>established<<< wealth and prestige. | | **Chelsea** | Art-centric and central neighborhood with historic lofts and",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "line": 21,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "(15\u201325 min) | Sophisticated and stable residential community. | | **Upper East Side** | Traditional >>>luxury<<< core, known for grand co-ops and institutions. | Predominantly luxury co-ops; often requires high c",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "line": 21,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "per East Side** | Traditional luxury core, known for grand co-ops and institutions. | Predominantly >>>luxury<<< co-ops; often requires high cash/liquidity reserves. | 4, 5, 6, and Q (Second Ave Subway) lines. (1",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "line": 22,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "borhood with historic lofts and galleries. | Mixed stock: industrial lofts, pre-war co-ops, and new >>>luxury<<< condos. | Excellent hub via A, C, E, L, 1, 2, 3 lines. (10\u201320 min) | Industrial chic, vibrant, and",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "line": 24,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "| Intimate, energetic, and extremely sought-after, commanding high prices. | | **Tribeca** | Ultra->>>luxury<<< loft market, defined by high-net-worth residents. | Luxury condo lofts; high concentration of cash",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "line": 24,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "Luxury",
+          "context": "ing high prices. | | **Tribeca** | Ultra-luxury loft market, defined by high-net-worth residents. | >>>Luxury<<< condo lofts; high concentration of cash sales (approx. 65% cash share in Lower Manhattan).[8] | 1,",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "line": 24,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "Exclusive",
+          "context": "5% cash share in Lower Manhattan).[8] | 1, 2, 3, A, C, E lines; quick access to FiDi. (15\u201325 min) | >>>Exclusive<<<, discreet, and expensive, with a warehouse-luxe aesthetic. | | **Financial District** | Transformed",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "line": 25,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "residential area, saw 21% YoY median sale price growth in Lower Manhattan (Q1 2025).[9] | High-rise >>>luxury<<< condo conversions and rentals. | Exceptional multi-line access (2, 3, 4, 5, J, Z, R, W, A, C). (Min",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "line": 35,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "e | Transit Access (Commute to Midtown) | Vibe | |---|---|---|---|---| | **Williamsburg** | Premier >>>luxury<<< rental and condo market; high demand due to Manhattan proximity. | Luxury condo towers and renovate",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "line": 35,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "Luxury",
+          "context": "*Williamsburg** | Premier luxury rental and condo market; high demand due to Manhattan proximity. | >>>Luxury<<< condo towers and renovated warehouse spaces. | L, J, M, Z, G subway lines. (15\u201330 min) | Trendy, en",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "line": 38,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "Luxury",
+          "context": "eel. | | **DUMBO** | High-end commercial and residential area with exceptional waterfront access. | >>>Luxury<<< condominium loft conversions. | A, C, and F subway lines. (20\u201330 min) | Modern, sleek, and high-tec",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "line": 42,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "Upscale",
+          "context": "ines. (30\u201340 min) | Tranquil and small-town feel with strong community roots. | | **Cobble Hill** | >>>Upscale<<< historic brownstone neighborhood, appealing for its quiet, quaint feel. | Protected historic townho",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "line": 42,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "exclusive",
+          "context": "ntial co-ops. | Served by the F, G, A, C, and R lines - \"Easy commute\".[12] (25\u201335 min) | Charming, >>>exclusive<<<, and highly residential. | | **Greenpoint** | Northern Brooklyn neighborhood, rapidly developing wi",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "line": 43,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "ighborhood, rapidly developing with new waterfront towers. | Mix of older wood-frame houses and new >>>luxury<<< rentals/condos. | Primarily the G subway line; ferry access to Manhattan. (30\u201345 min) | Blending in",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "line": 53,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "High-density, modern residential center directly across from Midtown Manhattan. | Dominated by new >>>luxury<<< condo and rental high-rise towers. | **Exceptional** E, M, 7, G, N, W lines. (10\u201320 min) | Sleek, m",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        }
+      ],
+      "info": [
+        {
+          "file": "pasted_content_3.txt",
+          "line": 54,
+          "type": "PROTECTED_CLASS_MARITAL_STATUS",
+          "severity": "INFO",
+          "text": "single",
+          "context": "idential neighborhood known for Tudor homes and high homeownership. | Strong presence of co-ops and >>>single<<<-family houses. | E, F, M, R subway lines, plus LIRR station. (30\u201345 min) | Suburban feel within the",
+          "recommendation": "Verify \"marital_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "line": 62,
+          "type": "PROTECTED_CLASS_MARITAL_STATUS",
+          "severity": "INFO",
+          "text": "single",
+          "context": "al neighborhood next to Forest Park, with co-op stock. | Dominated by co-op apartment buildings and >>>single<<<-family homes. | E and F subway lines, plus LIRR station. (35\u201350 min) | Peaceful, heavily residentia",
+          "recommendation": "Verify \"marital_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "line": 20,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "family",
+          "context": "Transit Access (Commute to Midtown) | Vibe | |---|---|---|---|---| | **Upper West Side** | Classic, >>>family<<<-focused residential area near Central Park. | Dominated by large pre-war co-ops (strict board requi",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "line": 37,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "family",
+          "context": "ue, sophisticated, and serene, characterized by high historical value. | | **Park Slope** | Classic >>>family<<< neighborhood known for brownstones and bordering Prospect Park. | Owner-occupied brownstones and re",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "line": 37,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "family",
+          "context": "and residential co-ops. | Good access via B, D, N, Q, R, 2, 3, 4, 5 lines. (25\u201335 min) | Charming, >>>family<<<-focused, and stable, with a strong neighborhood feel. | | **DUMBO** | High-end commercial and resid",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "line": 54,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "family",
+          "context": "l neighborhood known for Tudor homes and high homeownership. | Strong presence of co-ops and single->>>family<<< houses. | E, F, M, R subway lines, plus LIRR station. (30\u201345 min) | Suburban feel within the city l",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "line": 54,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "families",
+          "context": "y lines, plus LIRR station. (30\u201345 min) | Suburban feel within the city limits, highly appealing to >>>families<<<. | | **Flushing** | Major economic and cultural hub, defined by its high density and commercial act",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "line": 55,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "family",
+          "context": "igh density and commercial activity. | High-rise residential towers, co-ops, and high-density multi->>>family<<< properties. | Major transportation hub: 7 subway line terminus and LIRR. (40\u201360 min) | Extremely de",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "line": 58,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "family",
+          "context": "with preserved, uniform \"attached\" rowhouse architecture. | High number of attached rowhouses/multi->>>family<<< units.[13] | Served by the M and L subway lines. (35\u201345 minutes) | Historic and residential, known",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "line": 61,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "families",
+          "context": "terized by high population density. | | **Rego Park** | Residential area appealing to middle-income >>>families<<< with large co-op complexes. | Large, mid-rise co-op and rental apartment buildings. | E, F, M, and",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_3.txt",
+          "line": 62,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "family",
+          "context": "hborhood next to Forest Park, with co-op stock. | Dominated by co-op apartment buildings and single->>>family<<< homes. | E and F subway lines, plus LIRR station. (35\u201350 min) | Peaceful, heavily residential, and",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        }
+      ],
+      "total_issues": 29
+    },
+    {
+      "file": "pasted_content_4.txt",
+      "violations": [],
+      "warnings": [],
+      "info": [],
+      "total_issues": 0
+    },
+    {
+      "file": "pasted_content_5.txt",
+      "violations": [
+        {
+          "file": "pasted_content_5.txt",
+          "line": 12,
+          "type": "AGE_DISCRIMINATION",
+          "severity": "HIGH",
+          "text": "retirees",
+          "context": "Connecticut).[2, 3] *   **Self-Employed Applicants:** Self-employed or non-employed persons (e.g., >>>retirees<<<) face enhanced scrutiny due to the variable nature of their annual income.[4] Accordingly, in addit",
+          "recommendation": "Remove age-related language. Never specify age preferences like \"young professionals\" or \"seniors\"."
+        }
+      ],
+      "warnings": [],
+      "info": [],
+      "total_issues": 1
+    },
+    {
+      "file": "pasted_content_6.txt",
+      "violations": [],
+      "warnings": [],
+      "info": [],
+      "total_issues": 0
+    },
+    {
+      "file": "pasted_content_7.txt",
+      "violations": [],
+      "warnings": [
+        {
+          "file": "pasted_content_7.txt",
+          "line": 19,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "log/Landing | | homes for sale New York | 8,100 | Medium | Transactional | Property Listing | | NYC >>>luxury<<< apartments | 6,600 | Medium | Transactional | Property Listing | | selling a house NYC cost | 2,400",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_7.txt",
+          "line": 34,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "sting | | Astoria apartments no fee | 4,400 | Medium | Transactional | Property Listing | | Chelsea >>>luxury<<< rentals | 3,600 | Medium | Transactional | Property Listing | | Greenwich Village apartments | 3,60",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_7.txt",
+          "line": 42,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "ting | | Fort Greene homes for sale | 1,300 | Low | Transactional | Property Listing | | Greenpoint >>>luxury<<< apartments | 1,300 | Low | Transactional | Property Listing | | Forest Hills co-op for sale | 1,000",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_7.txt",
+          "line": 56,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "ty Listing | | NYC brownstones for sale | 5,400 | Medium | Transactional | Property Listing | | NYC >>>luxury<<< lofts for sale | 4,400 | Low | Transactional | Property Listing | | townhouses for sale NYC | 2,900",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_7.txt",
+          "line": 62,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "ng | Blog/Listing | | single family attached homes NYC | 700 | Low | Informational | Blog/Guide | | >>>luxury<<< penthouses Manhattan | 600 | Low | Transactional | Property Listing |  ### 4. Buyer/Seller Intent (",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        }
+      ],
+      "info": [
+        {
+          "file": "pasted_content_7.txt",
+          "line": 61,
+          "type": "PROTECTED_CLASS_MARITAL_STATUS",
+          "severity": "INFO",
+          "text": "single",
+          "context": "g/Listing | | garden apartments for sale NYC | 800 | Low | Informational/Listing | Blog/Listing | | >>>single<<< family attached homes NYC | 700 | Low | Informational | Blog/Guide | | luxury penthouses Manhattan",
+          "recommendation": "Verify \"marital_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_7.txt",
+          "line": 61,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "family",
+          "context": "ng | | garden apartments for sale NYC | 800 | Low | Informational/Listing | Blog/Listing | | single >>>family<<< attached homes NYC | 700 | Low | Informational | Blog/Guide | | luxury penthouses Manhattan | 600 |",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        }
+      ],
+      "total_issues": 5
+    },
+    {
+      "file": "pasted_content_8.txt",
+      "violations": [
+        {
+          "file": "pasted_content_8.txt",
+          "line": 10,
+          "type": "FAMILIAL_STATUS_DISCRIMINATION",
+          "severity": "HIGH",
+          "text": "family-friendly",
+          "context": "ability, with 55% of households being car-free.[2]  ## Upper West Side 1.  **Overview:** A classic, >>>family-friendly<<< residential neighborhood known for pre-war co-ops and its proximity to Central Park and Riverside P",
+          "recommendation": "Remove language that discriminates based on familial status. Never use \"no children\", \"adults only\", or \"perfect for families\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 32,
+          "type": "AGE_DISCRIMINATION",
+          "severity": "HIGH",
+          "text": "young professionals",
+          "context": "ive for luxury rentals and sales. 3.  **Demographics:** Diverse, affluent, and heavily populated by >>>young professionals<<< and artists. 4.  **Housing Stock:** A mix of pre-war co-ops, new high-rise condos, and converted in",
+          "recommendation": "Remove age-related language. Never specify age preferences like \"young professionals\" or \"seniors\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 62,
+          "type": "AGE_DISCRIMINATION",
+          "severity": "HIGH",
+          "text": "young professionals",
+          "context": "**Demographics:** Significant population growth due to residential conversion; high percentage of >>>young professionals<<<. 4.  **Housing Stock:** Dominated by high-rise luxury condo conversions and rentals. 5.  **Transit",
+          "recommendation": "Remove age-related language. Never specify age preferences like \"young professionals\" or \"seniors\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 96,
+          "type": "AGE_DISCRIMINATION",
+          "severity": "HIGH",
+          "text": "young professionals",
+          "context": "close to or exceed Manhattan medians due to desirability. 3.  **Demographics:** High percentage of >>>young professionals<<<; high turnover in the rental market. 4.  **Housing Stock:** Modern luxury condos (new construction)",
+          "recommendation": "Remove age-related language. Never specify age preferences like \"young professionals\" or \"seniors\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 136,
+          "type": "AGE_DISCRIMINATION",
+          "severity": "HIGH",
+          "text": "young professionals",
+          "context": "es reflecting high demand. 3.  **Demographics:** Culturally diverse; mix of long-term residents and >>>young professionals<<<. 4.  **Housing Stock:** Tree-lined streets with historic rowhouses and large rental towers. 5.  **T",
+          "recommendation": "Remove age-related language. Never specify age preferences like \"young professionals\" or \"seniors\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 200,
+          "type": "AGE_DISCRIMINATION",
+          "severity": "HIGH",
+          "text": "young professional",
+          "context": "lly lower than core Brooklyn. 3.  **Demographics:** Highly diverse, large Greek and rapidly growing >>>young professional<<< population. 4.  **Housing Stock:** Pre-war low-rise buildings, brick rowhouses, and newer rental bu",
+          "recommendation": "Remove age-related language. Never specify age preferences like \"young professionals\" or \"seniors\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 210,
+          "type": "AGE_DISCRIMINATION",
+          "severity": "HIGH",
+          "text": "Young professionals",
+          "context": "ices are comparable to or exceed high-end Brooklyn due to commute efficiency. 3.  **Demographics:** >>>Young professionals<<< and high-income earners attracted by new construction. 4.  **Housing Stock:** Mostly luxury condomi",
+          "recommendation": "Remove age-related language. Never specify age preferences like \"young professionals\" or \"seniors\"."
+        }
+      ],
+      "warnings": [
+        {
+          "file": "pasted_content_8.txt",
+          "line": 17,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "quiet",
+          "context": "Highly competitive public schools; numerous private school options nearby. 8.  **Vibe:** Cultured, >>>quiet<<<, and highly residential, offering a refined, slightly less frenetic pace than Midtown.  ## Upper Ea",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 104,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "quiet",
+          "context": "ings.  ## Brooklyn Heights 1.  **Overview:** A historic district known for its elegant brownstones, >>>quiet<<<, tree-lined streets, and stunning Manhattan skyline views. 2.  **Median Rent:** Data not available;",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 111,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "serene",
+          "context": "Excellent public schools, strong appeal for families. 8.  **Vibe:** Picturesque, sophisticated, and >>>serene<<<, feeling like a quiet, small city unto itself.  ## Park Slope 1.  **Overview:** A classic Brooklyn",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 111,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "quiet",
+          "context": "s, strong appeal for families. 8.  **Vibe:** Picturesque, sophisticated, and serene, feeling like a >>>quiet<<<, small city unto itself.  ## Park Slope 1.  **Overview:** A classic Brooklyn family neighborhood kn",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 154,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "quiet",
+          "context": "strong transit links maximizing location value.  ## Carroll Gardens 1.  **Overview:** Known for its >>>quiet<<<, tree-lined streets, brownstones with deep front gardens, and Italian-American heritage. 2.  **Medi",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 161,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "Tranquil",
+          "context": "s along Court and Smith Streets. 7.  **Schools:** Well-regarded local public schools. 8.  **Vibe:** >>>Tranquil<<<, small-town feel with strong community roots.  ## Cobble Hill 1.  **Overview:** Another brownstone",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 165,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "quiet",
+          "context": "roximity to the waterfront. 2.  **Median Rent:** Data not available; high pricing reflective of its >>>quiet<<<, upscale nature. 3.  **Demographics:** Affluent and family-oriented. 4.  **Housing Stock:** Protect",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 218,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "quiet",
+          "context": "venient, serving as Manhattan's closest residential satellite.  ## Forest Hills 1.  **Overview:** A >>>quiet<<<, residential neighborhood famous for its Tudor-style homes and the historic Forest Hills Gardens se",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 225,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "peaceful",
+          "context": ".  **Schools:** Highly regarded public schools. 8.  **Vibe:** Suburban feel within the city limits; >>>peaceful<<< and highly desirable for families.  ## Flushing 1.  **Overview:** A major economic, commercial, and",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 248,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "quiet",
+          "context": "for its strong community and affordability relative to Manhattan.  ## Sunnyside 1.  **Overview:** A >>>quiet<<<, residential neighborhood famous for its rapid, efficient commute into Manhattan, offering superior",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 295,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "Quiet",
+          "context": "s Center and Queens Place shopping malls. 7.  **Schools:** Good local public schools. 8.  **Vibe:** >>>Quiet<<<, practical, and highly residential, known for its convenience.  ## Kew Gardens 1.  **Overview:** Hi",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 299,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "quiet",
+          "context": "tock. 2.  **Median Rent:** Data not available; moderate prices, offering a blend of city access and >>>quiet<<< living. 3.  **Demographics:** Stable, family-oriented. 4.  **Housing Stock:** Primarily co-op build",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 305,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "Peaceful",
+          "context": "s:** Forest Park, historic architecture. 7.  **Schools:** Solid local school options. 8.  **Vibe:** >>>Peaceful<<< and heavily wooded, offering a buffer from the city's intensity.",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 32,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "Diverse",
+          "context": "Rent:** Data not available; highly competitive for luxury rentals and sales. 3.  **Demographics:** >>>Diverse<<<, affluent, and heavily populated by young professionals and artists. 4.  **Housing Stock:** A mix o",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 37,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "vibrant",
+          "context": ". 7.  **Schools:** Serviced by solid neighborhood public schools. 8.  **Vibe:** Industrial chic and >>>vibrant<<<, offering a bustling streetscape with world-class cultural amenities.  ## Greenwich Village 1.  **O",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 72,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "diverse",
+          "context": "lend of affordability relative to Downtown, but prices are rising. 3.  **Demographics:** Ethnically >>>diverse<<<; mix of long-term residents and newer arrivals. 4.  **Housing Stock:** Historic brownstones, pre-wa",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 75,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "vibrant",
+          "context": "mmute\" to Midtown.[6] 6.  **Top Amenities:** Apollo Theater, Marcus Garvey Park, Harlem Meer, and a >>>vibrant<<< dining scene. 7.  **Schools:** Wide range of public schools, including strong charter school option",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 82,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "diverse",
+          "context": "Manhattan median. 3.  **Demographics:** High percentage of families and one of the most culturally >>>diverse<<< areas in the city. 4.  **Housing Stock:** Primarily pre-war rental and co-op buildings; some single",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 136,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "diverse",
+          "context": "ata not available; moderate to high prices reflecting high demand. 3.  **Demographics:** Culturally >>>diverse<<<; mix of long-term residents and young professionals. 4.  **Housing Stock:** Tree-lined streets with",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 141,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "vibrant",
+          "context": "id public school options and proximity to higher education institutions. 8.  **Vibe:** Cultured and >>>vibrant<<<, with a distinct blend of historic charm and artistic energy.  ## Prospect Heights 1.  **Overview:*",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 146,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "Diverse",
+          "context": "2.  **Median Rent:** Data not available; prices reflect the ease of commute. 3.  **Demographics:** >>>Diverse<<<, educated population, including staff from nearby institutions. 4.  **Housing Stock:** Brownstones,",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 184,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "diverse",
+          "context": "ending with modern, rapid development.  ## Bedford-Stuyvesant (Bed-Stuy) 1.  **Overview:** A large, >>>diverse<<< neighborhood famous for its expansive collection of Victorian-era brownstones and increasing home p",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 186,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "Diverse",
+          "context": "ore affordable than brownstone neighborhoods closer to Manhattan, but rising. 3.  **Demographics:** >>>Diverse<<<; mix of long-term residents and new homeowners. 4.  **Housing Stock:** Primarily brownstones, rowho",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 198,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "vibrant",
+          "context": "s rental market saw a 2.7% YoY median rent increase in Q2 2025.[10]  ## Astoria 1.  **Overview:** A >>>vibrant<<<, large neighborhood known for its Greek heritage, excellent food scene, and efficient transit into",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 200,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "diverse",
+          "context": "ailable; rents are competitive but generally lower than core Brooklyn. 3.  **Demographics:** Highly >>>diverse<<<, large Greek and rapidly growing young professional population. 4.  **Housing Stock:** Pre-war low-",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 233,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "diverse",
+          "context": "y line terminus and LIRR access. 6.  **Top Amenities:** Flushing Meadows\u2013Corona Park, extensive and >>>diverse<<< dining options, major shopping centers. 7.  **Schools:** Diverse public schools. 8.  **Vibe:** Extr",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 234,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "Diverse",
+          "context": "Meadows\u2013Corona Park, extensive and diverse dining options, major shopping centers. 7.  **Schools:** >>>Diverse<<< public schools. 8.  **Vibe:** Extremely dense, bustling, and commercial, serving as a major regiona",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 240,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "diverse",
+          "context": "ailable; prices are moderate, with high demand for co-op stock. 3.  **Demographics:** Exceptionally >>>diverse<<<, including large South Asian and Latin American communities. 4.  **Housing Stock:** Large, pre-war",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 245,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "vibrant",
+          "context": "cuisine, historic preservation areas. 7.  **Schools:** Good local schools. 8.  **Vibe:** Historic, >>>vibrant<<<, and dense, known for its strong community and affordability relative to Manhattan.  ## Sunnyside 1",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 250,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "Diverse",
+          "context": "ian Rent:** Data not available; prices are moderate due to residential focus. 3.  **Demographics:** >>>Diverse<<<, known for its older Sunnyside Gardens co-op community. 4.  **Housing Stock:** Primarily low-rise p",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 260,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "Diverse",
+          "context": "ot available; rents are moderate and rising, driven by proximity to Brooklyn. 3.  **Demographics:** >>>Diverse<<<, with a mix of established residents and newer arrivals. 4.  **Housing Stock:** Two- and three-fami",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 268,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "diverse",
+          "context": "class character with increasing creative industry presence.  ## Woodside 1.  **Overview:** A highly >>>diverse<<< neighborhood known for its Irish, Filipino, and Latino communities, offering strong transit links.",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 273,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "diverse",
+          "context": "Transit Access:** Excellent: 7 subway line and LIRR station. 6.  **Top Amenities:** Local parks and >>>diverse<<<, affordable ethnic dining. 7.  **Schools:** Local public schools. 8.  **Vibe:** Dense, commuter-fri",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 273,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "ethnic",
+          "context": "cellent: 7 subway line and LIRR station. 6.  **Top Amenities:** Local parks and diverse, affordable >>>ethnic<<< dining. 7.  **Schools:** Local public schools. 8.  **Vibe:** Dense, commuter-friendly, and highly d",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 275,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "diverse",
+          "context": "c dining. 7.  **Schools:** Local public schools. 8.  **Vibe:** Dense, commuter-friendly, and highly >>>diverse<<<.  ## Elmhurst 1.  **Overview:** A commercial and residential center known for its high population d",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 280,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "diverse",
+          "context": "businesses. 2.  **Median Rent:** Data not available; moderate prices. 3.  **Demographics:** Highly >>>diverse<<<. 4.  **Housing Stock:** Rental apartment buildings and co-ops. 5.  **Transit Access:** E, M, R, and",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 283,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "diverse",
+          "context": "sit Access:** E, M, R, and 7 subway lines. 6.  **Top Amenities:** Queens Center Mall nearby, highly >>>diverse<<< food options. 7.  **Schools:** Local public schools. 8.  **Vibe:** Bustling, commercial, and highly",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 20,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "traditional",
+          "context": "fering a refined, slightly less frenetic pace than Midtown.  ## Upper East Side 1.  **Overview:** A >>>traditional<<< hub of wealth and luxury, characterized by grand pre-war co-op buildings and designer flagship stor",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 22,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "established",
+          "context": "t in the city. 3.  **Demographics:** Historically affluent, large population of owner-occupiers and >>>established<<< families. 4.  **Housing Stock:** Predominantly co-ops, with high owner-occupancy rates, particularl",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 27,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "conservative",
+          "context": "eral of the city's highest-rated public and preparatory schools. 8.  **Vibe:** Elegant, formal, and >>>conservative<<<, retaining a high degree of traditional Manhattan charm.  ## Chelsea 1.  **Overview:** A dynamic, a",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 27,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "traditional",
+          "context": "nd preparatory schools. 8.  **Vibe:** Elegant, formal, and conservative, retaining a high degree of >>>traditional<<< Manhattan charm.  ## Chelsea 1.  **Overview:** A dynamic, art-centric neighborhood known for its hi",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 106,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "established",
+          "context": "ly high pricing due to desirability and historic protection. 3.  **Demographics:** Highly affluent, >>>established<<< families, and a stable, high rate of owner-occupancy. 4.  **Housing Stock:** Dominated by protected",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 176,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "established",
+          "context": "ian Rent:** Data not available; prices are high, tracking development. 3.  **Demographics:** Mix of >>>established<<< working-class residents and younger arrivals. 4.  **Housing Stock:** Older wood-frame houses and ne",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 260,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "established",
+          "context": "moderate and rising, driven by proximity to Brooklyn. 3.  **Demographics:** Diverse, with a mix of >>>established<<< residents and newer arrivals. 4.  **Housing Stock:** Two- and three-family attached rowhouses. 5.",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 20,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "s frenetic pace than Midtown.  ## Upper East Side 1.  **Overview:** A traditional hub of wealth and >>>luxury<<<, characterized by grand pre-war co-op buildings and designer flagship stores. 2.  **Median Rent:**",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 31,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "nd galleries, and central location. 2.  **Median Rent:** Data not available; highly competitive for >>>luxury<<< rentals and sales. 3.  **Demographics:** Diverse, affluent, and heavily populated by young professi",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 50,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "ern affluence; intimate, energetic, and highly sought-after.  ## Tribeca 1.  **Overview:** An ultra->>>luxury<<< loft market defined by converted industrial buildings, cobblestone streets, and high-net-worth resi",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 53,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "median income, and large concentration of high-net-worth families. 4.  **Housing Stock:** Primarily >>>luxury<<< condominium lofts; major cash buyer segment dominates sales here.[4] 5.  **Transit Access:** Served",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 57,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "exclusive",
+          "context": "Schools:** Home to high-performing public schools that drive family demand. 8.  **Vibe:** Discreet, >>>exclusive<<<, and industrial-luxe, appealing to finance professionals and celebrities.  ## Financial District (F",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 63,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "l conversion; high percentage of young professionals. 4.  **Housing Stock:** Dominated by high-rise >>>luxury<<< condo conversions and rentals. 5.  **Transit Access:** Exceptional connectivity via 2, 3, 4, 5, A,",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 94,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "nt was **$3,995 per month** in April 2025.[1]  ## Williamsburg 1.  **Overview:** Brooklyn's premier >>>luxury<<< brand, known for its high-rise residential towers, boutique shopping, and nightlife. 2.  **Median R",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 97,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "ercentage of young professionals; high turnover in the rental market. 4.  **Housing Stock:** Modern >>>luxury<<< condos (new construction) and older warehouse conversions. 5.  **Transit Access:** Served primarily",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 127,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "Luxury",
+          "context": "* High percentage of young, affluent professionals and high-income families. 4.  **Housing Stock:** >>>Luxury<<< condominiums converted from industrial spaces. 5.  **Transit Access:** A, C, and F subway lines; hi",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 131,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "luding charter schools. 8.  **Vibe:** Modern, sleek, and high-tech, offering spectacular views at a >>>luxury<<< price point.  ## Fort Greene 1.  **Overview:** A historically rich neighborhood with preserved arch",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 165,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "upscale",
+          "context": "y to the waterfront. 2.  **Median Rent:** Data not available; high pricing reflective of its quiet, >>>upscale<<< nature. 3.  **Demographics:** Affluent and family-oriented. 4.  **Housing Stock:** Protected, histo",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 171,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "exclusive",
+          "context": "o Brooklyn Bridge Park. 7.  **Schools:** Highly sought-after local schools. 8.  **Vibe:** Charming, >>>exclusive<<<, and picturesque, similar to Brooklyn Heights but slightly more intimate.  ## Greenpoint 1.  **Over",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 177,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "orking-class residents and younger arrivals. 4.  **Housing Stock:** Older wood-frame houses and new >>>luxury<<< waterfront rentals/condos. 5.  **Transit Access:** Primarily the G subway line; ferry access to Man",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 208,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "**Overview:** Located directly across from Midtown Manhattan, LIC is dominated by modern, high-rise >>>luxury<<< residential and commercial towers. 2.  **Median Rent:** Data not available; prices are comparable t",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 211,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "professionals and high-income earners attracted by new construction. 4.  **Housing Stock:** Mostly >>>luxury<<< condominium and rental towers (new construction). 5.  **Transit Access:** Exceptional: E, M, 7, G,",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 191,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "demographic change",
+          "context": "tions. 8.  **Vibe:** Grand, historic, and community-driven, experiencing significant investment and >>>demographic change<<<.  ### III. Queens Neighborhoods  The Queens rental market saw a 2.7% YoY median rent increase in Q2",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        }
+      ],
+      "info": [
+        {
+          "file": "pasted_content_8.txt",
+          "line": 228,
+          "type": "PROTECTED_CLASS_RACE",
+          "severity": "INFO",
+          "text": "Asian",
+          "context": "**Overview:** A major economic, commercial, and cultural center for Queens, known for its massive >>>Asian<<<-American population and retail activity. 2.  **Median Rent:** Data not available; moderate to high",
+          "recommendation": "Verify \"race\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 240,
+          "type": "PROTECTED_CLASS_RACE",
+          "severity": "INFO",
+          "text": "Asian",
+          "context": "ith high demand for co-op stock. 3.  **Demographics:** Exceptionally diverse, including large South >>>Asian<<< and Latin American communities. 4.  **Housing Stock:** Large, pre-war co-op buildings centered arou",
+          "recommendation": "Verify \"race\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 268,
+          "type": "PROTECTED_CLASS_RACE",
+          "severity": "INFO",
+          "text": "Latino",
+          "context": "ce.  ## Woodside 1.  **Overview:** A highly diverse neighborhood known for its Irish, Filipino, and >>>Latino<<< communities, offering strong transit links. 2.  **Median Rent:** Data not available; moderate price",
+          "recommendation": "Verify \"race\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 3,
+          "type": "PROTECTED_CLASS_AGE",
+          "severity": "INFO",
+          "text": "age",
+          "context": "eighborhood, such as median rent broken down by studio/1BR/2BR, specific population figures, median >>>age<<<, and granular school ratings, were not available within the scope of the comprehensive market analy",
+          "recommendation": "Verify \"age\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 32,
+          "type": "PROTECTED_CLASS_AGE",
+          "severity": "INFO",
+          "text": "young",
+          "context": "ive for luxury rentals and sales. 3.  **Demographics:** Diverse, affluent, and heavily populated by >>>young<<< professionals and artists. 4.  **Housing Stock:** A mix of pre-war co-ops, new high-rise condos, an",
+          "recommendation": "Verify \"age\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 62,
+          "type": "PROTECTED_CLASS_AGE",
+          "severity": "INFO",
+          "text": "young",
+          "context": "**Demographics:** Significant population growth due to residential conversion; high percentage of >>>young<<< professionals. 4.  **Housing Stock:** Dominated by high-rise luxury condo conversions and rentals.",
+          "recommendation": "Verify \"age\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 96,
+          "type": "PROTECTED_CLASS_AGE",
+          "severity": "INFO",
+          "text": "young",
+          "context": "close to or exceed Manhattan medians due to desirability. 3.  **Demographics:** High percentage of >>>young<<< professionals; high turnover in the rental market. 4.  **Housing Stock:** Modern luxury condos (new",
+          "recommendation": "Verify \"age\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 126,
+          "type": "PROTECTED_CLASS_AGE",
+          "severity": "INFO",
+          "text": "young",
+          "context": "ilable; prices are at the top tier of the Brooklyn market. 3.  **Demographics:** High percentage of >>>young<<<, affluent professionals and high-income families. 4.  **Housing Stock:** Luxury condominiums conver",
+          "recommendation": "Verify \"age\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 136,
+          "type": "PROTECTED_CLASS_AGE",
+          "severity": "INFO",
+          "text": "young",
+          "context": "es reflecting high demand. 3.  **Demographics:** Culturally diverse; mix of long-term residents and >>>young<<< professionals. 4.  **Housing Stock:** Tree-lined streets with historic rowhouses and large rental t",
+          "recommendation": "Verify \"age\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 200,
+          "type": "PROTECTED_CLASS_AGE",
+          "severity": "INFO",
+          "text": "young",
+          "context": "lly lower than core Brooklyn. 3.  **Demographics:** Highly diverse, large Greek and rapidly growing >>>young<<< professional population. 4.  **Housing Stock:** Pre-war low-rise buildings, brick rowhouses, and ne",
+          "recommendation": "Verify \"age\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 210,
+          "type": "PROTECTED_CLASS_AGE",
+          "severity": "INFO",
+          "text": "Young",
+          "context": "ices are comparable to or exceed high-end Brooklyn due to commute efficiency. 3.  **Demographics:** >>>Young<<< professionals and high-income earners attracted by new construction. 4.  **Housing Stock:** Mostly",
+          "recommendation": "Verify \"age\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 43,
+          "type": "PROTECTED_CLASS_MARITAL_STATUS",
+          "severity": "INFO",
+          "text": "single",
+          "context": "m, affluent residents. 4.  **Housing Stock:** Dominated by low-rise walk-ups, co-ops, and expensive >>>single<<<-family townhouses. 5.  **Transit Access:** Excellent transit hub with near-perfect walkability [2];",
+          "recommendation": "Verify \"marital_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 83,
+          "type": "PROTECTED_CLASS_MARITAL_STATUS",
+          "severity": "INFO",
+          "text": "single",
+          "context": "iverse areas in the city. 4.  **Housing Stock:** Primarily pre-war rental and co-op buildings; some >>>single<<<-family \"attatched\" homes exist.[7] 5.  **Transit Access:** A and 1 subway lines provide reliable se",
+          "recommendation": "Verify \"marital_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 107,
+          "type": "PROTECTED_CLASS_MARITAL_STATUS",
+          "severity": "INFO",
+          "text": "single",
+          "context": "a stable, high rate of owner-occupancy. 4.  **Housing Stock:** Dominated by protected brownstones, >>>single<<<-family homes, and historic co-ops. 5.  **Transit Access:** Highly efficient transit links (2, 3, 4,",
+          "recommendation": "Verify \"marital_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 221,
+          "type": "PROTECTED_CLASS_MARITAL_STATUS",
+          "severity": "INFO",
+          "text": "single",
+          "context": "able, affluent population with high rates of homeownership. 4.  **Housing Stock:** Co-op buildings, >>>single<<<-family homes, and historic pre-war buildings. 5.  **Transit Access:** E, F, M, R subway lines, plus",
+          "recommendation": "Verify \"marital_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 301,
+          "type": "PROTECTED_CLASS_MARITAL_STATUS",
+          "severity": "INFO",
+          "text": "single",
+          "context": "3.  **Demographics:** Stable, family-oriented. 4.  **Housing Stock:** Primarily co-op buildings and >>>single<<<-family homes. 5.  **Transit Access:** E and F subway lines, plus LIRR station. 6.  **Top Amenities:",
+          "recommendation": "Verify \"marital_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 10,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "family",
+          "context": "ability, with 55% of households being car-free.[2]  ## Upper West Side 1.  **Overview:** A classic, >>>family<<<-friendly residential neighborhood known for pre-war co-ops and its proximity to Central Park and Ri",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 12,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "families",
+          "context": "dian. 3.  **Demographics:** Known for high median income and a large population of older adults and >>>families<<<.[3] 4.  **Housing Stock:** Dominated by large co-op buildings, with high rates of owner-occupancy.",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 22,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "families",
+          "context": "y. 3.  **Demographics:** Historically affluent, large population of owner-occupiers and established >>>families<<<. 4.  **Housing Stock:** Predominantly co-ops, with high owner-occupancy rates, particularly in Fift",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 43,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "family",
+          "context": "uent residents. 4.  **Housing Stock:** Dominated by low-rise walk-ups, co-ops, and expensive single->>>family<<< townhouses. 5.  **Transit Access:** Excellent transit hub with near-perfect walkability [2]; served",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 52,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "families",
+          "context": "ographics:** Low residential density, high median income, and large concentration of high-net-worth >>>families<<<. 4.  **Housing Stock:** Primarily luxury condominium lofts; major cash buyer segment dominates sale",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 56,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "family",
+          "context": ", and the Tribeca Film Festival. 7.  **Schools:** Home to high-performing public schools that drive >>>family<<< demand. 8.  **Vibe:** Discreet, exclusive, and industrial-luxe, appealing to finance professionals",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 82,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "families",
+          "context": "nt:** Data not available; lower than the Manhattan median. 3.  **Demographics:** High percentage of >>>families<<< and one of the most culturally diverse areas in the city. 4.  **Housing Stock:** Primarily pre-war",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 83,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "family",
+          "context": "areas in the city. 4.  **Housing Stock:** Primarily pre-war rental and co-op buildings; some single->>>family<<< \"attatched\" homes exist.[7] 5.  **Transit Access:** A and 1 subway lines provide reliable service d",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 106,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "families",
+          "context": "ing due to desirability and historic protection. 3.  **Demographics:** Highly affluent, established >>>families<<<, and a stable, high rate of owner-occupancy. 4.  **Housing Stock:** Dominated by protected brownsto",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 107,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "family",
+          "context": "le, high rate of owner-occupancy. 4.  **Housing Stock:** Dominated by protected brownstones, single->>>family<<< homes, and historic co-ops. 5.  **Transit Access:** Highly efficient transit links (2, 3, 4, 5, A,",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 110,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "families",
+          "context": "numerous classic bookstores and cafes. 7.  **Schools:** Excellent public schools, strong appeal for >>>families<<<. 8.  **Vibe:** Picturesque, sophisticated, and serene, feeling like a quiet, small city unto itself",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 114,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "family",
+          "context": ", feeling like a quiet, small city unto itself.  ## Park Slope 1.  **Overview:** A classic Brooklyn >>>family<<< neighborhood known for its immaculate brownstones, highly regarded public schools, and bordering Pr",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 115,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "family",
+          "context": "and bordering Prospect Park. 2.  **Median Rent:** Data not available; high rents reflecting strong >>>family<<< demand. 3.  **Demographics:** Affluent families with children; stable, high owner-occupancy rates.",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 116,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "families",
+          "context": "t:** Data not available; high rents reflecting strong family demand. 3.  **Demographics:** Affluent >>>families<<< with children; stable, high owner-occupancy rates. 4.  **Housing Stock:** Primarily brownstones, co",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 116,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "children",
+          "context": "available; high rents reflecting strong family demand. 3.  **Demographics:** Affluent families with >>>children<<<; stable, high owner-occupancy rates. 4.  **Housing Stock:** Primarily brownstones, co-ops, and rent",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 121,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "family",
+          "context": "* Renowned for some of Brooklyn's top public elementary and middle schools. 8.  **Vibe:** Charming, >>>family<<<-focused, and politically active, with a village-like atmosphere.  ## DUMBO 1.  **Overview:** Down U",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 126,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "families",
+          "context": "klyn market. 3.  **Demographics:** High percentage of young, affluent professionals and high-income >>>families<<<. 4.  **Housing Stock:** Luxury condominiums converted from industrial spaces. 5.  **Transit Access:",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 166,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "family",
+          "context": "available; high pricing reflective of its quiet, upscale nature. 3.  **Demographics:** Affluent and >>>family<<<-oriented. 4.  **Housing Stock:** Protected, historic townhouses and co-ops. 5.  **Transit Access:**",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 221,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "family",
+          "context": "ffluent population with high rates of homeownership. 4.  **Housing Stock:** Co-op buildings, single->>>family<<< homes, and historic pre-war buildings. 5.  **Transit Access:** E, F, M, R subway lines, plus LIRR s",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 225,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "families",
+          "context": "blic schools. 8.  **Vibe:** Suburban feel within the city limits; peaceful and highly desirable for >>>families<<<.  ## Flushing 1.  **Overview:** A major economic, commercial, and cultural center for Queens, known",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 261,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "family",
+          "context": "erse, with a mix of established residents and newer arrivals. 4.  **Housing Stock:** Two- and three->>>family<<< attached rowhouses. 5.  **Transit Access:** Served by the M and L subway lines. 6.  **Top Amenities",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 289,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "families",
+          "context": "ping centers. 2.  **Median Rent:** Data not available; moderate pricing, appealing to middle-income >>>families<<<. 3.  **Demographics:** Stable residential community. 4.  **Housing Stock:** Large, mid-rise co-op a",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 300,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "family",
+          "context": "e; moderate prices, offering a blend of city access and quiet living. 3.  **Demographics:** Stable, >>>family<<<-oriented. 4.  **Housing Stock:** Primarily co-op buildings and single-family homes. 5.  **Transit A",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        },
+        {
+          "file": "pasted_content_8.txt",
+          "line": 301,
+          "type": "PROTECTED_CLASS_FAMILIAL_STATUS",
+          "severity": "INFO",
+          "text": "family",
+          "context": "emographics:** Stable, family-oriented. 4.  **Housing Stock:** Primarily co-op buildings and single->>>family<<< homes. 5.  **Transit Access:** E and F subway lines, plus LIRR station. 6.  **Top Amenities:** Fore",
+          "recommendation": "Verify \"familial_status\" reference is in legal/educational context only"
+        }
+      ],
+      "total_issues": 67
+    },
+    {
+      "file": "pasted_content_9.txt",
+      "violations": [],
+      "warnings": [
+        {
+          "file": "pasted_content_9.txt",
+          "line": 18,
+          "type": "STEERING_BLOCKBUSTING",
+          "severity": "MEDIUM",
+          "text": "luxury",
+          "context": "opment contracts and 62% of resales.[7] Sellers seeking a fast, secure closing, particularly in the >>>luxury<<< segment, should prioritize marketing to this liquid buyer pool. *   **Factor in Seller Closing Cost",
+          "recommendation": "Remove subjective language that could constitute steering or blockbusting. Avoid terms like \"safe\", \"quiet\", \"changing\", \"good schools\", \"property values\"."
+        }
+      ],
+      "info": [],
+      "total_issues": 1
+    }
+  ]
+}

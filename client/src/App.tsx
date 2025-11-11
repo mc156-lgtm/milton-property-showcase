@@ -1,20 +1,85 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
-import { Route, Switch } from "wouter";
+import { Route, Switch, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import Properties from "./pages/Properties";
+import PropertyDetail from "./pages/PropertyDetail";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
+import Admin from "./pages/Admin";
+import AdminProperties from "./pages/AdminProperties";
+import AdminAIContent from "./pages/AdminAIContent";
+import Neighborhoods from "./pages/Neighborhoods";
+import NeighborhoodDetail from "./pages/NeighborhoodDetail";
+import Blog from "./pages/Blog";
+import BlogPost from "./pages/BlogPost";
+import AdminBlog from "./pages/AdminBlog";
+import AdminCanva from "./pages/AdminCanva";
+import AdminCanvaCreate from "./pages/AdminCanvaCreate";
+import Buy from "./pages/Buy";
+import Sell from "./pages/Sell";
+import Rent from "./pages/Rent";
+import FAREAct from "./pages/FAREAct";
+import FairHousing from "./pages/FairHousing";
+import CoopVsCondo from "./pages/CoopVsCondo";
+import ClosingCosts from "./pages/ClosingCosts";
+import MarketData from "./pages/MarketData";
+import RentalRequirements from "./pages/RentalRequirements";
+import TransitGuide from "./pages/TransitGuide";
+import MortgageLenders from "./pages/MortgageLenders";
+import Navigation from "./components/Navigation";
+import Footer from "./components/Footer";
+import { trackPageView } from "./lib/analytics";
+import { useEffect } from "react";
 
 function Router() {
-  // make sure to consider if you need authentication for certain routes
+  const [location] = useLocation();
+  
+  // Track page views on route changes
+  useEffect(() => {
+    trackPageView(location);
+  }, [location]);
+  
   return (
-    <Switch>
-      <Route path={"/"} component={Home} />
-      <Route path={"/404"} component={NotFound} />
-      {/* Final fallback route */}
-      <Route component={NotFound} />
-    </Switch>
+    <div className="flex flex-col min-h-screen">
+      <Navigation />
+      <main className="flex-1">
+        <Switch>
+          <Route path={"/"} component={Home} />
+          <Route path={"/properties"} component={Properties} />
+          <Route path={"/properties/:slug"} component={PropertyDetail} />
+          <Route path={"/buy"} component={Buy} />
+          <Route path={"/sell"} component={Sell} />
+          <Route path={"/rent"} component={Rent} />
+          <Route path={"/fare-act"} component={FAREAct} />
+          <Route path={"/fair-housing"} component={FairHousing} />
+          <Route path={"/coop-vs-condo"} component={CoopVsCondo} />
+          <Route path={"/closing-costs"} component={ClosingCosts} />
+          <Route path={"/market-data"} component={MarketData} />
+          <Route path={"/rental-requirements"} component={RentalRequirements} />
+          <Route path={"/transit-guide"} component={TransitGuide} />
+          <Route path={"/mortgage-lenders"} component={MortgageLenders} />
+          <Route path={"/about"} component={About} />
+          <Route path={"/contact"} component={Contact} />
+          <Route path={"/admin"} component={Admin} />
+          <Route path={"/admin/properties"} component={AdminProperties} />
+          <Route path={"/admin/ai-content"} component={AdminAIContent} />
+          <Route path={"/neighborhoods"} component={Neighborhoods} />
+          <Route path={"/neighborhoods/:slug"} component={NeighborhoodDetail} />
+          <Route path={"/blog"} component={Blog} />
+          <Route path={"/blog/:slug"} component={BlogPost} />
+          <Route path={"/admin/blog"} component={AdminBlog} />
+          <Route path={"/admin/canva"} component={AdminCanva} />
+          <Route path={"/admin/canva/create"} component={AdminCanvaCreate} />
+          <Route path={"/404"} component={NotFound} />
+          <Route component={NotFound} />
+        </Switch>
+      </main>
+      <Footer />
+    </div>
   );
 }
 

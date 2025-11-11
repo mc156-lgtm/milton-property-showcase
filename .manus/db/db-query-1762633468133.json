@@ -1,0 +1,18 @@
+{
+  "query": "SELECT name, borough, description, features, transit, demographics FROM neighborhoods WHERE name = 'Upper West Side' LIMIT 1",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user LPLKGFNyZjaeZBf.bca11f9691b7 --database XbrcSUjsTWJKP9DahW4HFF --execute SELECT name, borough, description, features, transit, demographics FROM neighborhoods WHERE name = 'Upper West Side' LIMIT 1",
+  "rows": [
+    {
+      "name": "Upper West Side",
+      "borough": "Manhattan",
+      "description": "A classic, affluent residential neighborhood known for pre-war architecture, cultural proximity, and large family-sized apartments.",
+      "features": "{\"housing\":\"Heavily dominated by desirable pre-war co-op buildings, requiring strict board approval and high liquid assets.[3]\",\"vibe\":\"Cultured, and highly residential, offering a distinguished and stable community feel adjacent to Central Park.\",\"commuteTime\":\"15–25\"}",
+      "transit": "{\"description\":\"Excellent connectivity via the 1, 2, 3 (express/local) and B, C (local) subway lines. Commute to Midtown: 15–25 minutes.\",\"commuteTime\":\"15–25\"}",
+      "demographics": "NULL"
+    }
+  ],
+  "messages": [],
+  "stdout": "name\tborough\tdescription\tfeatures\ttransit\tdemographics\nUpper West Side\tManhattan\tA classic, affluent residential neighborhood known for pre-war architecture, cultural proximity, and large family-sized apartments.\t{\"housing\":\"Heavily dominated by desirable pre-war co-op buildings, requiring strict board approval and high liquid assets.[3]\",\"vibe\":\"Cultured, and highly residential, offering a distinguished and stable community feel adjacent to Central Park.\",\"commuteTime\":\"15–25\"}\t{\"description\":\"Excellent connectivity via the 1, 2, 3 (express/local) and B, C (local) subway lines. Commute to Midtown: 15–25 minutes.\",\"commuteTime\":\"15–25\"}\tNULL\n",
+  "stderr": "",
+  "execution_time_ms": 55
+}

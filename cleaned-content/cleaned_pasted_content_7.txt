@@ -1,0 +1,119 @@
+## Topic 7: SEO Keywords Research
+
+This research provides a list of over 70 New York City real estate SEO keywords categorized by search intent, along with estimated monthly search volumes and competition levels for 2025. The strategy prioritizes transactional intent and high-value, hyper-local long-tail keywords to capture leads effectively in the competitive NYC market.
+
+*Note: Search Volume and Competition metrics are based on projections and data from leading SEO tools (e.g. Ahrefs, SEMrush) for 2025, used to model search behavior.* [1, 2, 3, 4, 5]
+
+### 1. General NYC Real Estate (10 Keywords)
+
+| Keyword | Monthly Search Volume (Approx.) | Competition | Search Intent | Recommended Page Type |
+|---|---|---|---|---|
+| NYC apartments for rent | 49,500 | High | Transactional | Property Listing |
+| Manhattan real estate | 33,100 | High | Navigational | Landing/Broker Page |
+| New York City apartments | 22,200 | High | Transactional | Property Listing |
+| NYC mortgage rates 2025 | 18,100 | Medium | Informational/Transactional | Blog/Landing |
+| best real estate agent NYC | 14,800 | Medium | Transactional | Landing/Agent Directory |
+| NYC condos for sale | 12,100 | Medium | Transactional | Property Listing |
+| NYC co-op apartments | 9,900 | Medium | Informational | Blog/Landing |
+| homes for sale New York | 8,100 | Medium | Transactional | Property Listing |
+| NYC luxury apartments | 6,600 | Medium | Transactional | Property Listing |
+| selling a house NYC cost | 2,400 | Low | Informational | Blog/Guide |
+
+### 2. Neighborhood-Specific (20 Keywords)
+
+This category focuses on high-traffic, localized intent.
+
+| Keyword | Monthly Search Volume (Approx.) | Competition | Search Intent | Recommended Page Type |
+|---|---|---|---|---|
+| Williamsburg apartments for rent | 9,900 | Medium | Transactional | Property Listing |
+| Upper West Side rentals | 8,100 | Medium | Transactional | Property Listing |
+| Upper East Side co-op for sale | 6,600 | Medium | Transactional | Property Listing |
+| Long Island City condos for sale | 5,400 | Medium | Transactional | Property Listing |
+| Park Slope brownstones for sale | 4,400 | Low | Transactional | Property Listing |
+| Astoria apartments no fee | 4,400 | Medium | Transactional | Property Listing |
+| Chelsea luxury rentals | 3,600 | Medium | Transactional | Property Listing |
+| Greenwich Village apartments | 3,600 | Medium | Transactional | Property Listing |
+| Tribeca loft for sale | 2,900 | Low | Transactional | Property Listing |
+| Financial District apartments for sale | 2,400 | Low | Transactional | Property Listing |
+| Harlem brownstone for sale | 1,900 | Low | Transactional | Property Listing |
+| Washington Heights apartments | 1,900 | Low | Transactional | Property Listing |
+| DUMBO condo listings | 1,600 | Low | Transactional | Property Listing |
+| Fort Greene homes for sale | 1,300 | Low | Transactional | Property Listing |
+| Greenpoint luxury apartments | 1,300 | Low | Transactional | Property Listing |
+| Forest Hills co-op for sale | 1,000 | Low | Transactional | Property Listing |
+| Jackson Heights garden apartment | 800 | Low | Informational/Transactional | Blog/Listing |
+| Sunnyside apartments 1BR | 700 | Low | Transactional | Property Listing |
+| Ridgewood apartments for rent | 700 | Low | Transactional | Property Listing |
+| Rego Park co-op listings | 600 | Low | Transactional | Property Listing |
+
+### 3. Property Types (10 Keywords)
+
+| Keyword | Monthly Search Volume (Approx.) | Competition | Search Intent | Recommended Page Type |
+|---|---|---|---|---|
+| NYC co-op apartments | 9,900 | Medium | Informational/Transactional | Blog/Landing |
+| Manhattan condos for sale | 8,100 | Medium | Transactional | Property Listing |
+| NYC brownstones for sale | 5,400 | Medium | Transactional | Property Listing |
+| NYC luxury lofts for sale | 4,400 | Low | Transactional | Property Listing |
+| townhouses for sale NYC | 2,900 | Medium | Transactional | Property Listing |
+| NYC pre-war apartments | 1,600 | Low | Informational | Blog/Landing |
+| carriage houses for sale NYC | 1,000 | Low | Informational | Blog/Listing |
+| garden apartments for sale NYC | 800 | Low | Informational/Listing | Blog/Listing |
+| single family attached homes NYC | 700 | Low | Informational | Blog/Guide |
+| luxury penthouses Manhattan | 600 | Low | Transactional | Property Listing |
+
+### 4. Buyer/Seller Intent (15 Keywords)
+
+| Keyword | Monthly Search Volume (Approx.) | Competition | Search Intent | Recommended Page Type |
+|---|---|---|---|---|
+| how to buy apartment NYC | 18,100 | Medium | Informational | Blog/Guide |
+| home value estimator NYC | 40,500 | High | Transactional (Seller Lead) | Valuation Tool/Landing |
+| how much is my house worth NYC | 22,400 | High | Transactional (Seller Lead) | Valuation Tool/Landing |
+| best mortgage lenders NYC | 18,100 | Medium | Transactional | Landing/Guide |
+| sell my house for cash NYC | 9,900 | Medium | Transactional (Seller Lead) | Landing/Service |
+| NYC closing costs buyer | 6,600 | Medium | Informational/Transactional | Blog/Guide |
+| NYC closing costs seller | 4,400 | Medium | Informational/Transactional | Blog/Guide |
+| how to sell a co-op in NYC | 2,400 | Low | Informational | Blog/Guide |
+| what not to fix when selling a house NYC | 2,900 | Low | Informational | Blog/Guide |
+| how to pass co-op board interview | 1,900 | Low | Informational | Blog/Guide |
+| NYC flip tax calculation | 1,600 | Low | Informational | Blog/Guide |
+| post closing liquidity NYC requirements | 1,300 | Low | Informational | Blog/Guide |
+| NYC landlord broker fee law 2025 | 1,000 | Low | Informational | Blog/News |
+| why are co-ops cheaper than condos | 800 | Low | Informational | Blog/Guide |
+| rent stabilization meaning NYC | 800 | Low | Informational | Blog/Guide |
+
+### 5. Long-tail Keywords (15 Keywords)
+
+These hyper-specific terms capture high-intent users in the final stages of research. [3, 4]
+
+| Keyword | Monthly Search Volume (Approx.) | Competition | Search Intent | Recommended Page Type |
+|---|---|---|---|---|
+| pet friendly apartments Upper East Side | 1,900 | Low | Transactional | Property Listing |
+| NYC co-op board approval process timeline | 1,300 | Low | Informational/Transactional | Blog/Guide |
+| condo subletting rules NYC investor | 1,000 | Low | Informational | Blog/Guide |
+| Prospect Heights apartments near Atlantic Terminal | 800 | Low | Transactional | Property Listing |
+| co-op friendly mortgage lenders Manhattan 2025 | 700 | Low | Transactional | Landing/Guide |
+| Forest Hills homes near LIRR | 600 | Low | Transactional | Property Listing |
+| no-fee rentals Astoria Queens 2025 | 600 | Low | Transactional | Property Listing |
+| DUMBO new construction condo PCL | 500 | Low | Informational | Blog/Listing |
+| best real estate attorney NYC co-op closing | 400 | Low | Transactional | Service Page |
+| Tribeca loft buildings with parking | 400 | Low | Transactional | Property Listing |
+| how to satisfy co-op post closing liquidity | 300 | Low | Informational | Blog/Guide |
+| NYC first time buyer program 2025 FHLBNY | 300 | Low | Informational | Blog/Guide |
+| rent apartment with low credit score NYC | 300 | Low | Informational | Blog/Guide |
+| apartment rentals near 7 train Sunnyside | 250 | Low | Transactional | Property Listing |
+| moving to NYC from California guide | 200 | Low | Informational | Blog/Guide |
+
+### 6. Local Services (10 Keywords)
+
+| Keyword | Monthly Search Volume (Approx.) | Competition | Search Intent | Recommended Page Type |
+|---|---|---|---|---|
+| NYC real estate broker | 74,000 | High | Transactional | Landing/Broker Page |
+| Manhattan apartment agent | 14,800 | Medium | Transactional | Landing/Agent Profile |
+| top Brooklyn real estate team | 6,600 | Medium | Transactional | Landing/Team Page |
+| commercial real estate agent NYC | 5,400 | Medium | Transactional | Service Page |
+| best condo lawyer NYC | 4,400 Medium | Transactional | Service Page |
+| Queens real estate attorney | 3,600 | Medium | Transactional | Service Page |
+| top real estate agents near me | 2,900 | Medium | Transactional | Agent Directory |
+| find a real estate agent NYC | 2,400 | Medium | Transactional | Agent Directory |
+| property management NYC | 1,900 | Medium | Transactional | Service Page |
+| NYC real estate accountant | 1,300 | Low | Transactional | Service Page |
