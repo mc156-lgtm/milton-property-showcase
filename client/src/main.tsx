@@ -6,14 +6,7 @@ import { createRoot } from "react-dom/client";
 import superjson from "superjson";
 import App from "./App";
 import { getLoginUrl } from "./const";
-import { initGA4 } from "./lib/analytics";
 import "./index.css";
-
-// Initialize Google Analytics 4
-const ga4Id = import.meta.env.VITE_GA4_MEASUREMENT_ID;
-if (ga4Id && ga4Id !== '%VITE_GA4_MEASUREMENT_ID%') {
-  initGA4(ga4Id);
-}
 
 const queryClient = new QueryClient();
 
