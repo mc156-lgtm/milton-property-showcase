@@ -521,7 +521,7 @@ export default function PropertyDetail() {
                             {station.name}
                           </div>
                           <div className="col-span-3 text-sm text-right">
-                            {station.distance?.toFixed(2) || "N/A"}
+                            {station.distance ? Number(station.distance).toFixed(2) : "N/A"}
                           </div>
                         </div>
                       ))}

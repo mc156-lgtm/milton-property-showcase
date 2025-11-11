@@ -400,3 +400,9 @@
 - [x] Fix getBySlug query call in PropertyDetail page (changed from object to string)
 - [x] Test PropertyDetail page (dev server running, no errors)
 - [ ] Save checkpoint (IN PROGRESS)
+
+
+## Phase 39: Fix Transit Distance Error (Current)
+- [x] Fix station.distance.toFixed error by converting string to number
+- [x] Test PropertyDetail transit section (dev server running, no errors)
+- [ ] Save checkpoint (IN PROGRESS)
