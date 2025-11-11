@@ -144,6 +144,27 @@ export class IDXBrokerClient {
   async getSupplementalData(listingID: string) {
     return this.request<any>(`clients/supplemental/${listingID}`);
   }
+
+  /**
+   * Get all properties (active listings)
+   */
+  async getAllProperties() {
+    return this.request<any>('clients/properties');
+  }
+
+  /**
+   * Get sold/pending properties
+   */
+  async getSoldPendingProperties() {
+    return this.request<any>('clients/soldpending');
+  }
+
+  /**
+   * Get agent roster
+   */
+  async getAgentRoster() {
+    return this.request<any>('clients/agents');
+  }
 }
 
 /**

@@ -4,48 +4,41 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
-import { Loader2, CheckCircle2, XCircle, RefreshCw, Search } from "lucide-react";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { Loader2, CheckCircle2, XCircle, RefreshCw, Download, AlertTriangle } from "lucide-react";
 import { toast } from "sonner";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 export default function AdminIDX() {
-  const [searchFilters, setSearchFilters] = useState({
-    city: "",
-    minPrice: "",
-    maxPrice: "",
-    bedrooms: "",
-  });
+  const [propertyType, setPropertyType] = useState<'all' | 'featured' | 'sold_pending'>('all');
+  const [selectedProperties, setSelectedProperties] = useState<Set<string>>(new Set());
+  const [showPreview, setShowPreview] = useState(false);
 
   // Test connection query
   const testConnection = trpc.idx.testConnection.useQuery(undefined, {
     enabled: false,
   });
 
-  // Sync mutations
-  const syncFeatured = trpc.idx.syncFeatured.useMutation({
-    onSuccess: (result) => {
-      if (result.success) {
-        toast.success(`Sync complete! Imported: ${result.imported}, Updated: ${result.updated}`);
-      } else {
-        toast.error(`Sync failed: ${result.errors.join(", ")}`);
-      }
-    },
-    onError: (error) => {
-      toast.error(`Sync failed: ${error.message}`);
-    },
-  });
+  // Fetch properties for preview
+  const fetchProperties = trpc.idx.fetchProperties.useQuery(
+    { type: propertyType },
+    { enabled: showPreview }
+  );
 
-  const syncBySearch = trpc.idx.syncBySearch.useMutation({
+  // Import selected properties mutation
+  const importSelected = trpc.idx.importSelected.useMutation({
     onSuccess: (result) => {
       if (result.success) {
-        toast.success(`Sync complete! Imported: ${result.imported}, Updated: ${result.updated}`);
+        toast.success(`Import complete! Imported: ${result.imported}, Updated: ${result.updated}`);
+        setShowPreview(false);
+        setSelectedProperties(new Set());
       } else {
-        toast.error(`Sync failed: ${result.errors.join(", ")}`);
+        toast.error(`Import failed: ${result.errors.join(", ")}`);
       }
     },
     onError: (error) => {
-      toast.error(`Sync failed: ${error.message}`);
+      toast.error(`Import failed: ${error.message}`);
     },
   });
 
@@ -53,30 +46,53 @@ export default function AdminIDX() {
     testConnection.refetch();
   };
 
-  const handleSyncFeatured = () => {
-    if (confirm("This will sync all featured properties from IDX Broker. Continue?")) {
-      syncFeatured.mutate();
-    }
+  const handleFetchProperties = () => {
+    setShowPreview(true);
+    setSelectedProperties(new Set());
   };
 
-  const handleSyncBySearch = () => {
-    if (confirm("This will sync properties matching your search criteria. Continue?")) {
-      const filters: any = {};
-      if (searchFilters.city) filters.city = searchFilters.city;
-      if (searchFilters.minPrice) filters.minPrice = parseInt(searchFilters.minPrice);
-      if (searchFilters.maxPrice) filters.maxPrice = parseInt(searchFilters.maxPrice);
-      if (searchFilters.bedrooms) filters.bedrooms = parseInt(searchFilters.bedrooms);
-      
-      syncBySearch.mutate(filters);
+  const handleToggleProperty = (propertyId: string) => {
+    const newSelected = new Set(selectedProperties);
+    if (newSelected.has(propertyId)) {
+      newSelected.delete(propertyId);
+    } else {
+      newSelected.add(propertyId);
+    }
+    setSelectedProperties(newSelected);
+  };
+
+  const handleSelectAll = () => {
+    if (!fetchProperties.data) return;
+    const allIds = fetchProperties.data.properties
+      .filter(p => !p.isDuplicate)
+      .map(p => p.idxID || p.listingID || p.mlsNum);
+    setSelectedProperties(new Set(allIds));
+  };
+
+  const handleDeselectAll = () => {
+    setSelectedProperties(new Set());
+  };
+
+  const handleImportSelected = () => {
+    if (selectedProperties.size === 0) {
+      toast.error("Please select at least one property to import");
+      return;
+    }
+
+    if (confirm(`Import ${selectedProperties.size} selected properties?`)) {
+      importSelected.mutate({
+        propertyIds: Array.from(selectedProperties),
+        type: propertyType,
+      });
     }
   };
 
   return (
-    <div className="container max-w-4xl py-8">
+    <div className="container max-w-6xl py-8">
       <div className="mb-8">
         <h1 className="text-3xl font-bold">IDX Broker Integration</h1>
         <p className="text-muted-foreground mt-2">
-          Sync property listings from IDX Broker to your database
+          Preview and selectively import property listings from IDX Broker
         </p>
       </div>
 
@@ -141,157 +157,200 @@ export default function AdminIDX() {
         </CardContent>
       </Card>
 
-      {/* Sync Featured Properties */}
+      {/* Property Selection */}
       <Card className="mb-6">
         <CardHeader>
-          <CardTitle>Sync Featured Properties</CardTitle>
+          <CardTitle>Import Properties</CardTitle>
           <CardDescription>
-            Import all featured properties from your IDX Broker account
+            Choose property type, preview listings, and select which ones to import
           </CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="space-y-6">
+          {/* Property Type Selection */}
+          <div className="space-y-3">
+            <Label>Property Type</Label>
+            <RadioGroup value={propertyType} onValueChange={(value: any) => {
+              setPropertyType(value);
+              setShowPreview(false);
+            }}>
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="all" id="all" />
+                <Label htmlFor="all" className="font-normal cursor-pointer">
+                  All My Properties (Active Listings)
+                </Label>
+              </div>
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="featured" id="featured" />
+                <Label htmlFor="featured" className="font-normal cursor-pointer">
+                  Featured Properties Only
+                </Label>
+              </div>
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="sold_pending" id="sold_pending" />
+                <Label htmlFor="sold_pending" className="font-normal cursor-pointer">
+                  Sold & Pending Properties (Past Deals)
+                </Label>
+              </div>
+            </RadioGroup>
+          </div>
+
+          {/* Fetch Button */}
           <Button
-            onClick={handleSyncFeatured}
-            disabled={syncFeatured.isPending}
+            onClick={handleFetchProperties}
+            disabled={fetchProperties.isFetching}
           >
-            {syncFeatured.isPending ? (
+            {fetchProperties.isFetching ? (
               <>
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Syncing...
+                Loading Properties...
               </>
             ) : (
               <>
                 <RefreshCw className="mr-2 h-4 w-4" />
-                Sync Featured Properties
+                Fetch Properties
               </>
             )}
           </Button>
 
-          {syncFeatured.data && (
-            <div className="mt-4 space-y-2">
-              <Alert variant={syncFeatured.data.success ? "default" : "destructive"}>
-                <AlertDescription>
-                  <div className="space-y-1">
-                    <p><strong>Imported:</strong> {syncFeatured.data.imported}</p>
-                    <p><strong>Updated:</strong> {syncFeatured.data.updated}</p>
-                    <p><strong>Skipped:</strong> {syncFeatured.data.skipped}</p>
-                    {syncFeatured.data.errors.length > 0 && (
-                      <div className="mt-2">
-                        <p className="font-semibold">Errors:</p>
-                        <ul className="list-disc list-inside">
-                          {syncFeatured.data.errors.map((error, i) => (
-                            <li key={i} className="text-sm">{error}</li>
-                          ))}
-                        </ul>
-                      </div>
+          {/* Property Preview Table */}
+          {showPreview && fetchProperties.data && (
+            <div className="space-y-4 mt-6">
+              <div className="flex items-center justify-between">
+                <div className="text-sm text-muted-foreground">
+                  Found {fetchProperties.data.count} properties
+                  {selectedProperties.size > 0 && ` • ${selectedProperties.size} selected`}
+                </div>
+                <div className="flex gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={handleSelectAll}
+                  >
+                    Select All (Non-Duplicates)
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={handleDeselectAll}
+                  >
+                    Deselect All
+                  </Button>
+                  <Button
+                    size="sm"
+                    onClick={handleImportSelected}
+                    disabled={selectedProperties.size === 0 || importSelected.isPending}
+                  >
+                    {importSelected.isPending ? (
+                      <>
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        Importing...
+                      </>
+                    ) : (
+                      <>
+                        <Download className="mr-2 h-4 w-4" />
+                        Import Selected ({selectedProperties.size})
+                      </>
                     )}
-                  </div>
-                </AlertDescription>
-              </Alert>
+                  </Button>
+                </div>
+              </div>
+
+              {/* Properties Table */}
+              <div className="border rounded-lg overflow-hidden">
+                <div className="max-h-[600px] overflow-y-auto">
+                  <table className="w-full">
+                    <thead className="bg-muted sticky top-0">
+                      <tr>
+                        <th className="p-3 text-left w-12"></th>
+                        <th className="p-3 text-left">Address</th>
+                        <th className="p-3 text-left">City</th>
+                        <th className="p-3 text-left">Price</th>
+                        <th className="p-3 text-left">Beds/Baths</th>
+                        <th className="p-3 text-left">Status</th>
+                        <th className="p-3 text-left">MLS #</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {fetchProperties.data.properties.map((property: any) => {
+                        const propertyId = property.idxID || property.listingID || property.mlsNum;
+                        const isSelected = selectedProperties.has(propertyId);
+                        const isDuplicate = property.isDuplicate;
+
+                        return (
+                          <tr
+                            key={propertyId}
+                            className={`border-t hover:bg-muted/50 ${isDuplicate ? 'bg-yellow-50' : ''}`}
+                          >
+                            <td className="p-3">
+                              <Checkbox
+                                checked={isSelected}
+                                onCheckedChange={() => handleToggleProperty(propertyId)}
+                                disabled={isDuplicate}
+                              />
+                            </td>
+                            <td className="p-3">
+                              <div className="flex items-center gap-2">
+                                {property.address}
+                                {isDuplicate && (
+                                  <Badge variant="outline" className="bg-yellow-100 text-yellow-800 border-yellow-300">
+                                    <AlertTriangle className="h-3 w-3 mr-1" />
+                                    Duplicate
+                                  </Badge>
+                                )}
+                              </div>
+                            </td>
+                            <td className="p-3">{property.city}</td>
+                            <td className="p-3">${property.listPrice?.toLocaleString()}</td>
+                            <td className="p-3">{property.bedrooms || 0} bd / {property.totalBaths || 0} ba</td>
+                            <td className="p-3">
+                              <Badge variant="outline">{property.propStatus || 'Active'}</Badge>
+                            </td>
+                            <td className="p-3 text-sm text-muted-foreground">{property.mlsNum}</td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {/* Import Results */}
+              {importSelected.data && (
+                <Alert variant={importSelected.data.success ? "default" : "destructive"}>
+                  <AlertDescription>
+                    <div className="space-y-1">
+                      <p><strong>Imported:</strong> {importSelected.data.imported}</p>
+                      <p><strong>Updated:</strong> {importSelected.data.updated}</p>
+                      <p><strong>Skipped:</strong> {importSelected.data.skipped}</p>
+                      {importSelected.data.errors.length > 0 && (
+                        <div className="mt-2">
+                          <p className="font-semibold">Errors:</p>
+                          <ul className="list-disc list-inside">
+                            {importSelected.data.errors.map((error, i) => (
+                              <li key={i} className="text-sm">{error}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                    </div>
+                  </AlertDescription>
+                </Alert>
+              )}
             </div>
           )}
-        </CardContent>
-      </Card>
 
-      {/* Sync by Search */}
-      <Card>
-        <CardHeader>
-          <CardTitle>Sync by Search Criteria</CardTitle>
-          <CardDescription>
-            Import properties matching specific criteria
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <Label htmlFor="city">City</Label>
-              <Input
-                id="city"
-                placeholder="e.g., New York"
-                value={searchFilters.city}
-                onChange={(e) => setSearchFilters({ ...searchFilters, city: e.target.value })}
-              />
-            </div>
-
-            <div>
-              <Label htmlFor="bedrooms">Bedrooms</Label>
-              <Input
-                id="bedrooms"
-                type="number"
-                placeholder="e.g., 2"
-                value={searchFilters.bedrooms}
-                onChange={(e) => setSearchFilters({ ...searchFilters, bedrooms: e.target.value })}
-              />
-            </div>
-
-            <div>
-              <Label htmlFor="minPrice">Min Price</Label>
-              <Input
-                id="minPrice"
-                type="number"
-                placeholder="e.g., 2000"
-                value={searchFilters.minPrice}
-                onChange={(e) => setSearchFilters({ ...searchFilters, minPrice: e.target.value })}
-              />
-            </div>
-
-            <div>
-              <Label htmlFor="maxPrice">Max Price</Label>
-              <Input
-                id="maxPrice"
-                type="number"
-                placeholder="e.g., 5000"
-                value={searchFilters.maxPrice}
-                onChange={(e) => setSearchFilters({ ...searchFilters, maxPrice: e.target.value })}
-              />
-            </div>
-          </div>
-
-          <Button
-            onClick={handleSyncBySearch}
-            disabled={syncBySearch.isPending}
-          >
-            {syncBySearch.isPending ? (
-              <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Syncing...
-              </>
-            ) : (
-              <>
-                <Search className="mr-2 h-4 w-4" />
-                Sync by Search
-              </>
-            )}
-          </Button>
-
-          {syncBySearch.data && (
-            <div className="mt-4">
-              <Alert variant={syncBySearch.data.success ? "default" : "destructive"}>
-                <AlertDescription>
-                  <div className="space-y-1">
-                    <p><strong>Imported:</strong> {syncBySearch.data.imported}</p>
-                    <p><strong>Updated:</strong> {syncBySearch.data.updated}</p>
-                    <p><strong>Skipped:</strong> {syncBySearch.data.skipped}</p>
-                    {syncBySearch.data.errors.length > 0 && (
-                      <div className="mt-2">
-                        <p className="font-semibold">Errors:</p>
-                        <ul className="list-disc list-inside">
-                          {syncBySearch.data.errors.map((error, i) => (
-                            <li key={i} className="text-sm">{error}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                  </div>
-                </AlertDescription>
-              </Alert>
-            </div>
+          {showPreview && fetchProperties.error && (
+            <Alert variant="destructive">
+              <AlertDescription>
+                {fetchProperties.error.message}
+              </AlertDescription>
+            </Alert>
           )}
         </CardContent>
       </Card>
 
       {/* Documentation */}
-      <Card className="mt-6">
+      <Card>
         <CardHeader>
           <CardTitle>Setup Instructions</CardTitle>
         </CardHeader>
@@ -321,17 +380,22 @@ export default function AdminIDX() {
           </div>
 
           <div>
-            <h3 className="font-semibold mb-2">3. Test Connection</h3>
-            <p className="text-muted-foreground">
-              Click "Test Connection" above to verify your API key is working correctly.
-            </p>
+            <h3 className="font-semibold mb-2">3. Import Workflow</h3>
+            <ul className="list-disc list-inside text-muted-foreground space-y-1">
+              <li>Choose property type (All, Featured, or Sold/Pending)</li>
+              <li>Click "Fetch Properties" to preview available listings</li>
+              <li>Review the list - duplicates are highlighted in yellow</li>
+              <li>Select which properties to import using checkboxes</li>
+              <li>Click "Import Selected" to add them to your database</li>
+            </ul>
           </div>
 
           <div>
-            <h3 className="font-semibold mb-2">4. Sync Properties</h3>
+            <h3 className="font-semibold mb-2">4. Managing Multiple MLS Sources</h3>
             <p className="text-muted-foreground">
-              Use "Sync Featured Properties" to import your featured listings, or use "Sync by Search" 
-              to import properties matching specific criteria.
+              When importing from multiple MLS sources, the duplicate detection will prevent 
+              you from accidentally importing the same property twice. Duplicates are matched 
+              by address.
             </p>
           </div>
         </CardContent>

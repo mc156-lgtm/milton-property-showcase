@@ -53,19 +53,47 @@ export async function syncFeaturedProperties(): Promise<SyncResult> {
     console.log('[IDX Sync] Fetching featured properties...');
     const response = await client.getFeaturedProperties();
     
-    // Validate response is an array
-    if (!response || !Array.isArray(response)) {
-      console.error('[IDX Sync] Invalid response format:', response);
+    console.log('[IDX Sync] Raw response type:', typeof response);
+    console.log('[IDX Sync] Response keys:', response ? Object.keys(response) : 'null');
+    console.log('[IDX Sync] Full response:', JSON.stringify(response, null, 2));
+    
+    // Handle object response - IDX Broker often wraps data in an object
+    let idxProperties: any[] = [];
+    
+    if (Array.isArray(response)) {
+      idxProperties = response;
+    } else if (response && typeof response === 'object') {
+      // Try common property array keys
+      const possibleKeys = ['data', 'properties', 'results', 'listings'];
+      for (const key of possibleKeys) {
+        if (Array.isArray(response[key])) {
+          idxProperties = response[key];
+          console.log(`[IDX Sync] Found properties array in response.${key}`);
+          break;
+        }
+      }
+      
+      // If still no array found, try to convert object values to array
+      if (idxProperties.length === 0) {
+        const values = Object.values(response);
+        if (values.length > 0 && typeof values[0] === 'object') {
+          idxProperties = values;
+          console.log('[IDX Sync] Converted object values to array');
+        }
+      }
+    }
+    
+    if (idxProperties.length === 0) {
+      console.error('[IDX Sync] Could not extract properties from response');
       return {
         success: false,
         imported: 0,
         updated: 0,
         skipped: 0,
-        errors: [`Invalid API response: expected array, got ${typeof response}`]
+        errors: [`Invalid API response: expected array, got ${typeof response}. Response keys: ${response ? Object.keys(response).join(', ') : 'none'}`]
       };
     }
     
-    const idxProperties = response;
     console.log(`[IDX Sync] Found ${idxProperties.length} featured properties`);
 
     for (const idxProp of idxProperties) {
@@ -235,6 +263,115 @@ export async function syncPropertiesBySearch(filters: {
     return result;
   } catch (error: any) {
     console.error('[IDX Sync] Sync failed:', error);
+    return {
+      success: false,
+      imported: 0,
+      updated: 0,
+      skipped: 0,
+      errors: [error.message]
+    };
+  }
+}
+
+
+/**
+ * Check for duplicate properties in database
+ */
+export async function checkDuplicates(idxProperties: any[]): Promise<any[]> {
+  const propertiesWithStatus = [];
+  
+  for (const prop of idxProperties) {
+    // Check if property already exists by address or MLS number
+    const existing = await db.select().from(properties)
+      .where(eq(properties.address, prop.address))
+      .limit(1);
+    
+    propertiesWithStatus.push({
+      ...prop,
+      isDuplicate: existing.length > 0,
+      existingId: existing.length > 0 ? existing[0].id : null
+    });
+  }
+  
+  return propertiesWithStatus;
+}
+
+/**
+ * Import only selected properties by their IDs
+ */
+export async function importSelectedProperties(
+  propertyIds: string[],
+  type: 'all' | 'featured' | 'sold_pending'
+): Promise<SyncResult> {
+  const client = getIDXClient();
+  
+  if (!client) {
+    return {
+      success: false,
+      imported: 0,
+      updated: 0,
+      skipped: 0,
+      errors: ['IDX Broker API key not configured']
+    };
+  }
+
+  const result: SyncResult = {
+    success: true,
+    imported: 0,
+    updated: 0,
+    skipped: 0,
+    errors: []
+  };
+
+  try {
+    // Fetch all properties first
+    let response;
+    if (type === 'all') {
+      response = await client.getAllProperties();
+    } else if (type === 'featured') {
+      response = await client.getFeaturedProperties();
+    } else {
+      response = await client.getSoldPendingProperties();
+    }
+
+    // Handle object response format
+    let allProperties: any[] = [];
+    if (Array.isArray(response)) {
+      allProperties = response;
+    } else if (response && typeof response === 'object') {
+      const possibleKeys = ['data', 'properties', 'results', 'listings'];
+      for (const key of possibleKeys) {
+        if (Array.isArray(response[key])) {
+          allProperties = response[key];
+          break;
+        }
+      }
+      if (allProperties.length === 0) {
+        allProperties = Object.values(response).filter(v => typeof v === 'object');
+      }
+    }
+
+    // Filter to only selected properties
+    const selectedProperties = allProperties.filter(prop => 
+      propertyIds.includes(prop.idxID || prop.listingID || prop.mlsNum)
+    );
+
+    console.log(`[IDX Sync] Importing ${selectedProperties.length} selected properties`);
+
+    // Import each selected property
+    for (const idxProp of selectedProperties) {
+      try {
+        await syncProperty(idxProp, result);
+      } catch (error: any) {
+        result.errors.push(`Failed to sync ${idxProp.address}: ${error.message}`);
+        result.skipped++;
+      }
+    }
+
+    console.log('[IDX Sync] Selected import complete:', result);
+    return result;
+  } catch (error: any) {
+    console.error('[IDX Sync] Import failed:', error);
     return {
       success: false,
       imported: 0,

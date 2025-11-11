@@ -67,6 +67,72 @@ export const appRouter = router({
           throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: `IDX Broker connection failed: ${error.message}` });
         }
       }),
+
+    // Fetch properties for preview/selection (doesn't import)
+    fetchProperties: adminProcedure
+      .input(z.object({
+        type: z.enum(['all', 'featured', 'sold_pending']),
+      }))
+      .query(async ({ input }) => {
+        const { getIDXClient } = await import("./idx-broker");
+        const { checkDuplicates } = await import("./idx-sync");
+        
+        const client = getIDXClient();
+        if (!client) {
+          throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'IDX Broker API key not configured' });
+        }
+
+        try {
+          let response;
+          if (input.type === 'all') {
+            response = await client.getAllProperties();
+          } else if (input.type === 'featured') {
+            response = await client.getFeaturedProperties();
+          } else {
+            response = await client.getSoldPendingProperties();
+          }
+
+          // Handle object response format
+          let properties: any[] = [];
+          if (Array.isArray(response)) {
+            properties = response;
+          } else if (response && typeof response === 'object') {
+            const possibleKeys = ['data', 'properties', 'results', 'listings'];
+            for (const key of possibleKeys) {
+              if (Array.isArray(response[key])) {
+                properties = response[key];
+                break;
+              }
+            }
+            if (properties.length === 0) {
+              properties = Object.values(response).filter(v => typeof v === 'object');
+            }
+          }
+
+          // Check for duplicates
+          const propertiesWithDuplicateStatus = await checkDuplicates(properties);
+          
+          return {
+            success: true,
+            properties: propertiesWithDuplicateStatus,
+            count: propertiesWithDuplicateStatus.length
+          };
+        } catch (error: any) {
+          throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: `Failed to fetch properties: ${error.message}` });
+        }
+      }),
+
+    // Import selected properties
+    importSelected: adminProcedure
+      .input(z.object({
+        propertyIds: z.array(z.string()),
+        type: z.enum(['all', 'featured', 'sold_pending']),
+      }))
+      .mutation(async ({ input }) => {
+        const { importSelectedProperties } = await import("./idx-sync");
+        const result = await importSelectedProperties(input.propertyIds, input.type);
+        return result;
+      }),
   }),
 
   // Properties router

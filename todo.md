@@ -430,3 +430,21 @@
 - [x] Add proper error handling and response validation
 - [ ] Test IDX sync with live API
 - [ ] Save checkpoint
+
+## Phase 46: Fix IDX Broker Object Response Handling (Current)
+- [x] Add logging to inspect actual API response structure
+- [x] Update sync code to extract property array from object response
+- [x] Handle both array and object response formats
+- [ ] Test IDX sync with live API
+- [ ] Save checkpoint
+
+## Phase 47: Enhanced IDX Sync with Selection Interface (Current)
+- [x] Add Past Deals (sold/closed) API endpoint to IDX client
+- [x] Create tRPC procedure to fetch properties without importing
+- [x] Build property preview/selection UI with checkboxes
+- [x] Add duplicate detection (check against existing properties by address/MLS#)
+- [x] Show duplicate warnings in selection interface
+- [x] Update admin IDX page with new selection workflow
+- [x] Add bulk import for selected properties only
+- [ ] Test with multiple MLS sources
+- [ ] Save checkpoint
