@@ -423,3 +423,10 @@
 - [x] Change all "Fort George" neighborhoods to display as "Inwood" in database
 - [x] Enhance "Rented" status highlighting on property cards with yellow/gold badge
 - [ ] Test changes and save checkpoint
+
+## Phase 45: Fix IDX Broker Integration Error (Current)
+- [x] Investigate IDX Broker API response format
+- [x] Fix "idxProperties is not iterable" error in sync code
+- [x] Add proper error handling and response validation
+- [ ] Test IDX sync with live API
+- [ ] Save checkpoint

@@ -51,8 +51,21 @@ export async function syncFeaturedProperties(): Promise<SyncResult> {
 
   try {
     console.log('[IDX Sync] Fetching featured properties...');
-    const idxProperties = await client.getFeaturedProperties();
+    const response = await client.getFeaturedProperties();
     
+    // Validate response is an array
+    if (!response || !Array.isArray(response)) {
+      console.error('[IDX Sync] Invalid response format:', response);
+      return {
+        success: false,
+        imported: 0,
+        updated: 0,
+        skipped: 0,
+        errors: [`Invalid API response: expected array, got ${typeof response}`]
+      };
+    }
+    
+    const idxProperties = response;
     console.log(`[IDX Sync] Found ${idxProperties.length} featured properties`);
 
     for (const idxProp of idxProperties) {
@@ -192,8 +205,21 @@ export async function syncPropertiesBySearch(filters: {
 
   try {
     console.log('[IDX Sync] Searching properties with filters:', filters);
-    const idxProperties = await client.searchProperties(filters);
+    const response = await client.searchProperties(filters);
     
+    // Validate response is an array
+    if (!response || !Array.isArray(response)) {
+      console.error('[IDX Sync] Invalid response format:', response);
+      return {
+        success: false,
+        imported: 0,
+        updated: 0,
+        skipped: 0,
+        errors: [`Invalid API response: expected array, got ${typeof response}`]
+      };
+    }
+    
+    const idxProperties = response;
     console.log(`[IDX Sync] Found ${idxProperties.length} properties`);
 
     for (const idxProp of idxProperties) {
