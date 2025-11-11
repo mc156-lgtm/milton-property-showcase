@@ -17,7 +17,7 @@ export default function PropertyDetail() {
   const [carouselIndex, setCarouselIndex] = useState(0);
 
   const { data: property, isLoading, error } = trpc.properties.getBySlug.useQuery(
-    { slug: slug || "" },
+    slug || "",
     { enabled: !!slug }
   );
 

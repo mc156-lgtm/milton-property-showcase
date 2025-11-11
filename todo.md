@@ -394,3 +394,9 @@
 - [x] Fix query parameter type mismatch in Properties page (removed .optional() wrapper)
 - [x] Test Properties page (dev server running, no errors)
 - [ ] Save checkpoint (IN PROGRESS)
+
+
+## Phase 38: Fix PropertyDetail tRPC Error (Current)
+- [x] Fix getBySlug query call in PropertyDetail page (changed from object to string)
+- [x] Test PropertyDetail page (dev server running, no errors)
+- [ ] Save checkpoint (IN PROGRESS)
