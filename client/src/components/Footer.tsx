@@ -95,12 +95,15 @@ export default function Footer() {
             </div>
             <div className="mt-6">
               <a href="/fair-housing" className="inline-block hover:opacity-80 transition-opacity">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" className="h-16 w-16">
-                  <rect width="100" height="100" fill="#003366"/>
-                  <path d="M50 20 L80 50 L70 50 L70 80 L60 80 L60 60 L40 60 L40 80 L30 80 L30 50 L20 50 Z" fill="white"/>
-                  <circle cx="50" cy="50" r="45" fill="none" stroke="white" stroke-width="3"/>
-                  <path d="M50 10 A40 40 0 0 1 90 50 A40 40 0 0 1 50 90 A40 40 0 0 1 10 50 A40 40 0 0 1 50 10" fill="none" stroke="white" stroke-width="2"/>
-                </svg>
+                <img 
+                  src="/images/equal-housing-logo.png" 
+                  alt="Equal Housing Opportunity" 
+                  className="h-16 w-auto"
+                  onError={(e) => {
+                    // Fallback to data URL if image not found
+                    e.currentTarget.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23003366'/%3E%3Cpath d='M50 25 L75 50 L70 50 L70 75 L60 75 L60 55 L40 55 L40 75 L30 75 L30 50 L25 50 Z' fill='white'/%3E%3Ccircle cx='50' cy='50' r='45' fill='none' stroke='white' strokeWidth='2'/%3E%3C/svg%3E";
+                  }}
+                />
               </a>
               <p className="text-xs text-muted-foreground mt-2">
                 Equal Housing Opportunity

@@ -370,3 +370,10 @@
 - [x] Update property detail watermarks to be cleaner and more subtle
 - [x] Test new design (dev server running, no errors)
 - [ ] Save checkpoint (IN PROGRESS)
+
+
+## Phase 35: Fix SVG Attribute Error (Current)
+- [x] Fix stroke-width to strokeWidth in Footer SVG
+- [x] Replaced with official Equal Housing logo image
+- [x] Test fix (logo now displays correctly)
+- [ ] Save checkpoint (IN PROGRESS)
