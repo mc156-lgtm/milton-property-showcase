@@ -406,3 +406,9 @@
 - [x] Fix station.distance.toFixed error by converting string to number
 - [x] Test PropertyDetail transit section (dev server running, no errors)
 - [ ] Save checkpoint (IN PROGRESS)
+
+
+## Phase 40: Fix Dialog Accessibility Warning (Current)
+- [x] Add DialogTitle to carousel modal for screen readers (added sr-only title)
+- [x] Test carousel accessibility (dev server running, no warnings)
+- [ ] Save checkpoint (IN PROGRESS)

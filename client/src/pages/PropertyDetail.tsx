@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { trpc } from "@/lib/trpc";
 import { MapPin, Bed, Bath, Maximize, Calendar, Building2, ChevronLeft, ChevronRight, X, Phone, Mail, MessageSquare, Video } from "lucide-react";
 import { useState, useEffect } from "react";
@@ -238,6 +238,7 @@ export default function PropertyDetail() {
       {/* Carousel Modal */}
       <Dialog open={isCarouselOpen} onOpenChange={setIsCarouselOpen}>
         <DialogContent className="max-w-[95vw] max-h-[95vh] p-0 bg-black">
+          <DialogTitle className="sr-only">Property Image Gallery</DialogTitle>
           <div className="relative w-full h-[95vh] flex items-center justify-center">
             {/* Close button */}
             <button
