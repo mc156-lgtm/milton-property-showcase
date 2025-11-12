@@ -32,6 +32,7 @@ import MarketData from "./pages/MarketData";
 import RentalRequirements from "./pages/RentalRequirements";
 import TransitGuide from "./pages/TransitGuide";
 import MortgageLenders from "./pages/MortgageLenders";
+import ClosedDeals from "./pages/ClosedDeals";
 import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
 import { trackPageView } from "./lib/analytics";
@@ -53,6 +54,7 @@ function Router() {
           <Route path={"/"} component={Home} />
           <Route path={"/properties"} component={Properties} />
           <Route path={"/properties/:slug"} component={PropertyDetail} />
+          <Route path={"/closed-deals"} component={ClosedDeals} />
           <Route path={"/buy"} component={Buy} />
           <Route path={"/sell"} component={Sell} />
           <Route path={"/rent"} component={Rent} />

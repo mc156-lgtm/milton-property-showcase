@@ -5,6 +5,7 @@ import PropertyCard from "@/components/PropertyCard";
 import { ArrowRight, Building2, MapPin, Award } from "lucide-react";
 import { Link } from "wouter";
 import { trackEvent } from "@/lib/analytics";
+import { IDXSearchBar } from "@/components/IDXWidgets";
 
 export default function Home() {
   const { data: featuredProperties, isLoading } = trpc.properties.getFeatured.useQuery(6);
@@ -23,6 +24,11 @@ export default function Home() {
               Expert guidance for Manhattan, Brooklyn, and Queens rentals with {AGENT_INFO.name}, 
               your trusted {AGENT_INFO.company} Licensed Associate Real Estate Broker with 25+ years of experience.
             </p>
+            {/* IDX Search Widget */}
+            <div className="mb-8 max-w-2xl">
+              <IDXSearchBar />
+            </div>
+            
             <div className="flex flex-wrap gap-4">
               <Link href="/properties">
                 <Button 

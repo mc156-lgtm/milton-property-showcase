@@ -448,3 +448,12 @@
 - [x] Add bulk import for selected properties only
 - [ ] Test with multiple MLS sources
 - [ ] Save checkpoint
+
+## URGENT: Restore Missing Features After Rollback
+- [x] Create Closed Deals page to show all 293 historical rented/sold properties
+- [x] Update navigation with dropdown menus (Properties, Services, Resources)
+- [x] Restore IDX wrapper file with correct div ID tags
+- [x] Add IDX autocomplete search widget to homepage hero section
+- [x] Ensure featured properties only show active listings (not rented/sold)
+- [x] Test all restored features
+- [x] Save checkpoint with all features working
