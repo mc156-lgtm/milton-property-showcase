@@ -146,7 +146,7 @@ export default function AdminAIChat() {
           <Button 
             onClick={() => createConversation.mutate({})} 
             className="w-full"
-            disabled={createConversation.isLoading}
+            disabled={createConversation.isPending}
           >
             <Plus className="w-4 h-4 mr-2" />
             New Conversation
@@ -271,7 +271,7 @@ export default function AdminAIChat() {
                       </Card>
                     </div>
                   ))}
-                  {sendMessage.isLoading && (
+                  {sendMessage.isPending && (
                     <div className="flex justify-start">
                       <Card className="max-w-[80%] p-4 bg-muted">
                         <Loader2 className="w-4 h-4 animate-spin" />
@@ -369,14 +369,14 @@ export default function AdminAIChat() {
                   onKeyDown={handleKeyDown}
                   placeholder="Type your message..."
                   className="flex-1 min-h-[60px] max-h-[200px]"
-                  disabled={sendMessage.isLoading}
+                  disabled={sendMessage.isPending}
                 />
                 <Button
                   onClick={handleSendMessage}
-                  disabled={sendMessage.isLoading || (!message.trim() && uploadedFiles.length === 0)}
+                  disabled={sendMessage.isPending || (!message.trim() && uploadedFiles.length === 0)}
                   size="icon"
                 >
-                  {sendMessage.isLoading ? (
+                  {sendMessage.isPending ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
                   ) : (
                     <Send className="w-4 h-4" />

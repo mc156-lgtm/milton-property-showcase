@@ -104,7 +104,8 @@ export default function ClosingCosts() {
   const costs = showResults && price > 0 ? calculateCosts() : null;
   const totalPercent = costs ? (costs.total / price) * 100 : 0;
 
-  const formatCurrency = (amount: number) => {
+  const formatCurrency = (amount: number | undefined) => {
+    if (amount === undefined) return '$0';
     return new Intl.NumberFormat('en-US', {
       style: 'currency',
       currency: 'USD',
@@ -260,7 +261,7 @@ export default function ClosingCosts() {
                     
                     {propertyType === 'condo' ? (
                       <>
-                        {costs.mortgageRecordingTax > 0 && (
+                        {costs.mortgageRecordingTax && costs.mortgageRecordingTax > 0 && (
                           <div className="flex justify-between items-center py-2 border-b">
                             <div>
                               <div className="font-medium">Mortgage Recording Tax</div>

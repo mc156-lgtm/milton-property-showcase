@@ -5,6 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Property Search | Milton Coste Real Estate</title>
     <style>
+        :root {
+            --primary: oklch(0.55 0.15 85);
+            --primary-foreground: oklch(1 0 0);
+            --background: oklch(1 0 0);
+            --foreground: oklch(0.235 0.015 65);
+            --muted: oklch(0.967 0.001 286.375);
+            --muted-foreground: oklch(0.552 0.016 285.938);
+            --border: oklch(0.92 0.004 286.32);
+        }
+        
         * {
             margin: 0;
             padding: 0;
@@ -14,117 +24,231 @@
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
             line-height: 1.6;
-            color: #333;
+            color: var(--foreground);
+            background: var(--background);
         }
         
-        /* Header Styles */
-        header {
-            background: #fff;
-            border-bottom: 1px solid #e5e7eb;
-            padding: 1rem 0;
+        /* Compliance Bar */
+        .compliance-bar {
+            background: var(--muted);
+            color: var(--muted-foreground);
+            font-size: 0.75rem;
+            padding: 0.5rem 0;
         }
         
-        .header-container {
-            max-width: 1200px;
+        .compliance-container {
+            max-width: 1280px;
             margin: 0 auto;
             padding: 0 1rem;
             display: flex;
-            justify-content: space-between;
-            align-items: center;
             flex-wrap: wrap;
-        }
-        
-        .logo-section {
-            display: flex;
-            align-items: center;
+            justify-content: center;
             gap: 1rem;
         }
         
+        .compliance-bar a {
+            color: var(--muted-foreground);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .compliance-bar a:hover {
+            color: var(--foreground);
+        }
+        
+        /* Main Navigation */
+        nav {
+            background: var(--background);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 4rem;
+        }
+        
+        /* Logo */
+        .logo-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+        
         .logo {
-            height: 50px;
+            height: 2.5rem;
             width: auto;
         }
         
-        .brand-info h1 {
-            font-size: 1.5rem;
+        .brand-name {
+            font-family: serif;
+            font-size: 1.25rem;
             font-weight: 700;
-            color: #1f2937;
+            color: var(--foreground);
         }
         
-        .brand-info p {
-            font-size: 0.875rem;
-            color: #6b7280;
-        }
-        
-        .header-actions {
-            display: flex;
+        /* Desktop Navigation Links */
+        .nav-links {
+            display: none;
             align-items: center;
             gap: 1.5rem;
         }
         
-        .contact-info {
+        @media (min-width: 1024px) {
+            .nav-links {
+                display: flex;
+            }
+        }
+        
+        .nav-link {
+            color: var(--foreground);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.2s;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary);
+        }
+        
+        /* Dropdown Menu Styles */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .dropdown-trigger {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            color: var(--foreground);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.2s;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+        
+        .dropdown-trigger:hover {
+            color: var(--primary);
+        }
+        
+        .chevron {
+            width: 1rem;
+            height: 1rem;
+            transition: transform 0.2s;
+        }
+        
+        .dropdown.open .chevron {
+            transform: rotate(180deg);
+        }
+        
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 0.5rem;
+            background: var(--background);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            min-width: 12rem;
+            z-index: 100;
+        }
+        
+        .dropdown.open .dropdown-content {
+            display: block;
+        }
+        
+        .dropdown-item {
+            display: block;
+            padding: 0.5rem 1rem;
+            color: var(--foreground);
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: background-color 0.2s;
+        }
+        
+        .dropdown-item:hover {
+            background-color: var(--muted);
+        }
+        
+        .dropdown-item:first-child {
+            border-radius: 0.5rem 0.5rem 0 0;
+        }
+        
+        .dropdown-item:last-child {
+            border-radius: 0 0 0.5rem 0.5rem;
+        }
+        
+        /* Contact Info */
+        .contact-actions {
+            display: none;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        @media (min-width: 1024px) {
+            .contact-actions {
+                display: flex;
+            }
+        }
+        
+        .phone-link {
             display: flex;
             align-items: center;
             gap: 0.5rem;
-            color: #1f2937;
+            color: var(--foreground);
             text-decoration: none;
-            font-weight: 500;
+            font-size: 0.875rem;
+        }
+        
+        .phone-icon {
+            width: 1rem;
+            height: 1rem;
         }
         
         .schedule-btn {
-            background: #dc2626;
-            color: white;
-            padding: 0.625rem 1.25rem;
+            background: var(--primary);
+            color: var(--primary-foreground);
+            padding: 0.5rem 1rem;
             border-radius: 0.375rem;
             text-decoration: none;
+            font-size: 0.875rem;
             font-weight: 600;
-            transition: background 0.2s;
+            transition: opacity 0.2s;
         }
         
         .schedule-btn:hover {
-            background: #b91c1c;
+            opacity: 0.9;
         }
         
-        /* Navigation */
-        nav {
-            background: #f9fafb;
-            border-bottom: 1px solid #e5e7eb;
-        }
-        
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 1rem;
-        }
-        
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-            padding: 0.75rem 0;
-        }
-        
-        .nav-links a {
-            color: #4b5563;
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-        
-        .nav-links a:hover {
-            color: #dc2626;
-        }
-        
-        /* Footer Styles */
+        /* Footer */
         footer {
-            background: #1f2937;
-            color: #d1d5db;
-            padding: 2rem 0 1rem;
-            margin-top: 3rem;
+            background: oklch(0.15 0 0);
+            color: oklch(0.705 0.015 286.067);
+            padding: 3rem 0 1.5rem;
         }
         
         .footer-container {
-            max-width: 1200px;
+            max-width: 1280px;
             margin: 0 auto;
             padding: 0 1rem;
         }
@@ -137,9 +261,10 @@
         }
         
         .footer-section h3 {
-            color: #fff;
+            color: oklch(0.85 0.005 65);
             font-size: 1.125rem;
             margin-bottom: 1rem;
+            font-weight: 600;
         }
         
         .footer-links {
@@ -151,86 +276,136 @@
         }
         
         .footer-links a {
-            color: #d1d5db;
+            color: oklch(0.705 0.015 286.067);
             text-decoration: none;
             transition: color 0.2s;
         }
         
         .footer-links a:hover {
-            color: #fff;
+            color: oklch(0.85 0.005 65);
         }
         
         .footer-bottom {
-            border-top: 1px solid #374151;
-            padding-top: 1rem;
+            border-top: 1px solid oklch(1 0 0 / 10%);
+            padding-top: 1.5rem;
             text-align: center;
             font-size: 0.875rem;
         }
         
-        /* Responsive */
-        @media (max-width: 768px) {
-            .header-container {
-                flex-direction: column;
-                gap: 1rem;
+        @media (min-width: 640px) {
+            .nav-container,
+            .compliance-container,
+            .footer-container {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
             }
-            
-            .header-actions {
-                flex-direction: column;
-                width: 100%;
-            }
-            
-            .schedule-btn {
-                width: 100%;
-                text-align: center;
-            }
-            
-            .nav-links {
-                flex-wrap: wrap;
-                gap: 1rem;
+        }
+        
+        @media (min-width: 1024px) {
+            .nav-container,
+            .compliance-container,
+            .footer-container {
+                padding-left: 2rem;
+                padding-right: 2rem;
             }
         }
     </style>
 </head>
 <body>
-    <!-- Header -->
-    <header>
-        <div class="header-container">
-            <div class="logo-section">
-                <img src="/logo.svg" alt="Milton Coste Real Estate" class="logo">
-                <div class="brand-info">
-                    <h1>Milton Coste</h1>
-                    <p>Licensed Real Estate Salesperson</p>
-                </div>
-            </div>
-            <div class="header-actions">
-                <a href="tel:+19175650653" class="contact-info">
-                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20">
-                        <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
-                    </svg>
-                    (917) 565-0653
-                </a>
-                <a href="https://calendly.com/miltoncoste/property-showing" class="schedule-btn" target="_blank">Schedule Showing</a>
-            </div>
+    <!-- Compliance Bar -->
+    <div class="compliance-bar">
+        <div class="compliance-container">
+            <a href="https://www.hud.gov/program_offices/fair_housing_equal_opp" target="_blank" rel="noopener noreferrer">Fair Housing Notice</a>
+            <a href="https://www.dos.ny.gov/licensing/docs/FairHousingNotice.pdf" target="_blank" rel="noopener noreferrer">Standard Operating Procedure</a>
+            <a href="https://www.hud.gov/program_offices/fair_housing_equal_opp/reasonable_accommodations_and_modifications" target="_blank" rel="noopener noreferrer">Reasonable Accommodation</a>
         </div>
-    </header>
+    </div>
 
-    <!-- Navigation -->
+    <!-- Main Navigation -->
     <nav>
         <div class="nav-container">
-            <ul class="nav-links">
-                <li><a href="/">Home</a></li>
-                <li><a href="/properties">Properties</a></li>
-                <li><a href="/closed-deals">Closed Deals</a></li>
-                <li><a href="/neighborhoods">Neighborhoods</a></li>
-                <li><a href="/buy">Buy</a></li>
-                <li><a href="/sell">Sell</a></li>
-                <li><a href="/rent">Rent</a></li>
-                <li><a href="/contact">Contact</a></li>
-            </ul>
+            <div class="nav-content">
+                <!-- Logo -->
+                <a href="https://3000-iwskmce9ljt065fj2sciy-34733604.manusvm.computer/" class="logo-link">
+                    <img src="https://3000-iwskmce9ljt065fj2sciy-34733604.manusvm.computer/kw-logo.jpg" alt="Milton Coste Real Estate" style="height: 2.5rem;">
+                    <span class="brand-name">Milton Coste</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <div class="nav-links">
+                    <a href="https://3000-iwskmce9ljt065fj2sciy-34733604.manusvm.computer/" class="nav-link">Home</a>
+                    
+                    <!-- Properties Dropdown -->
+                    <div class="dropdown" id="properties-dropdown">
+                        <button class="dropdown-trigger" onclick="toggleDropdown('properties-dropdown')">
+                            Properties
+                            <svg class="chevron" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                            </svg>
+                        </button>
+                        <div class="dropdown-content">
+                            <a href="https://3000-iwskmce9ljt065fj2sciy-34733604.manusvm.computer/properties" class="dropdown-item">Featured Properties</a>
+                            <a href="https://3000-iwskmce9ljt065fj2sciy-34733604.manusvm.computer/closed-deals" class="dropdown-item">Closed Deals</a>
+                            <a href="https://3000-iwskmce9ljt065fj2sciy-34733604.manusvm.computer/neighborhoods" class="dropdown-item">Neighborhoods</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Services Dropdown -->
+                    <div class="dropdown" id="services-dropdown">
+                        <button class="dropdown-trigger" onclick="toggleDropdown('services-dropdown')">
+                            Services
+                            <svg class="chevron" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                            </svg>
+                        </button>
+                        <div class="dropdown-content">
+                            <a href="https://3000-iwskmce9ljt065fj2sciy-34733604.manusvm.computer/buy" class="dropdown-item">Buy</a>
+                            <a href="https://3000-iwskmce9ljt065fj2sciy-34733604.manusvm.computer/sell" class="dropdown-item">Sell</a>
+                            <a href="https://3000-iwskmce9ljt065fj2sciy-34733604.manusvm.computer/rent" class="dropdown-item">Rent</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Resources Dropdown -->
+                    <div class="dropdown" id="resources-dropdown">
+                        <button class="dropdown-trigger" onclick="toggleDropdown('resources-dropdown')">
+                            Resources
+                            <svg class="chevron" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                            </svg>
+                        </button>
+                        <div class="dropdown-content">
+                            <a href="https://3000-iwskmce9ljt065fj2sciy-34733604.manusvm.computer/coop-vs-condo" class="dropdown-item">Co-op vs Condo</a>
+                            <a href="https://3000-iwskmce9ljt065fj2sciy-34733604.manusvm.computer/closing-costs" class="dropdown-item">Closing Costs Calculator</a>
+                            <a href="https://3000-iwskmce9ljt065fj2sciy-34733604.manusvm.computer/market-data" class="dropdown-item">Market Data</a>
+                            <a href="https://3000-iwskmce9ljt065fj2sciy-34733604.manusvm.computer/rental-requirements" class="dropdown-item">Rental Requirements</a>
+                            <a href="https://3000-iwskmce9ljt065fj2sciy-34733604.manusvm.computer/transit-guide" class="dropdown-item">Transit Guide</a>
+                            <a href="https://3000-iwskmce9ljt065fj2sciy-34733604.manusvm.computer/mortgage-lenders" class="dropdown-item">Mortgage Lenders</a>
+                            <a href="https://3000-iwskmce9ljt065fj2sciy-34733604.manusvm.computer/fare-act" class="dropdown-item">FARE Act</a>
+                            <a href="https://3000-iwskmce9ljt065fj2sciy-34733604.manusvm.computer/blog" class="dropdown-item">Blog</a>
+                        </div>
+                    </div>
+                    
+                    <a href="https://3000-iwskmce9ljt065fj2sciy-34733604.manusvm.computer/about" class="nav-link">About</a>
+                    <a href="https://3000-iwskmce9ljt065fj2sciy-34733604.manusvm.computer/contact" class="nav-link">Contact</a>
+                </div>
+
+                <!-- Contact Actions -->
+                <div class="contact-actions">
+                    <a href="tel:+19174167433" class="phone-link">
+                        <svg class="phone-icon" fill="currentColor" viewBox="0 0 20 20" style="color: var(--primary);">
+                            <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                        </svg>
+                        <span>(917) 416-7433</span>
+                    </a>
+                    <a href="https://calendly.com/mcoste" target="_blank" rel="noopener noreferrer" class="schedule-btn">
+                        Schedule Showing
+                    </a>
+                </div>
+            </div>
         </div>
     </nav>
 
-    <!-- IDX Content Area -->
+    <!-- IDX Content Injection Point -->
     <div id="idxStart"></div>
     <div id="idxStop"></div>
 
@@ -238,46 +413,85 @@
     <footer>
         <div class="footer-container">
             <div class="footer-grid">
+                <!-- Properties -->
                 <div class="footer-section">
-                    <h3>Quick Links</h3>
+                    <h3>Properties</h3>
                     <ul class="footer-links">
-                        <li><a href="/">Home</a></li>
-                        <li><a href="/properties">Featured Properties</a></li>
-                        <li><a href="/closed-deals">Closed Deals</a></li>
-                        <li><a href="/neighborhoods">Neighborhoods</a></li>
+                        <li><a href="https://3000-iwskmce9ljt065fj2sciy-34733604.manusvm.computer/properties">Featured Properties</a></li>
+                        <li><a href="https://3000-iwskmce9ljt065fj2sciy-34733604.manusvm.computer/closed-deals">Closed Deals</a></li>
+                        <li><a href="https://3000-iwskmce9ljt065fj2sciy-34733604.manusvm.computer/neighborhoods">Neighborhoods</a></li>
                     </ul>
                 </div>
+
+                <!-- Services -->
                 <div class="footer-section">
                     <h3>Services</h3>
                     <ul class="footer-links">
-                        <li><a href="/buy">Buy</a></li>
-                        <li><a href="/sell">Sell</a></li>
-                        <li><a href="/rent">Rent</a></li>
-                        <li><a href="/closing-costs">Closing Costs Calculator</a></li>
+                        <li><a href="https://3000-iwskmce9ljt065fj2sciy-34733604.manusvm.computer/buy">Buy</a></li>
+                        <li><a href="https://3000-iwskmce9ljt065fj2sciy-34733604.manusvm.computer/sell">Sell</a></li>
+                        <li><a href="https://3000-iwskmce9ljt065fj2sciy-34733604.manusvm.computer/rent">Rent</a></li>
                     </ul>
                 </div>
+
+                <!-- Resources -->
                 <div class="footer-section">
                     <h3>Resources</h3>
                     <ul class="footer-links">
-                        <li><a href="/coop-vs-condo">Co-op vs Condo</a></li>
-                        <li><a href="/market-data">Market Data</a></li>
-                        <li><a href="/rental-requirements">Rental Requirements</a></li>
-                        <li><a href="/blog">Blog</a></li>
+                        <li><a href="https://3000-iwskmce9ljt065fj2sciy-34733604.manusvm.computer/coop-vs-condo">Co-op vs Condo</a></li>
+                        <li><a href="https://3000-iwskmce9ljt065fj2sciy-34733604.manusvm.computer/closing-costs">Closing Costs Calculator</a></li>
+                        <li><a href="https://3000-iwskmce9ljt065fj2sciy-34733604.manusvm.computer/market-data">Market Data</a></li>
+                        <li><a href="https://3000-iwskmce9ljt065fj2sciy-34733604.manusvm.computer/rental-requirements">Rental Requirements</a></li>
+                        <li><a href="https://3000-iwskmce9ljt065fj2sciy-34733604.manusvm.computer/transit-guide">Transit Guide</a></li>
+                        <li><a href="https://3000-iwskmce9ljt065fj2sciy-34733604.manusvm.computer/mortgage-lenders">Mortgage Lenders</a></li>
+                        <li><a href="https://3000-iwskmce9ljt065fj2sciy-34733604.manusvm.computer/fare-act">FARE Act</a></li>
+                        <li><a href="https://3000-iwskmce9ljt065fj2sciy-34733604.manusvm.computer/blog">Blog</a></li>
                     </ul>
                 </div>
+
+                <!-- Contact -->
                 <div class="footer-section">
                     <h3>Contact</h3>
                     <ul class="footer-links">
-                        <li><a href="tel:+19175650653">(917) 565-0653</a></li>
-                        <li><a href="/contact">Contact Form</a></li>
-                        <li><a href="https://calendly.com/miltoncoste/property-showing" target="_blank">Schedule Showing</a></li>
+                        <li><a href="tel:+19174167433">(917) 416-7433</a></li>
+                        <li><a href="mailto:mcoste@kwnyc.com">mcoste@kwnyc.com</a></li>
+                        <li><a href="https://3000-iwskmce9ljt065fj2sciy-34733604.manusvm.computer/contact">Contact Form</a></li>
+                        <li><a href="https://calendly.com/mcoste" target="_blank" rel="noopener noreferrer">Schedule Showing</a></li>
+                        <li><a href="https://3000-iwskmce9ljt065fj2sciy-34733604.manusvm.computer/about">About</a></li>
                     </ul>
                 </div>
             </div>
+
             <div class="footer-bottom">
-                <p>&copy; 2025 Milton Coste Real Estate. All rights reserved. | Licensed Real Estate Salesperson</p>
+                <p>&copy; 2025 Milton Coste - Licensed Real Estate Associate Broker | Keller Williams NYC</p>
             </div>
         </div>
     </footer>
+
+    <script>
+        // Dropdown toggle functionality
+        function toggleDropdown(dropdownId) {
+            const dropdown = document.getElementById(dropdownId);
+            const allDropdowns = document.querySelectorAll('.dropdown');
+            
+            // Close all other dropdowns
+            allDropdowns.forEach(dd => {
+                if (dd.id !== dropdownId) {
+                    dd.classList.remove('open');
+                }
+            });
+            
+            // Toggle current dropdown
+            dropdown.classList.toggle('open');
+        }
+        
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('.dropdown')) {
+                document.querySelectorAll('.dropdown').forEach(dd => {
+                    dd.classList.remove('open');
+                });
+            }
+        });
+    </script>
 </body>
 </html>

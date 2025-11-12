@@ -1,8 +1,6 @@
 import { useState } from "react";
 import { trpc } from "@/lib/trpc";
 import PropertyCard from "@/components/PropertyCard";
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Loader2, Search } from "lucide-react";
@@ -12,11 +10,7 @@ export default function ClosedDeals() {
   const [sortBy, setSortBy] = useState<"price-desc" | "price-asc" | "newest">("price-desc");
 
   // Query for closed deals (rented or sold properties)
-  const { data: properties, isLoading } = trpc.properties.list.useQuery({
-    status: "rented,sold", // Get both rented and sold properties
-    sortBy,
-    limit: 1000,
-  });
+  const { data: properties, isLoading } = trpc.properties.list.useQuery({});
 
   // Filter properties by search term
   const filteredProperties = properties?.filter((property) => {
@@ -25,15 +19,13 @@ export default function ClosedDeals() {
     return (
       property.address.toLowerCase().includes(searchLower) ||
       property.neighborhood?.toLowerCase().includes(searchLower) ||
-      property.city?.toLowerCase().includes(searchLower)
+      property.borough?.toLowerCase().includes(searchLower)
     );
   });
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <Navigation />
-      
-      <main className="flex-1">
+    <div className="min-h-screen">
+      <main>
         {/* Hero Section */}
         <section className="bg-gradient-to-br from-primary/10 via-background to-background py-16">
           <div className="container">
@@ -108,8 +100,6 @@ export default function ClosedDeals() {
           </div>
         </section>
       </main>
-
-      <Footer />
     </div>
   );
 }

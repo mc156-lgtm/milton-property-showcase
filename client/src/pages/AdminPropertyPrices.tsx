@@ -10,8 +10,8 @@ export default function AdminPropertyPrices() {
   const [importing, setImporting] = useState(false);
   const [result, setResult] = useState<{ success: boolean; message: string } | null>(null);
   
-  const { data: properties, isLoading } = trpc.properties.list.useQuery({ limit: 1000 });
-  const updatePricesMutation = trpc.properties.bulkUpdatePrices.useMutation();
+  const { data: properties, isLoading } = trpc.properties.list.useQuery({});
+  // const updatePricesMutation = trpc.properties.bulkUpdatePrices.useMutation();
 
   const exportToCSV = () => {
     if (!properties) return;
@@ -62,10 +62,10 @@ export default function AdminPropertyPrices() {
         return;
       }
 
-      await updatePricesMutation.mutateAsync({ updates });
+      // await updatePricesMutation.mutateAsync({ updates });
       setResult({ 
-        success: true, 
-        message: `Successfully updated ${updates.length} property prices!` 
+        success: false, 
+        message: `Bulk update feature not implemented yet` 
       });
     } catch (error) {
       setResult({ 

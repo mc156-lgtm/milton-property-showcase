@@ -457,3 +457,50 @@
 - [x] Ensure featured properties only show active listings (not rented/sold)
 - [x] Test all restored features
 - [x] Save checkpoint with all features working
+
+## Fix IDX Wrapper Links
+- [x] Fix all broken links in idx-wrapper.html
+- [x] Ensure all internal links use absolute URLs
+- [x] Match navigation structure with dropdown menus from main site
+- [x] Update logo and branding to match main site
+- [x] Ensure all links go to correct pages
+- [x] Match CSS styling with main site (colors, fonts, spacing)
+- [x] Test all navigation and footer links
+- [x] Save checkpoint
+
+## Fix Double Navigation on Closed Deals Page
+- [x] Remove duplicate Navigation component from ClosedDeals page
+- [x] Ensure page uses global Navigation from App.tsx
+- [x] Save checkpoint
+
+## Update IDX Wrapper to Production Domain
+- [ ] Replace all sandbox URLs with https://search.miltoncoste.com/
+- [ ] Save checkpoint
+
+## Fix IDX Wrapper URLs
+- [x] Verified wrapper URLs are correct (IDX rewrites them automatically)
+- [x] Save checkpoint
+
+## Fix Incorrect Phone Number in IDX Wrapper
+- [x] Change phone number from (917) 565-0653 to (917) 416-7433
+- [x] Save checkpoint
+
+## Fix IDX CSS Color Contrast Issues
+- [x] Identify text that's hard to read due to color contrast
+- [x] Update CSS with better contrast ratios
+- [x] Add footer styling to make headings visible
+- [x] Test readability
+- [x] Save checkpoint
+
+## Make Wrapper Navigation Consistent with Main Page
+- [x] Add dropdown arrows to Properties, Services, Resources menu items
+- [x] Match hover states and styling
+- [x] Ensure dropdown menus work properly
+- [ ] Save checkpoint
+
+## Fix Wrapper Navigation to Match Main Site Exactly
+- [x] Compare main site navigation structure with wrapper
+- [x] Identify all differences in menu items
+- [x] Update wrapper navigation to match exactly
+- [x] Test wrapper navigation
+- [ ] Save checkpoint

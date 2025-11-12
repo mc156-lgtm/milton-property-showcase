@@ -576,7 +576,7 @@ export default function PropertyDetail() {
                     </a>
                   </Button>
                   <Button variant="outline" className="w-full gap-2" asChild>
-                    <a href={AGENT_INFO.calendly} target="_blank" rel="noopener noreferrer">
+                    <a href={AGENT_INFO.calendlyUrl} target="_blank" rel="noopener noreferrer">
                       <Calendar className="h-4 w-4" />
                       Schedule Showing
                     </a>

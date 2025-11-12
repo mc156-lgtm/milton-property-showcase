@@ -23,7 +23,7 @@ export const chatRouter = router({
       const title = input.title || "New Conversation";
       const purpose = input.purpose || "general";
 
-      const result = await db.insert(chatConversations).values({
+      const [result] = await db.insert(chatConversations).values({
         userId: ctx.user.id,
         title,
         purpose,
@@ -265,11 +265,15 @@ export const chatRouter = router({
         assistantMessage = response.choices[0]?.message?.content || "I apologize, but I couldn't generate a response.";
       }
 
-      // Save assistant response
+      // Save assistant response (convert to string if needed)
+      const messageContent = typeof assistantMessage === 'string' 
+        ? assistantMessage 
+        : JSON.stringify(assistantMessage);
+      
       await db.insert(chatMessages).values({
         conversationId: input.conversationId,
         role: "assistant",
-        content: assistantMessage,
+        content: messageContent,
       });
 
       // Update conversation timestamp
@@ -278,7 +282,7 @@ export const chatRouter = router({
         .set({ updatedAt: new Date() })
         .where(eq(chatConversations.id, input.conversationId));
 
-      return { content: assistantMessage };
+      return { content: typeof assistantMessage === 'string' ? assistantMessage : JSON.stringify(assistantMessage) };
     }),
 
   // Rename conversation

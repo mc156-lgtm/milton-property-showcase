@@ -1,0 +1,288 @@
+/* IDX Broker Custom CSS - Milton Coste Real Estate */
+/* Paste this into IDX Broker Dashboard → Design → Website → Custom CSS → Global → Desktop */
+
+/* Main container - full width */
+#IDX-main {
+  width: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  color: oklch(0.235 0.015 65);
+  line-height: 1.6;
+}
+
+/* Hide IDX default header and footer since wrapper provides them */
+#IDX-header,
+#IDX-footer {
+  display: none !important;
+}
+
+/* Primary buttons and CTAs */
+.IDX-btn-primary,
+.IDX-button-primary,
+.IDX-btn,
+button[type="submit"],
+.IDX-submitButton {
+  background-color: oklch(0.55 0.15 85) !important;
+  color: oklch(1 0 0) !important;
+  border: none !important;
+  border-radius: 0.375rem !important;
+  padding: 0.5rem 1rem !important;
+  font-weight: 600 !important;
+  transition: opacity 0.2s !important;
+}
+
+.IDX-btn-primary:hover,
+.IDX-button-primary:hover,
+.IDX-btn:hover,
+button[type="submit"]:hover,
+.IDX-submitButton:hover {
+  opacity: 0.9 !important;
+}
+
+/* Links - More selective, don't override everything */
+.IDX-resultsLink a,
+.IDX-detailsLink,
+.IDX-backToResults,
+a.IDX-btn-link {
+  color: oklch(0.55 0.15 85) !important;
+  text-decoration: none !important;
+  transition: opacity 0.2s !important;
+}
+
+.IDX-resultsLink a:hover,
+.IDX-detailsLink:hover,
+.IDX-backToResults:hover,
+a.IDX-btn-link:hover {
+  opacity: 0.8 !important;
+}
+
+/* Keep default link colors for navigation and utility links */
+.IDX-navLink,
+.IDX-utilityLink,
+.IDX-breadcrumb a {
+  color: inherit !important;
+}
+
+/* Input fields */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+input[type="search"],
+select,
+textarea {
+  border: 1px solid oklch(0.92 0.004 286.32) !important;
+  border-radius: 0.375rem !important;
+  padding: 0.5rem !important;
+  font-size: 0.875rem !important;
+  background: oklch(1 0 0) !important;
+  color: oklch(0.235 0.015 65) !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid oklch(0.55 0.15 85) !important;
+  outline-offset: 2px !important;
+  border-color: oklch(0.55 0.15 85) !important;
+}
+
+/* Cards and containers */
+.IDX-card,
+.IDX-results-card,
+.IDX-listing-card,
+.IDX-detailsContainer {
+  border: 1px solid oklch(0.92 0.004 286.32) !important;
+  border-radius: 0.65rem !important;
+  background: oklch(1 0 0) !important;
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1) !important;
+}
+
+/* Property listings */
+.IDX-results-cell,
+.IDX-resultsField {
+  border-radius: 0.65rem !important;
+  overflow: hidden !important;
+  transition: transform 0.2s, box-shadow 0.2s !important;
+}
+
+.IDX-results-cell:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1) !important;
+}
+
+/* Price styling */
+.IDX-price,
+.IDX-listing-price,
+.IDX-detailsPrice {
+  color: oklch(0.235 0.015 65) !important;
+  font-weight: 700 !important;
+  font-size: 1.5rem !important;
+}
+
+/* Badges and status labels */
+.IDX-status-badge,
+.IDX-badge,
+.IDX-statusLabel {
+  background: oklch(0.967 0.001 286.375) !important;
+  color: oklch(0.552 0.016 285.938) !important;
+  padding: 0.25rem 0.75rem !important;
+  border-radius: 0.375rem !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+}
+
+/* Search filters */
+.IDX-search-filters,
+.IDX-searchForm {
+  background: oklch(1 0 0) !important;
+  border: 1px solid oklch(0.92 0.004 286.32) !important;
+  border-radius: 0.65rem !important;
+  padding: 1.5rem !important;
+  margin-bottom: 2rem !important;
+}
+
+/* Pagination */
+.IDX-pagination a,
+.IDX-pagination button,
+.IDX-paginationLink {
+  border: 1px solid oklch(0.92 0.004 286.32) !important;
+  border-radius: 0.375rem !important;
+  padding: 0.5rem 0.75rem !important;
+  margin: 0 0.25rem !important;
+  color: oklch(0.235 0.015 65) !important;
+  background: oklch(1 0 0) !important;
+}
+
+.IDX-pagination .active,
+.IDX-pagination a:hover,
+.IDX-paginationLink:hover {
+  background: oklch(0.55 0.15 85) !important;
+  color: oklch(1 0 0) !important;
+  border-color: oklch(0.55 0.15 85) !important;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6,
+.IDX-detailsTitle,
+.IDX-resultsTitle {
+  color: oklch(0.235 0.015 65) !important;
+  font-weight: 700 !important;
+}
+
+/* Property details labels */
+.IDX-detailsLabel,
+.IDX-fieldLabel {
+  color: oklch(0.4 0.01 65) !important;
+  font-weight: 600 !important;
+  font-size: 0.875rem !important;
+}
+
+/* Property details values */
+.IDX-detailsValue,
+.IDX-fieldValue {
+  color: oklch(0.235 0.015 65) !important;
+}
+
+/* Ensure text readability on any background */
+.IDX-lightBg {
+  color: oklch(0.235 0.015 65) !important;
+}
+
+.IDX-darkBg {
+  color: oklch(0.98 0 0) !important;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  #IDX-main {
+    padding: 1rem !important;
+  }
+  
+  .IDX-search-filters,
+  .IDX-searchForm {
+    padding: 1rem !important;
+  }
+  
+  .IDX-price,
+  .IDX-listing-price,
+  .IDX-detailsPrice {
+    font-size: 1.25rem !important;
+  }
+}
+
+/* Remove any default margins/padding that might conflict */
+#IDX-main > * {
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+@media (max-width: 1024px) {
+  #IDX-main > * {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  #IDX-main > * {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* Fix any IDX default styles that might cause contrast issues */
+#IDX-main a:not(.IDX-btn):not(.IDX-button-primary):not(.IDX-btn-primary) {
+  color: #0066cc !important;
+}
+
+#IDX-main a:not(.IDX-btn):not(.IDX-button-primary):not(.IDX-btn-primary):hover {
+  color: #004499 !important;
+}
+
+/* Ensure form labels are readable */
+label,
+.IDX-formLabel {
+  color: oklch(0.235 0.015 65) !important;
+  font-weight: 500 !important;
+}
+
+/* Footer styling - make text visible on dark background */
+footer,
+.footer,
+#footer {
+  background-color: oklch(0.15 0 0) !important;
+}
+
+footer h3,
+footer h4,
+.footer h3,
+.footer h4,
+#footer h3,
+#footer h4 {
+  color: oklch(0.98 0 0) !important;
+  font-weight: 700 !important;
+  margin-bottom: 1rem !important;
+}
+
+footer a,
+.footer a,
+#footer a {
+  color: oklch(0.75 0.01 65) !important;
+  text-decoration: none !important;
+  transition: color 0.2s !important;
+}
+
+footer a:hover,
+.footer a:hover,
+#footer a:hover {
+  color: oklch(0.55 0.15 85) !important;
+}
+
+footer p,
+.footer p,
+#footer p {
+  color: oklch(0.65 0.01 65) !important;
+}
