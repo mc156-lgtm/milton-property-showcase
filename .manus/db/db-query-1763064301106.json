@@ -1,0 +1,9 @@
+{
+  "query": "UPDATE neighborhoods SET borough = 'Brooklyn' WHERE slug = 'bedford-stuyvesant-bed-stuy';\nUPDATE neighborhoods SET borough = 'Manhattan' WHERE slug = 'financial-district-fidi';\nUPDATE neighborhoods SET borough = 'Queens' WHERE slug = 'long-island-city-lic';",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user LPLKGFNyZjaeZBf.bca11f9691b7 --database XbrcSUjsTWJKP9DahW4HFF --execute UPDATE neighborhoods SET borough = 'Brooklyn' WHERE slug = 'bedford-stuyvesant-bed-stuy';\nUPDATE neighborhoods SET borough = 'Manhattan' WHERE slug = 'financial-district-fidi';\nUPDATE neighborhoods SET borough = 'Queens' WHERE slug = 'long-island-city-lic';",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 116
+}
