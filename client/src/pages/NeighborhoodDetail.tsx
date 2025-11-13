@@ -18,6 +18,10 @@ export default function NeighborhoodDetail() {
     neighborhood: neighborhood?.name,
     availableOnly: false 
   });
+  
+  // MLS widget refs - MUST be declared before any conditional returns
+  const rebnyWidgetRef = useRef<HTMLDivElement>(null);
+  const onekeyWidgetRef = useRef<HTMLDivElement>(null);
 
   if (isLoading) {
     return (
@@ -52,8 +56,6 @@ export default function NeighborhoodDetail() {
   // MLS widget setup
   const hasMLS = hasMLSData(slug || "");
   const mlsMapping = hasMLS ? getMLSMapping(slug || "") : null;
-  const rebnyWidgetRef = useRef<HTMLDivElement>(null);
-  const onekeyWidgetRef = useRef<HTMLDivElement>(null);
   
   // Load MLS widgets
   useEffect(() => {
