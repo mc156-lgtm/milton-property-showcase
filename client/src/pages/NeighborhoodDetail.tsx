@@ -1,5 +1,4 @@
-import React from "react";
-import { Link, useParams } from "wouter";
+import { useParams, Link } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -9,7 +8,6 @@ import {
   ArrowLeft, MapPin, TrendingUp, Home, Train, 
   School, HelpCircle, Building2, DollarSign 
 } from "lucide-react";
-import { getMLSMapping, hasMLSData } from "@shared/mlsMapping";
 
 export default function NeighborhoodDetail() {
   const { slug } = useParams();
@@ -18,64 +16,6 @@ export default function NeighborhoodDetail() {
     neighborhood: neighborhood?.name,
     availableOnly: false 
   });
-
-  // MLS widget refs and state
-  const [activeTab, setActiveTab] = React.useState('rebny');
-  const rebnyWidgetRef = React.useRef<HTMLDivElement>(null);
-  const onekeyWidgetRef = React.useRef<HTMLDivElement>(null);
-  const mlsMapping = slug ? getMLSMapping(slug) : null;
-  const hasMLS = slug ? hasMLSData(slug) : false;
-
-  // Load MLS widgets
-  React.useEffect(() => {
-    if (!mlsMapping || !hasMLS) return;
-
-    const loadWidget = (ref: React.RefObject<HTMLDivElement>, config: any) => {
-      if (!ref.current) return;
-      ref.current.innerHTML = '';
-      const script = document.createElement('script');
-      script.type = 'text/javascript';
-      script.innerHTML = `
-        document.currentScript.parentElement.innerHTML = '';
-        var idxConfig = ${JSON.stringify(config)};
-        (function() {
-          var s = document.createElement('script');
-          s.src = 'https://miltoncoste.idxbroker.com/idx/quicksearchjs.php?widgetid=results';
-          s.async = true;
-          document.currentScript.parentElement.appendChild(s);
-        })();
-      `;
-      ref.current.appendChild(script);
-    };
-
-    // REBNY widget
-    if (mlsMapping.rebnySubdivision && rebnyWidgetRef.current) {
-      loadWidget(rebnyWidgetRef, {
-        idxID: 'c000',
-        savedLink: '123456',
-        pt: '1',
-        a_subdivision: mlsMapping.rebnySubdivision,
-      });
-    }
-
-    // OneKey widget
-    if (mlsMapping.onekeyNeighborhood && onekeyWidgetRef.current) {
-      const onekeyParams: Record<string, string> = {
-        idxID: 'c004',
-        savedLink: '654321',
-        pt: '1',
-      };
-      
-      // Use correct parameter based on OneKey classification
-      if (mlsMapping.onekeyParamType === 'manNyNeighborhood') {
-        onekeyParams.a_manNyNeighborhood = mlsMapping.onekeyNeighborhood;
-      } else if (mlsMapping.onekeyParamType === 'cityName') {
-        onekeyParams.a_cityName = mlsMapping.onekeyNeighborhood;
-      }
-      
-      loadWidget(onekeyWidgetRef, onekeyParams);
-    }
-  }, [mlsMapping, hasMLS]);
 
   if (isLoading) {
     return (
@@ -371,46 +311,6 @@ export default function NeighborhoodDetail() {
           </div>
         </div>
       </section>
-
-      {/* MLS Listings Section */}
-      {hasMLS && mlsMapping && (
-        <section className="py-12">
-          <div className="container">
-            <h2 className="font-serif text-3xl font-bold mb-8">
-              Current Listings in {neighborhood.name}
-            </h2>
-            
-            <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-              <TabsList className="mb-6">
-                {mlsMapping.rebnySubdivision && (
-                  <TabsTrigger value="rebny">REBNY MLS</TabsTrigger>
-                )}
-                {mlsMapping.onekeyNeighborhood && (
-                  <TabsTrigger value="onekey">OneKey MLS</TabsTrigger>
-                )}
-              </TabsList>
-              
-              {mlsMapping.rebnySubdivision && (
-                <TabsContent value="rebny">
-                  <div 
-                    ref={rebnyWidgetRef} 
-                    style={{ display: activeTab === 'rebny' ? 'block' : 'none' }}
-                  />
-                </TabsContent>
-              )}
-              
-              {mlsMapping.onekeyNeighborhood && (
-                <TabsContent value="onekey">
-                  <div 
-                    ref={onekeyWidgetRef}
-                    style={{ display: activeTab === 'onekey' ? 'block' : 'none' }}
-                  />
-                </TabsContent>
-              )}
-            </Tabs>
-          </div>
-        </section>
-      )}
 
       {/* Properties Section */}
       {properties && properties.length > 0 && (
