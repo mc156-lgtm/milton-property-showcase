@@ -1,0 +1,1 @@
+ALTER TABLE `neighborhoods` ADD `enriched` tinyint DEFAULT 0 NOT NULL;

@@ -138,34 +138,3 @@ export const blogPosts = mysqlTable("blogPosts", {
 export type BlogPost = typeof blogPosts.$inferSelect;
 export type InsertBlogPost = typeof blogPosts.$inferInsert;
 
-/**
- * Chat conversations table - stores AI assistant conversations
- */
-export const chatConversations = mysqlTable("chatConversations", {
-  id: int("id").autoincrement().primaryKey(),
-  userId: int("userId").notNull(),
-  title: varchar("title", { length: 255 }).notNull(),
-  purpose: mysqlEnum("purpose", ["property_creation", "content_generation", "code_modification", "general"]).default("general").notNull(),
-  status: mysqlEnum("status", ["active", "completed", "archived"]).default("active").notNull(),
-  createdAt: timestamp("createdAt").defaultNow().notNull(),
-  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
-});
-
-export type ChatConversation = typeof chatConversations.$inferSelect;
-export type InsertChatConversation = typeof chatConversations.$inferInsert;
-
-/**
- * Chat messages table - stores individual messages in conversations
- */
-export const chatMessages = mysqlTable("chatMessages", {
-  id: int("id").autoincrement().primaryKey(),
-  conversationId: int("conversationId").notNull(),
-  role: mysqlEnum("role", ["system", "user", "assistant"]).notNull(),
-  content: text("content").notNull(),
-  attachments: text("attachments"), // JSON array of file URLs
-  functionCall: text("functionCall"), // JSON for tool/function calls
-  createdAt: timestamp("createdAt").defaultNow().notNull(),
-});
-
-export type ChatMessage = typeof chatMessages.$inferSelect;
-export type InsertChatMessage = typeof chatMessages.$inferInsert;

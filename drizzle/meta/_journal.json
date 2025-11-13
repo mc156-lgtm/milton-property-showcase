@@ -71,6 +71,34 @@
       "when": 1762834567211,
       "tag": "0009_elite_vampiro",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "5",
+      "when": 1762996479191,
+      "tag": "0010_fine_squadron_supreme",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "5",
+      "when": 1763061240691,
+      "tag": "0011_hard_lady_mastermind",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "5",
+      "when": 1763061611704,
+      "tag": "0012_familiar_ikaris",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "5",
+      "when": 1763061813099,
+      "tag": "0013_productive_maverick",
+      "breakpoints": true
     }
   ]
 }
