@@ -19,7 +19,7 @@ import BlogPost from "./pages/BlogPost";
 import AdminBlog from "./pages/AdminBlog";
 import AdminCanva from "./pages/AdminCanva";
 import AdminCanvaCreate from "./pages/AdminCanvaCreate";
-
+import AdminCompliance from "./pages/AdminCompliance";
 import AdminIDX from "./pages/AdminIDX";
 import Buy from "./pages/Buy";
 import Sell from "./pages/Sell";
@@ -76,9 +76,8 @@ function Router() {
           <Route path={"/blog"} component={Blog} />
           <Route path={"/blog/:slug"} component={BlogPost} />
           <Route path={"/admin/blog"} component={AdminBlog} />
-          <Route path={"/admin/canva"} component={AdminCanva} />
-          <Route path={"/admin/canva/create"} component={AdminCanvaCreate} />
-
+          <Route path={"/admin/canva"} component={AdminCanva} />          <Route path={" /admin/canva/create"} component={AdminCanvaCreate} />
+          <Route path={"/admin/compliance"} component={AdminCompliance} />
           <Route path={"/admin/idx"} component={AdminIDX} />
           <Route path={"/404"} component={NotFound} />
           <Route component={NotFound} />
