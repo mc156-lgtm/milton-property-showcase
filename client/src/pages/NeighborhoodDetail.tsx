@@ -1,4 +1,5 @@
 import { useParams, Link } from "wouter";
+import { useEffect, useRef } from "react";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -8,6 +9,7 @@ import {
   ArrowLeft, MapPin, TrendingUp, Home, Train, 
   School, HelpCircle, Building2, DollarSign 
 } from "lucide-react";
+import { hasMLSData, getMLSMapping } from "@shared/mlsMapping";
 
 export default function NeighborhoodDetail() {
   const { slug } = useParams();
@@ -46,6 +48,36 @@ export default function NeighborhoodDetail() {
   const features = neighborhood.features ? JSON.parse(neighborhood.features) : {};
   const availableProperties = properties?.filter(p => !p.rented) || [];
   const rentedProperties = properties?.filter(p => p.rented) || [];
+  
+  // MLS widget setup
+  const hasMLS = hasMLSData(slug || "");
+  const mlsMapping = hasMLS ? getMLSMapping(slug || "") : null;
+  const rebnyWidgetRef = useRef<HTMLDivElement>(null);
+  const onekeyWidgetRef = useRef<HTMLDivElement>(null);
+  
+  // Load MLS widgets
+  useEffect(() => {
+    if (!hasMLS || !mlsMapping) return;
+    
+    // Load REBNY widget
+    if (mlsMapping.rebnySubdivision && rebnyWidgetRef.current) {
+      const rebnyScript = document.createElement('script');
+      rebnyScript.src = 'https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/';
+      rebnyScript.id = `rebny-widget-${Date.now()}`;
+      rebnyScript.setAttribute('data-filters', `idxID:c566;pt:1;ccz:city;srt:pra;amin_photocount:1;a_subdivision:${mlsMapping.rebnySubdivision}`);
+      rebnyWidgetRef.current.appendChild(rebnyScript);
+    }
+    
+    // Load OneKey widget
+    if (mlsMapping.onekeyNeighborhood && onekeyWidgetRef.current) {
+      const onekeyScript = document.createElement('script');
+      onekeyScript.src = 'https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/';
+      onekeyScript.id = `onekey-widget-${Date.now()}`;
+      const paramType = mlsMapping.onekeyParamType === 'cityName' ? 'a_cityName' : 'a_manNyNeighborhood';
+      onekeyScript.setAttribute('data-filters', `idxID:c056;pt:1;ccz:city;srt:prd;amin_photocount:1;${paramType}:${mlsMapping.onekeyNeighborhood}`);
+      onekeyWidgetRef.current.appendChild(onekeyScript);
+    }
+  }, [hasMLS, mlsMapping]);
 
   return (
     <div className="min-h-screen">
@@ -311,6 +343,33 @@ export default function NeighborhoodDetail() {
           </div>
         </div>
       </section>
+
+      {/* MLS Listings Section */}
+      {hasMLS && mlsMapping && (
+        <section className="py-12">
+          <div className="container">
+            <h2 className="font-serif text-3xl font-bold mb-8">
+              Current MLS Listings in {neighborhood.name}
+            </h2>
+            
+            {/* REBNY MLS Widget */}
+            {mlsMapping.rebnySubdivision && (
+              <div className="mb-12">
+                <h3 className="text-xl font-semibold mb-4">REBNY MLS</h3>
+                <div ref={rebnyWidgetRef} className="min-h-[400px]" />
+              </div>
+            )}
+            
+            {/* OneKey MLS Widget */}
+            {mlsMapping.onekeyNeighborhood && (
+              <div className="mb-12">
+                <h3 className="text-xl font-semibold mb-4">OneKey MLS</h3>
+                <div ref={onekeyWidgetRef} className="min-h-[400px]" />
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* Properties Section */}
       {properties && properties.length > 0 && (

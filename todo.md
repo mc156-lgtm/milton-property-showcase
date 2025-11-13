@@ -522,3 +522,13 @@
 - [x] Add navigation card to Admin dashboard
 - [x] Test compliance page (Fair Housing tab verified working)
 - [ ] Save checkpoint
+
+
+## Phase 84: Fix MLS Widget Loading (URGENT - Current)
+- [x] Remove Tabs component from NeighborhoodDetail.tsx
+- [x] Render both REBNY and OneKey widgets directly (no tabs)
+- [ ] Restart dev server
+- [ ] Test Astoria to see if widgets load
+- [ ] Test Chelsea to see if widgets load
+- [ ] If working: decide whether to keep simple layout or re-implement tabs correctly
+- [ ] Save checkpoint with working MLS widgets

@@ -505,7 +505,7 @@ export const COMPLIANCE_KNOWLEDGE = {
       automation: "Refresh must be automatic (fed by downloads)"
     },
     
-    brokerage Identification: {
+    "brokerage Identification": {
       requirement: "All IDX displays must clearly identify name of brokerage firm under which Member Participant operates",
       visibility: "Readily visible color and typeface",
       minimumInfo: "Displays of minimum information (thumbnails, text messages, tweets, etc. of 200 characters or less) are exempt ONLY when linked directly to display with all required disclosures"
