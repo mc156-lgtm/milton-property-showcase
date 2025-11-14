@@ -563,10 +563,18 @@
 - [x] Test that widgets still load correctly at top of page
 - [ ] Save checkpoint with new MLS section position
 
-## Phase 53: Create New Clean NeighborhoodDetail Page (Current)
+## Phase 53: Create New Clean NeighborhoodDetail Page (Complete)
 - [x] Backup corrupted NeighborhoodDetail component
 - [x] Create completely new NeighborhoodDetail from scratch
 - [x] Implement MLS widgets with iframe embedding in tabs
 - [x] Position MLS section after neighborhood title
 - [x] Test widgets display correctly in tabs
-- [ ] Save final checkpoint
+- [x] Save final checkpoint
+
+
+## Phase 54: Fix MLS Widget Iframe Scrolling Issue (Current)
+- [x] Fix iframe auto-scrolling preventing clicks on property images/links
+- [x] Increased iframe height to 2000px to show more property rows
+- [x] Re-enabled scrolling within iframe for full property list access
+- [x] Added allow-popups sandbox permissions for clickable links
+- [ ] Save checkpoint with working interactive widgets

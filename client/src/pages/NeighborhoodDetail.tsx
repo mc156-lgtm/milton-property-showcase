@@ -57,8 +57,9 @@ function MLSWidgetIframe({ scriptHtml, title }: { scriptHtml: string; title: str
     <iframe
       ref={iframeRef}
       title={title}
-      className="w-full min-h-[800px] border-0"
-      sandbox="allow-scripts allow-same-origin allow-forms"
+      className="w-full min-h-[2000px] border-0"
+      sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
+      style={{ pointerEvents: 'auto' }}
     />
   );
 }
