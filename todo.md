@@ -557,3 +557,8 @@
 - [x] Ensure widgets render above footer, not below
 - [x] Test on Astoria neighborhood page
 - [ ] Save checkpoint with correctly positioned widgets
+
+## Phase 52: Move MLS Section After Title (Current)
+- [x] Move MLS section to appear immediately after neighborhood title
+- [x] Test that widgets still load correctly at top of page
+- [ ] Save checkpoint with new MLS section position
