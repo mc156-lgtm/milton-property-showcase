@@ -22,6 +22,34 @@ export default function NeighborhoodDetail() {
   // MLS widget refs - MUST be declared before any conditional returns
   const rebnyWidgetRef = useRef<HTMLDivElement>(null);
   const onekeyWidgetRef = useRef<HTMLDivElement>(null);
+  
+  // MLS widget setup - compute before conditional returns
+  const hasMLS = hasMLSData(slug || "");
+  const mlsMapping = hasMLS ? getMLSMapping(slug || "") : null;
+  
+  // Load MLS widgets - useEffect MUST be before conditional returns
+  useEffect(() => {
+    if (!hasMLS || !mlsMapping) return;
+    
+    // Load REBNY widget
+    if (mlsMapping.rebnySubdivision && rebnyWidgetRef.current) {
+      const rebnyScript = document.createElement('script');
+      rebnyScript.src = 'https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/';
+      rebnyScript.id = `rebny-widget-${Date.now()}`;
+      rebnyScript.setAttribute('data-filters', `idxID:c566;pt:1;ccz:city;srt:pra;amin_photocount:1;a_subdivision:${mlsMapping.rebnySubdivision}`);
+      rebnyWidgetRef.current.appendChild(rebnyScript);
+    }
+    
+    // Load OneKey widget
+    if (mlsMapping.onekeyNeighborhood && onekeyWidgetRef.current) {
+      const onekeyScript = document.createElement('script');
+      onekeyScript.src = 'https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/';
+      onekeyScript.id = `onekey-widget-${Date.now()}`;
+      const paramType = mlsMapping.onekeyParamType === 'cityName' ? 'a_cityName' : 'a_manNyNeighborhood';
+      onekeyScript.setAttribute('data-filters', `idxID:c056;pt:1;ccz:city;srt:pra;amin_photocount:1;${paramType}:${mlsMapping.onekeyNeighborhood}`);
+      onekeyWidgetRef.current.appendChild(onekeyScript);
+    }
+  }, [hasMLS, mlsMapping]);
 
   if (isLoading) {
     return (
@@ -52,34 +80,6 @@ export default function NeighborhoodDetail() {
   const features = neighborhood.features ? JSON.parse(neighborhood.features) : {};
   const availableProperties = properties?.filter(p => !p.rented) || [];
   const rentedProperties = properties?.filter(p => p.rented) || [];
-  
-  // MLS widget setup
-  const hasMLS = hasMLSData(slug || "");
-  const mlsMapping = hasMLS ? getMLSMapping(slug || "") : null;
-  
-  // Load MLS widgets
-  useEffect(() => {
-    if (!hasMLS || !mlsMapping) return;
-    
-    // Load REBNY widget
-    if (mlsMapping.rebnySubdivision && rebnyWidgetRef.current) {
-      const rebnyScript = document.createElement('script');
-      rebnyScript.src = 'https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/';
-      rebnyScript.id = `rebny-widget-${Date.now()}`;
-      rebnyScript.setAttribute('data-filters', `idxID:c566;pt:1;ccz:city;srt:pra;amin_photocount:1;a_subdivision:${mlsMapping.rebnySubdivision}`);
-      rebnyWidgetRef.current.appendChild(rebnyScript);
-    }
-    
-    // Load OneKey widget
-    if (mlsMapping.onekeyNeighborhood && onekeyWidgetRef.current) {
-      const onekeyScript = document.createElement('script');
-      onekeyScript.src = 'https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/';
-      onekeyScript.id = `onekey-widget-${Date.now()}`;
-      const paramType = mlsMapping.onekeyParamType === 'cityName' ? 'a_cityName' : 'a_manNyNeighborhood';
-      onekeyScript.setAttribute('data-filters', `idxID:c056;pt:1;ccz:city;srt:prd;amin_photocount:1;${paramType}:${mlsMapping.onekeyNeighborhood}`);
-      onekeyWidgetRef.current.appendChild(onekeyScript);
-    }
-  }, [hasMLS, mlsMapping]);
 
   return (
     <div className="min-h-screen">
