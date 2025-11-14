@@ -27,16 +27,22 @@ export default function ClosedDeals() {
     <div className="min-h-screen">
       <main>
         {/* Hero Section */}
-        <section className="bg-gradient-to-br from-primary/10 via-background to-background py-16">
-          <div className="container">
-            <div className="max-w-3xl">
-              <h1 className="text-4xl md:text-5xl font-bold mb-4">
-                Closed Deals
-              </h1>
-              <p className="text-xl text-muted-foreground">
-                Explore our portfolio of successfully completed rental and sale transactions across NYC.
-              </p>
-            </div>
+        <section
+          className="relative h-[400px] flex items-center justify-center"
+          style={{
+            backgroundImage: 'url(/images/luxuryaiinterior.jpeg)',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+          }}
+        >
+          <div className="absolute inset-0 bg-black/50" />
+          <div className="relative z-10 text-center text-white px-4">
+            <h1 className="font-serif text-5xl md:text-6xl font-bold mb-4">
+              Closed Deals
+            </h1>
+            <p className="text-xl md:text-2xl max-w-2xl mx-auto">
+              Explore our portfolio of successfully completed transactions across NYC
+            </p>
           </div>
         </section>
 

@@ -41,18 +41,30 @@ export default function Contact() {
   };
 
   return (
-    <div className="min-h-screen py-8">
-      <div className="container">
+    <div className="min-h-screen">
+      {/* Hero Section */}
+      <div
+        className="relative h-[400px] flex items-center justify-center"
+        style={{
+          backgroundImage: 'url(/images/brownstoneaigenerted.jpeg)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        <div className="absolute inset-0 bg-black/50" />
+        <div className="relative z-10 text-center text-white px-4">
+          <h1 className="font-serif text-5xl md:text-6xl font-bold mb-4">
+            Get In Touch
+          </h1>
+          <p className="text-xl md:text-2xl max-w-2xl mx-auto">
+            Let's find your perfect NYC home together
+          </p>
+        </div>
+      </div>
+
+      <div className="container py-8">
         <div className="max-w-6xl mx-auto">
-          {/* Header */}
-          <div className="text-center mb-12">
-            <h1 className="font-serif text-4xl md:text-5xl font-bold text-foreground mb-4">
-              Get In Touch
-            </h1>
-            <p className="text-xl text-muted-foreground">
-              Have questions? I'm here to help you find your perfect NYC home.
-            </p>
-          </div>
+          {/* Header - Removed since we now have hero */}
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {/* Contact Form */}

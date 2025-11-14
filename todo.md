@@ -720,5 +720,17 @@
 - [x] Add dark overlay for text readability
 - [x] Add fallback gradient for neighborhoods without images
 - [x] Update text colors to white when image is present
-- [ ] Test on multiple neighborhood pages
+- [x] Test on multiple neighborhood pages
+- [x] Save checkpoint (6d4850ab)
+
+## Phase 67: Fix Navigation Issues and Add Hero Images to Pages (Current)
+- [x] Investigate duplicate navigation headers (KW NYC + Milton Coste showing together)
+- [x] Fix wrong phone number in header (917) 858-1915 → (917) 416-7433 (already correct in code)
+- [x] Remove duplicate ABOUT/PROPERTIES/NEIGHBORHOODS/CONTACT links if present (not present)
+- [x] Copy luxury interior images to public folder (luxinter3.jpeg, luxuryaiinterior.jpeg, luxint2.jpeg)
+- [x] Copy brownstone and Park Slope images (brownstoneaigenerted.jpeg, parkslope.jpg)
+- [x] Add hero section to Properties page with luxury interior background
+- [x] Add hero section to Closed Deals page with luxury interior background
+- [x] Add hero section to Contact page with brownstone/street photo background
+- [x] Test all pages for proper navigation and hero display
 - [ ] Save checkpoint

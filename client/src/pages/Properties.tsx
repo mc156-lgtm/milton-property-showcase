@@ -47,17 +47,29 @@ export default function Properties() {
   const hasActiveFilters = search || neighborhood || borough || minPrice || maxPrice || bedrooms || bathrooms;
 
   return (
-    <div className="min-h-screen py-8">
-      <div className="container">
-        {/* Header */}
-        <div className="mb-8">
-          <h1 className="font-serif text-4xl font-bold text-foreground mb-2">
-            NYC Rental Properties
+    <div className="min-h-screen">
+      {/* Hero Section */}
+      <div
+        className="relative h-[400px] flex items-center justify-center"
+        style={{
+          backgroundImage: 'url(/images/luxinter3.jpeg)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        <div className="absolute inset-0 bg-black/50" />
+        <div className="relative z-10 text-center text-white px-4">
+          <h1 className="font-serif text-5xl md:text-6xl font-bold mb-4">
+            Featured Properties
           </h1>
-          <p className="text-muted-foreground">
-            Browse our collection of quality apartments across Manhattan, Brooklyn, and Queens
+          <p className="text-xl md:text-2xl max-w-2xl mx-auto">
+            Discover exceptional homes across Manhattan, Brooklyn, and Queens
           </p>
         </div>
+      </div>
+
+      <div className="container py-8">
+        {/* Header - Removed since we now have hero */}
 
         {/* Search Bar */}
         <Card className="mb-6">
