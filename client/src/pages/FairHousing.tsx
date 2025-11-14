@@ -5,14 +5,22 @@ export default function FairHousing() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-20">
-        <div className="container">
-          <div className="max-w-4xl mx-auto text-center">
+      <section
+        className="relative h-[500px] flex items-center"
+        style={{
+          backgroundImage: 'url(/images/hero-fair-housing.png)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        <div className="absolute inset-0 bg-black/60" />
+        <div className="container relative z-10">
+          <div className="max-w-4xl mx-auto text-center text-white">
             <div className="inline-flex items-center justify-center w-20 h-20 bg-white/10 rounded-full mb-6">
               <Scale className="w-10 h-10" />
             </div>
             <h1 className="text-5xl font-bold mb-6">Fair Housing Notice</h1>
-            <p className="text-xl text-blue-100">
+            <p className="text-xl">
               {APP_TITLE} is committed to equal housing opportunity and compliance with all federal, state, and local fair housing laws.
             </p>
           </div>

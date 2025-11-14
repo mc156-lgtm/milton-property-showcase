@@ -17,17 +17,25 @@ export default function FAREAct() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-amber-600 to-amber-700 text-white py-16">
-        <div className="container">
-          <div className="max-w-3xl">
+      <section
+        className="relative h-[500px] flex items-center"
+        style={{
+          backgroundImage: 'url(/images/hero-fare-act.png)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        <div className="absolute inset-0 bg-black/60" />
+        <div className="container relative z-10">
+          <div className="max-w-3xl text-white">
             <div className="flex items-center gap-3 mb-4">
               <Scale className="h-10 w-10" />
               <h1 className="text-4xl md:text-5xl font-bold">FARE Act</h1>
             </div>
-            <p className="text-xl text-amber-50">
+            <p className="text-xl">
               Fairness in Apartment Rental Expenses Act - Local Law 119 of 2024
             </p>
-            <p className="mt-4 text-lg text-amber-100">
+            <p className="mt-4 text-lg">
               Effective June 11, 2025
             </p>
           </div>

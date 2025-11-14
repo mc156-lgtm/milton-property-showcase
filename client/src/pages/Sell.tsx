@@ -8,13 +8,21 @@ export default function Sell() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white py-20">
-        <div className="container">
-          <div className="max-w-4xl mx-auto text-center">
+      <section
+        className="relative h-[500px] flex items-center justify-center"
+        style={{
+          backgroundImage: 'url(/images/parkslope.jpg)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        <div className="absolute inset-0 bg-black/60" />
+        <div className="container relative z-10">
+          <div className="max-w-4xl mx-auto text-center text-white">
             <h1 className="text-4xl lg:text-6xl font-serif font-bold mb-6">
               Sell With Confidence, Close With Certainty
             </h1>
-            <p className="text-xl text-gray-300 mb-8 leading-relaxed">
+            <p className="text-xl mb-8 leading-relaxed">
               Pricing, presentation, and negotiation designed to maximize your NYC sale price and minimize days on market.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">

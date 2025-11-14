@@ -117,13 +117,21 @@ export default function ClosingCosts() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-background via-muted to-background py-16">
-        <div className="container">
-          <div className="max-w-3xl">
+      <section
+        className="relative h-[500px] flex items-center"
+        style={{
+          backgroundImage: 'url(/images/hero-closing-costs.png)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        <div className="absolute inset-0 bg-black/60" />
+        <div className="container relative z-10">
+          <div className="max-w-3xl text-white">
             <h1 className="font-serif text-4xl md:text-5xl font-bold mb-4">
               NYC Closing Costs Calculator
             </h1>
-            <p className="text-xl text-muted-foreground mb-6">
+            <p className="text-xl mb-6">
               Estimate your buyer closing costs for NYC condos and co-ops. Due to high local taxes and fees, NYC closing costs significantly exceed the national average.
             </p>
             <div className="flex flex-wrap gap-4">

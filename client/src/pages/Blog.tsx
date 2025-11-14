@@ -28,13 +28,21 @@ export default function Blog() {
   return (
     <div className="min-h-screen">
       {/* Hero */}
-      <section className="bg-gradient-to-br from-background via-muted to-background py-16">
-        <div className="container">
-          <div className="max-w-3xl mx-auto text-center">
+      <section
+        className="relative h-[500px] flex items-center"
+        style={{
+          backgroundImage: 'url(/images/hero-blog.png)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        <div className="absolute inset-0 bg-black/60" />
+        <div className="container relative z-10">
+          <div className="max-w-3xl mx-auto text-center text-white">
             <h1 className="font-serif text-4xl md:text-5xl font-bold mb-6">
               NYC Real Estate Blog
             </h1>
-            <p className="text-xl text-muted-foreground mb-8">
+            <p className="text-xl mb-8">
               Expert insights, market updates, and neighborhood guides for NYC renters
             </p>
             

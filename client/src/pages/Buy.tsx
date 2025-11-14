@@ -9,13 +9,21 @@ export default function Buy() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white py-20">
-        <div className="container">
-          <div className="max-w-4xl mx-auto text-center">
+      <section
+        className="relative h-[500px] flex items-center justify-center"
+        style={{
+          backgroundImage: 'url(/images/luxint2.jpeg)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        <div className="absolute inset-0 bg-black/60" />
+        <div className="container relative z-10">
+          <div className="max-w-4xl mx-auto text-center text-white">
             <h1 className="text-4xl lg:text-6xl font-serif font-bold mb-6">
               Your NYC Home, With Confidence
             </h1>
-            <p className="text-xl text-gray-300 mb-8 leading-relaxed">
+            <p className="text-xl mb-8 leading-relaxed">
               From pre-approval to closing, I guide you through every step with clear strategy and local expertise.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">

@@ -76,13 +76,21 @@ export default function TransitGuide() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-background via-muted to-background py-16">
-        <div className="container">
-          <div className="max-w-3xl">
+      <section
+        className="relative h-[500px] flex items-center"
+        style={{
+          backgroundImage: 'url(/images/hero-transit.png)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        <div className="absolute inset-0 bg-black/60" />
+        <div className="container relative z-10">
+          <div className="max-w-3xl text-white">
             <h1 className="font-serif text-4xl md:text-5xl font-bold mb-4">
               NYC Transit & Commute Guide
             </h1>
-            <p className="text-xl text-muted-foreground mb-6">
+            <p className="text-xl mb-6">
               Transit access is a critical factor in NYC real estate valuation. Neighborhoods with superior, reliable, and multi-line transit links command significant price premiums due to commute efficiency.
             </p>
             <div className="flex flex-wrap gap-4">

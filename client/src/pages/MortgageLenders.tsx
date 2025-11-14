@@ -41,13 +41,21 @@ export default function MortgageLenders() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-background via-muted to-background py-16">
-        <div className="container">
-          <div className="max-w-3xl">
+      <section
+        className="relative h-[500px] flex items-center"
+        style={{
+          backgroundImage: 'url(/images/hero-mortgage.png)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        <div className="absolute inset-0 bg-black/60" />
+        <div className="container relative z-10">
+          <div className="max-w-3xl text-white">
             <h1 className="font-serif text-4xl md:text-5xl font-bold mb-4">
               NYC Mortgage Lenders Comparison
             </h1>
-            <p className="text-xl text-muted-foreground mb-6">
+            <p className="text-xl mb-6">
               Compare top mortgage lenders for New York City real estate in 2025. Given the complexity of co-op board approvals and variable rates, local expertise is a critical factor in successful transactions.
             </p>
             <div className="flex flex-wrap gap-4">

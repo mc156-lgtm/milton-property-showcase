@@ -7,7 +7,7 @@ export default function About() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative py-16 bg-cover bg-center" style={{ backgroundImage: "url('/images/nyc-ariel.jpg')" }}>
+      <section className="relative py-16 bg-cover bg-center" style={{ backgroundImage: "url('/images/hero-about.png')" }}>
         <div className="absolute inset-0 bg-black/60"></div>
         <div className="container relative z-10">
           <div className="max-w-4xl mx-auto">
