@@ -21,6 +21,7 @@ import AdminCanva from "./pages/AdminCanva";
 import AdminCanvaCreate from "./pages/AdminCanvaCreate";
 import AdminCompliance from "./pages/AdminCompliance";
 import AdminIDX from "./pages/AdminIDX";
+import MLSWidgetTest from "./pages/MLSWidgetTest";
 import Buy from "./pages/Buy";
 import Sell from "./pages/Sell";
 import Rent from "./pages/Rent";
@@ -77,6 +78,7 @@ function Router() {
           <Route path={"/blog/:slug"} component={BlogPost} />
           <Route path={"/admin/blog"} component={AdminBlog} />
           <Route path={"/admin/canva"} component={AdminCanva} />          <Route path={" /admin/canva/create"} component={AdminCanvaCreate} />
+          <Route path={"/mls-test"} component={MLSWidgetTest} />
           <Route path={"/admin/compliance"} component={AdminCompliance} />
           <Route path={"/admin/idx"} component={AdminIDX} />
           <Route path={"/404"} component={NotFound} />

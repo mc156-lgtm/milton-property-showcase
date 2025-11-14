@@ -27,58 +27,62 @@ export default function NeighborhoodDetail() {
   const hasMLS = hasMLSWidgets(slug || "");
   const mlsScripts = hasMLS ? getMLSScripts(slug || "") : null;
   
-  // Load MLS widgets - useEffect MUST be before conditional returns
+  // Load MLS widgets by appending scripts to document.body
   useEffect(() => {
-    if (!hasMLS || !mlsScripts) {
-      console.log('[MLS] No MLS data for this neighborhood');
-      return;
-    }
+    if (!hasMLS || !mlsScripts) return;
     
-    console.log('[MLS] Loading widgets for neighborhood:', slug);
-    console.log('[MLS] Scripts:', mlsScripts);
+    const scripts: HTMLScriptElement[] = [];
     
-    // Helper to extract script attributes from HTML string
-    const parseScriptTag = (scriptHtml: string) => {
-      const srcMatch = scriptHtml.match(/src=\"([^\"]+)\"/);
-      const idMatch = scriptHtml.match(/id=\"([^\"]+)\"/);
-      const filtersMatch = scriptHtml.match(/data-filters=\"([^\"]+)\"/);
+    // Helper to create script element from HTML string
+    const createScriptFromHTML = (scriptHtml: string, idSuffix: string): HTMLScriptElement | null => {
+      const container = document.createElement('div');
+      container.innerHTML = scriptHtml;
       
-      return {
-        src: srcMatch ? srcMatch[1] : null,
-        id: idMatch ? idMatch[1] : null,
-        filters: filtersMatch ? filtersMatch[1] : null
-      };
+      const scriptEl = container.querySelector('script');
+      if (!scriptEl) return null;
+      
+      const newScript = document.createElement('script');
+      Array.from(scriptEl.attributes).forEach(attr => {
+        // Modify ID to make it unique for this neighborhood
+        if (attr.name === 'id') {
+          newScript.setAttribute('id', `${attr.value}-${slug}-${idSuffix}`);
+        } else {
+          newScript.setAttribute(attr.name, attr.value);
+        }
+      });
+      if (scriptEl.textContent) {
+        newScript.textContent = scriptEl.textContent;
+      }
+      
+      return newScript;
     };
     
-    // Load REBNY widget by creating and appending script element
-    if (mlsScripts.rebnyScript && rebnyWidgetRef.current) {
-      console.log('[MLS] Loading REBNY widget...');
-      const attrs = parseScriptTag(mlsScripts.rebnyScript);
-      console.log('[MLS] REBNY attrs:', attrs);
-      if (attrs.src) {
-        const script = document.createElement('script');
-        script.src = attrs.src;
-        if (attrs.id) script.id = attrs.id;
-        if (attrs.filters) script.setAttribute('data-filters', attrs.filters);
-        rebnyWidgetRef.current.appendChild(script);
-        console.log('[MLS] REBNY script appended');
+    // Create and append REBNY script to body
+    if (mlsScripts.rebnyScript) {
+      const rebnyScript = createScriptFromHTML(mlsScripts.rebnyScript, 'rebny');
+      if (rebnyScript) {
+        document.body.appendChild(rebnyScript);
+        scripts.push(rebnyScript);
       }
     }
     
-    // Load OneKey widget by creating and appending script element
-    if (mlsScripts.onekeyScript && onekeyWidgetRef.current) {
-      console.log('[MLS] Loading OneKey widget...');
-      const attrs = parseScriptTag(mlsScripts.onekeyScript);
-      console.log('[MLS] OneKey attrs:', attrs);
-      if (attrs.src) {
-        const script = document.createElement('script');
-        script.src = attrs.src;
-        if (attrs.id) script.id = attrs.id;
-        if (attrs.filters) script.setAttribute('data-filters', attrs.filters);
-        onekeyWidgetRef.current.appendChild(script);
-        console.log('[MLS] OneKey script appended');
+    // Create and append OneKey script to body
+    if (mlsScripts.onekeyScript) {
+      const onekeyScript = createScriptFromHTML(mlsScripts.onekeyScript, 'onekey');
+      if (onekeyScript) {
+        document.body.appendChild(onekeyScript);
+        scripts.push(onekeyScript);
       }
     }
+    
+    // Cleanup: remove scripts when component unmounts or slug changes
+    return () => {
+      scripts.forEach(script => {
+        if (document.body.contains(script)) {
+          document.body.removeChild(script);
+        }
+      });
+    };
   }, [hasMLS, mlsScripts, slug]);
 
   if (isLoading) {
