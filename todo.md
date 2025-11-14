@@ -781,4 +781,19 @@
 - [x] Generate hero for Fair Housing page (diverse community)
 - [x] Add all generated heroes to respective pages
 - [x] Test all pages for proper hero display
-- [ ] Save checkpoint
+- [x] Save checkpoint (b5d5b174)
+
+## Phase 69: Export Closed Deals to CSV
+- [x] Query all properties from database
+- [x] Generate CSV with proper field mappings matching import format
+- [x] Include all fields (address, price, beds, baths, sqft, neighborhood, etc.)
+- [x] Deliver CSV file to user (298 properties exported)
+
+## Phase 70: Create Import Instructions and Script with Duplicate Checking
+- [x] Create comprehensive import instructions document
+- [x] Document CSV format requirements
+- [x] Document image folder structure requirements
+- [x] Build import script with duplicate detection by address
+- [x] Add image processing for listing ID-based folders
+- [x] Test duplicate detection logic
+- [x] Deliver instructions and script to user
