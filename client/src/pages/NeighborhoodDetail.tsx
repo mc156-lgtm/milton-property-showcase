@@ -57,36 +57,8 @@ export default function NeighborhoodDetail() {
       return newScript;
     };
     
-    // Function to move IDX widgets into our containers
-    const moveWidgetsToContainers = () => {
-      // IDX widgets create divs with specific classes/patterns
-      // Look for newly added divs at the end of body that contain MLS listings
-      const allDivs = Array.from(document.body.children);
-      
-      // Find divs that look like IDX widgets (contain "MLS #" or "Showing" text)
-      const widgetDivs = allDivs.filter(el => {
-        if (el.tagName !== 'DIV') return false;
-        const text = el.textContent || '';
-        return text.includes('MLS #') || text.includes('Showing') || text.includes('listings');
-      });
-      
-      // Move first widget to REBNY container, second to OneKey container
-      // Check if widget is not already in the container to avoid hierarchy errors
-      if (widgetDivs.length > 0 && rebnyWidgetRef.current && !rebnyWidgetRef.current.contains(widgetDivs[0])) {
-        try {
-          rebnyWidgetRef.current.appendChild(widgetDivs[0]);
-        } catch (e) {
-          console.error('Error moving REBNY widget:', e);
-        }
-      }
-      if (widgetDivs.length > 1 && onekeyWidgetRef.current && !onekeyWidgetRef.current.contains(widgetDivs[1])) {
-        try {
-          onekeyWidgetRef.current.appendChild(widgetDivs[1]);
-        } catch (e) {
-          console.error('Error moving OneKey widget:', e);
-        }
-      }
-    };
+    // Note: IDX Broker widgets will render at the bottom of the page
+    // We cannot move them into specific containers due to DOM hierarchy constraints
     
     // Create and append REBNY script to body
     if (mlsScripts.rebnyScript) {
@@ -106,16 +78,8 @@ export default function NeighborhoodDetail() {
       }
     }
     
-    // Set up interval to check for and move widgets after they load
-    const checkInterval = setInterval(moveWidgetsToContainers, 1000);
-    
-    // Also try after a delay to catch widgets that load quickly
-    setTimeout(moveWidgetsToContainers, 2000);
-    setTimeout(moveWidgetsToContainers, 5000);
-    
-    // Cleanup: remove scripts and interval when component unmounts or slug changes
+    // Cleanup: remove scripts when component unmounts or slug changes
     return () => {
-      clearInterval(checkInterval);
       scripts.forEach(script => {
         if (document.body.contains(script)) {
           document.body.removeChild(script);
