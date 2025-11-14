@@ -9,7 +9,7 @@ import {
   ArrowLeft, MapPin, TrendingUp, Home, Train, 
   School, HelpCircle, Building2, DollarSign 
 } from "lucide-react";
-import { hasMLSData, getMLSMapping } from "@shared/mlsMapping";
+import { hasMLSWidgets, getMLSScripts } from "@shared/mlsScripts";
 
 export default function NeighborhoodDetail() {
   const { slug } = useParams();
@@ -24,32 +24,62 @@ export default function NeighborhoodDetail() {
   const onekeyWidgetRef = useRef<HTMLDivElement>(null);
   
   // MLS widget setup - compute before conditional returns
-  const hasMLS = hasMLSData(slug || "");
-  const mlsMapping = hasMLS ? getMLSMapping(slug || "") : null;
+  const hasMLS = hasMLSWidgets(slug || "");
+  const mlsScripts = hasMLS ? getMLSScripts(slug || "") : null;
   
   // Load MLS widgets - useEffect MUST be before conditional returns
   useEffect(() => {
-    if (!hasMLS || !mlsMapping) return;
-    
-    // Load REBNY widget
-    if (mlsMapping.rebnySubdivision && rebnyWidgetRef.current) {
-      const rebnyScript = document.createElement('script');
-      rebnyScript.src = 'https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/';
-      rebnyScript.id = `rebny-widget-${Date.now()}`;
-      rebnyScript.setAttribute('data-filters', `idxID:c566;pt:1;ccz:city;srt:pra;amin_photocount:1;a_subdivision:${mlsMapping.rebnySubdivision}`);
-      rebnyWidgetRef.current.appendChild(rebnyScript);
+    if (!hasMLS || !mlsScripts) {
+      console.log('[MLS] No MLS data for this neighborhood');
+      return;
     }
     
-    // Load OneKey widget
-    if (mlsMapping.onekeyNeighborhood && onekeyWidgetRef.current) {
-      const onekeyScript = document.createElement('script');
-      onekeyScript.src = 'https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/';
-      onekeyScript.id = `onekey-widget-${Date.now()}`;
-      const paramType = mlsMapping.onekeyParamType === 'cityName' ? 'a_cityName' : 'a_manNyNeighborhood';
-      onekeyScript.setAttribute('data-filters', `idxID:c056;pt:1;ccz:city;srt:pra;amin_photocount:1;${paramType}:${mlsMapping.onekeyNeighborhood}`);
-      onekeyWidgetRef.current.appendChild(onekeyScript);
+    console.log('[MLS] Loading widgets for neighborhood:', slug);
+    console.log('[MLS] Scripts:', mlsScripts);
+    
+    // Helper to extract script attributes from HTML string
+    const parseScriptTag = (scriptHtml: string) => {
+      const srcMatch = scriptHtml.match(/src=\"([^\"]+)\"/);
+      const idMatch = scriptHtml.match(/id=\"([^\"]+)\"/);
+      const filtersMatch = scriptHtml.match(/data-filters=\"([^\"]+)\"/);
+      
+      return {
+        src: srcMatch ? srcMatch[1] : null,
+        id: idMatch ? idMatch[1] : null,
+        filters: filtersMatch ? filtersMatch[1] : null
+      };
+    };
+    
+    // Load REBNY widget by creating and appending script element
+    if (mlsScripts.rebnyScript && rebnyWidgetRef.current) {
+      console.log('[MLS] Loading REBNY widget...');
+      const attrs = parseScriptTag(mlsScripts.rebnyScript);
+      console.log('[MLS] REBNY attrs:', attrs);
+      if (attrs.src) {
+        const script = document.createElement('script');
+        script.src = attrs.src;
+        if (attrs.id) script.id = attrs.id;
+        if (attrs.filters) script.setAttribute('data-filters', attrs.filters);
+        rebnyWidgetRef.current.appendChild(script);
+        console.log('[MLS] REBNY script appended');
+      }
     }
-  }, [hasMLS, mlsMapping]);
+    
+    // Load OneKey widget by creating and appending script element
+    if (mlsScripts.onekeyScript && onekeyWidgetRef.current) {
+      console.log('[MLS] Loading OneKey widget...');
+      const attrs = parseScriptTag(mlsScripts.onekeyScript);
+      console.log('[MLS] OneKey attrs:', attrs);
+      if (attrs.src) {
+        const script = document.createElement('script');
+        script.src = attrs.src;
+        if (attrs.id) script.id = attrs.id;
+        if (attrs.filters) script.setAttribute('data-filters', attrs.filters);
+        onekeyWidgetRef.current.appendChild(script);
+        console.log('[MLS] OneKey script appended');
+      }
+    }
+  }, [hasMLS, mlsScripts, slug]);
 
   if (isLoading) {
     return (
@@ -347,7 +377,7 @@ export default function NeighborhoodDetail() {
       </section>
 
       {/* MLS Listings Section */}
-      {hasMLS && mlsMapping && (
+      {hasMLS && mlsScripts && (
         <section className="py-12">
           <div className="container">
             <h2 className="font-serif text-3xl font-bold mb-8">
@@ -355,15 +385,13 @@ export default function NeighborhoodDetail() {
             </h2>
             
             {/* REBNY MLS Widget */}
-            {mlsMapping.rebnySubdivision && (
-              <div className="mb-12">
+            {mlsScripts?.rebnyScript && (              <div className="mb-12">
                 <h3 className="text-xl font-semibold mb-4">REBNY MLS</h3>
                 <div ref={rebnyWidgetRef} className="min-h-[400px]" />
               </div>
             )}
             
-            {/* OneKey MLS Widget */}
-            {mlsMapping.onekeyNeighborhood && (
+            {/* OneKey MLS Widget */}            {mlsScripts?.onekeyScript && (
               <div className="mb-12">
                 <h3 className="text-xl font-semibold mb-4">OneKey MLS</h3>
                 <div ref={onekeyWidgetRef} className="min-h-[400px]" />
