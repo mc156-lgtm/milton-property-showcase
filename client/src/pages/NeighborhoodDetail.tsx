@@ -9,7 +9,7 @@ import {
   ArrowLeft, MapPin, TrendingUp, Home, Train, 
   School, HelpCircle, Building2, DollarSign 
 } from "lucide-react";
-import { hasMLSWidgets, getMLSScripts } from "@shared/mlsScripts";
+import { hasMLSWidgets, getMLSScripts } from "../../../shared/mlsScripts";
 
 export default function NeighborhoodDetail() {
   const { slug } = useParams();
@@ -57,6 +57,28 @@ export default function NeighborhoodDetail() {
       return newScript;
     };
     
+    // Function to move IDX widgets into our containers
+    const moveWidgetsToContainers = () => {
+      // IDX widgets create divs with specific classes/patterns
+      // Look for newly added divs at the end of body that contain MLS listings
+      const allDivs = Array.from(document.body.children);
+      
+      // Find divs that look like IDX widgets (contain "MLS #" or "Showing" text)
+      const widgetDivs = allDivs.filter(el => {
+        if (el.tagName !== 'DIV') return false;
+        const text = el.textContent || '';
+        return text.includes('MLS #') || text.includes('Showing') || text.includes('listings');
+      });
+      
+      // Move first widget to REBNY container, second to OneKey container
+      if (widgetDivs.length > 0 && rebnyWidgetRef.current) {
+        rebnyWidgetRef.current.appendChild(widgetDivs[0]);
+      }
+      if (widgetDivs.length > 1 && onekeyWidgetRef.current) {
+        onekeyWidgetRef.current.appendChild(widgetDivs[1]);
+      }
+    };
+    
     // Create and append REBNY script to body
     if (mlsScripts.rebnyScript) {
       const rebnyScript = createScriptFromHTML(mlsScripts.rebnyScript, 'rebny');
@@ -75,8 +97,16 @@ export default function NeighborhoodDetail() {
       }
     }
     
-    // Cleanup: remove scripts when component unmounts or slug changes
+    // Set up interval to check for and move widgets after they load
+    const checkInterval = setInterval(moveWidgetsToContainers, 1000);
+    
+    // Also try after a delay to catch widgets that load quickly
+    setTimeout(moveWidgetsToContainers, 2000);
+    setTimeout(moveWidgetsToContainers, 5000);
+    
+    // Cleanup: remove scripts and interval when component unmounts or slug changes
     return () => {
+      clearInterval(checkInterval);
       scripts.forEach(script => {
         if (document.body.contains(script)) {
           document.body.removeChild(script);
@@ -388,19 +418,28 @@ export default function NeighborhoodDetail() {
               Current MLS Listings in {neighborhood.name}
             </h2>
             
-            {/* REBNY MLS Widget */}
-            {mlsScripts?.rebnyScript && (              <div className="mb-12">
-                <h3 className="text-xl font-semibold mb-4">REBNY MLS</h3>
-                <div ref={rebnyWidgetRef} className="min-h-[400px]" />
-              </div>
-            )}
-            
-            {/* OneKey MLS Widget */}            {mlsScripts?.onekeyScript && (
-              <div className="mb-12">
-                <h3 className="text-xl font-semibold mb-4">OneKey MLS</h3>
-                <div ref={onekeyWidgetRef} className="min-h-[400px]" />
-              </div>
-            )}
+            <Tabs defaultValue="rebny" className="w-full">
+              <TabsList className="grid w-full max-w-md grid-cols-2">
+                {mlsScripts?.rebnyScript && (
+                  <TabsTrigger value="rebny">REBNY MLS</TabsTrigger>
+                )}
+                {mlsScripts?.onekeyScript && (
+                  <TabsTrigger value="onekey">OneKey MLS</TabsTrigger>
+                )}
+              </TabsList>
+              
+              {mlsScripts?.rebnyScript && (
+                <TabsContent value="rebny" className="mt-6">
+                  <div ref={rebnyWidgetRef} className="min-h-[400px]" />
+                </TabsContent>
+              )}
+              
+              {mlsScripts?.onekeyScript && (
+                <TabsContent value="onekey" className="mt-6">
+                  <div ref={onekeyWidgetRef} className="min-h-[400px]" />
+                </TabsContent>
+              )}
+            </Tabs>
           </div>
         </section>
       )}

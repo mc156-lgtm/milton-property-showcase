@@ -532,3 +532,10 @@
 - [ ] Test Chelsea to see if widgets load
 - [ ] If working: decide whether to keep simple layout or re-implement tabs correctly
 - [ ] Save checkpoint with working MLS widgets
+
+
+## Phase 47: MLS Widget Tabbed Interface (Current)
+- [x] Implement tabbed UI for MLS widgets (REBNY + OneKey tabs)
+- [x] Add JavaScript to detect and move rendered IDX widgets into tab containers
+- [ ] Test tabbed MLS widgets on multiple neighborhoods
+- [ ] Save checkpoint with tabbed MLS interface
