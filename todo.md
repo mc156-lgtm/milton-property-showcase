@@ -584,4 +584,122 @@
 - [x] Add JavaScript to detect iframe content height
 - [x] Auto-resize iframe to fit all widget content without scrolling
 - [x] Test on multiple neighborhoods with different property counts
-- [ ] Save checkpoint with scroll-free MLS widgets
+- [x] Save checkpoint with scroll-free MLS widgets
+
+
+## Phase 56: Redesign Neighborhoods Listing Page (Current)
+- [x] Review current Neighborhoods.tsx implementation
+- [x] Design new layout (consider borough grouping, grid vs list, search/filters)
+- [x] Create Option A - Collapsible borough sections
+- [x] Create Option B - Borough tabs
+- [x] Create Option C - Search & filter with all neighborhoods
+- [x] Add temporary routes for all three options
+- [x] User to choose preferred design (requested inspiration from competitor sites)
+- [x] Research competitor neighborhood pages for design inspiration
+- [x] Analyze 4 competitor sites (CITY SPHERE, Pollock, Thrive, KW NYC)
+- [x] Document design patterns and best practices
+- [x] Create new design inspired by best practices from competitor sites
+- [x] Implement new design as main Neighborhoods page
+- [x] Add full-width hero with NYC aerial view
+- [x] Implement borough grouping (Manhattan, Brooklyn, Queens, Bronx)
+- [x] Create 3-column grid with large neighborhood cards
+- [x] Add image overlays with dark gradients
+- [x] Implement hover effects (zoom + brightness)
+- [x] Add stats badges (median rent, walk score)
+- [x] Add "Explore" button with arrow animation
+- [ ] Search for and download real NYC neighborhood photos (not AI-generated)
+- [ ] Update database with neighborhood image URLs
+- [ ] Test new design on all screen sizes
+- [ ] Save checkpoint with redesigned neighborhoods page
+
+## Phase 57: Alternate Homepage Design (Current)
+- [x] Analyze kobilahavnyc.com design and layout structure
+- [x] Create alternate Home.tsx with sections inspired by reference site
+- [x] Integrate existing MLS widgets and content
+- [x] Design header/footer matching reference style
+- [x] Add hero section with professional imagery
+- [x] Add parallax scrolling effects
+- [x] Add buying/selling split section with background images
+- [x] Add services section
+- [x] Add browse neighborhoods grid
+- [x] Add testimonials section
+- [x] Add CTA section
+- [x] Add comprehensive footer
+- [ ] Test responsive design on all screen sizes
+- [ ] Save checkpoint with alternate homepage
+
+## Phase 58: Match Kobi Lahav Neighborhoods Design Exactly (Current)
+- [x] Re-analyze Kobi Lahav neighborhoods section layout
+- [x] Document exact design specifications
+- [x] Match exact card styling (size, spacing, borders)
+- [x] Match text overlay positioning and styling
+- [x] Match hover effects exactly
+- [x] Create NeighborhoodsKobiStyle page with exact design
+- [x] Add route for Kobi-style neighborhoods page
+- [ ] Test and save checkpoint
+
+## Phase 59: Add Scroll Pan-In Animations & Parallax (Current)
+- [x] Analyze Pollock Properties scroll animations
+- [x] Analyze KW NYC parallax background effects
+- [x] Document scroll animation implementation strategy
+- [x] Add Intersection Observer for scroll animations to alternate homepage
+- [x] Create useScrollAnimation custom hook
+- [x] Apply animations to all sections (fade-in, slide-in effects)
+- [x] Update neighborhood section to match Kobi's exact design
+- [x] Add parallax effects to hero and buying/selling sections
+- [x] Add staggered animations to neighborhood cards
+- [x] Test animations on scroll
+- [x] Verified parallax effect on hero section
+- [x] Verified fade-in animations on Meet Milton section
+- [x] Verified buying/selling split section with hover effects
+- [x] Verified Kobi-style neighborhood cards with staggered animations
+- [ ] Save checkpoint
+
+## Phase 60: Fix Buying/Selling Section Images (Current)
+- [x] Check image paths for buying/selling section
+- [x] Fix missing background images (changed to buying-bg.jpg and selling-bg.jpg)
+- [ ] Test images display correctly
+- [ ] Save checkpoint
+
+## Phase 61: Add Scroll Effects to Main Homepage (Current)
+- [x] Read current Home.tsx implementation
+- [x] Add KW NYC-style background scroll/parallax effects
+- [x] Add Pollock Properties pan-in section animations
+- [x] Apply scroll animations to all sections
+- [x] Add parallax to hero section
+- [x] Add parallax to services section background
+- [x] Add pan-in animations to stats, featured, services, and CTA sections
+- [ ] Test and iterate until perfect
+- [ ] Save checkpoint when approved
+
+## Phase 62: Add Background Parallax to Work With Milton CTA (Current)
+- [x] Add background image to Work With Milton section
+- [x] Add parallax scroll effect like KW NYC (moves at 0.3x speed)
+- [x] Add dark overlay for text readability
+- [ ] Test parallax effect
+- [ ] Iterate until perfect
+
+## Phase 63: Deploy Royalty-Free Unsplash Images (Current)
+- [x] Extract royalty-free images from zip file
+- [x] Organize images by type (neighborhoods, heroes, backgrounds)
+- [x] Optimize and resize images for web (48 images, 150MB → 40MB, 1920px max width)
+- [x] Update alternate homepage hero with NYC aerial image
+- [x] Update alternate homepage buying/selling sections
+- [x] Update alternate homepage Work With Milton CTA background
+- [ ] Update alternate homepage neighborhood cards
+- [x] Create neighborhood image mapping (match images to neighborhoods)
+- [x] Add imageUrl column to neighborhoods schema
+- [x] Push database schema changes
+- [x] Update database with neighborhood image URLs (48 neighborhoods)
+- [ ] Update neighborhoods listing page
+- [x] Update About page hero with NYC aerial background
+- [ ] Update Properties page
+- [ ] Update Contact page
+- [ ] Test all images display correctly
+- [ ] Save checkpoint
+
+## Phase 64: Fix Alternate Homepage Neighborhood Cards & Create Checkpoint (Current)
+- [x] Update alternate homepage to use actual database images for neighborhoods
+- [ ] Create checkpoint with all image deployments
+- [ ] Query database for neighborhoods without images
+- [ ] Create list of neighborhoods needing images

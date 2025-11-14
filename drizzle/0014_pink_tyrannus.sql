@@ -1,0 +1,1 @@
+ALTER TABLE `neighborhoods` ADD `imageUrl` varchar(255);

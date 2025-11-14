@@ -7,8 +7,9 @@ export default function About() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-background via-muted to-background py-16">
-        <div className="container">
+      <section className="relative py-16 bg-cover bg-center" style={{ backgroundImage: "url('/images/nyc-ariel.jpg')" }}>
+        <div className="absolute inset-0 bg-black/60"></div>
+        <div className="container relative z-10">
           <div className="max-w-4xl mx-auto">
             <div className="flex flex-col md:flex-row items-center gap-8">
               <div className="flex-shrink-0">
@@ -19,10 +20,10 @@ export default function About() {
                 />
               </div>
               <div className="flex-1 text-center md:text-left">
-                <h1 className="font-serif text-4xl md:text-5xl font-bold text-foreground mb-6">
+                <h1 className="font-serif text-4xl md:text-5xl font-bold text-white mb-6">
                   About {AGENT_INFO.name}
                 </h1>
-                <p className="text-xl text-muted-foreground mb-8">
+                <p className="text-xl text-white/90 mb-8">
                   Your trusted NYC real estate partner with 25+ years of experience helping clients find their perfect home
                 </p>
               </div>

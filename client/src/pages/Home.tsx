@@ -6,21 +6,46 @@ import { ArrowRight, Building2, MapPin, Award } from "lucide-react";
 import { Link } from "wouter";
 import { trackEvent } from "@/lib/analytics";
 import { IDXSearchBar } from "@/components/IDXWidgets";
+import { useState, useEffect } from "react";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 export default function Home() {
   const { data: featuredProperties, isLoading } = trpc.properties.getFeatured.useQuery(6);
   const { data: stats } = trpc.properties.stats.useQuery();
 
+  // Scroll position for parallax effects
+  const [scrollY, setScrollY] = useState(0);
+
+  // Scroll animations for each section
+  const statsSection = useScrollAnimation({ threshold: 0.2 });
+  const featuredSection = useScrollAnimation({ threshold: 0.1 });
+  const servicesSection = useScrollAnimation({ threshold: 0.2 });
+  const ctaSection = useScrollAnimation({ threshold: 0.3 });
+
+  useEffect(() => {
+    const handleScroll = () => setScrollY(window.scrollY);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
     <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-background via-muted to-background py-20 md:py-32">
-        <div className="container">
+      {/* Hero Section with Parallax */}
+      <section className="relative overflow-hidden py-20 md:py-32">
+        {/* Parallax Background */}
+        <div 
+          className="absolute inset-0 bg-gradient-to-br from-background via-muted to-background"
+          style={{
+            transform: `translateY(${scrollY * 0.5}px)`,
+          }}
+        />
+        
+        <div className="container relative z-10">
           <div className="max-w-3xl">
-            <h1 className="font-serif text-4xl md:text-6xl font-bold text-foreground mb-6">
+            <h1 className="font-serif text-4xl md:text-6xl font-bold text-foreground mb-6 animate-fade-in">
               Find Your Perfect NYC Home
             </h1>
-            <p className="text-xl text-muted-foreground mb-8">
+            <p className="text-xl text-muted-foreground mb-8 animate-fade-in-delay">
               Expert guidance for Manhattan, Brooklyn, and Queens rentals with {AGENT_INFO.name}, 
               your trusted {AGENT_INFO.company} Licensed Associate Real Estate Broker with 25+ years of experience.
             </p>
@@ -54,9 +79,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Stats Section */}
+      {/* Stats Section with Pan-In Animation */}
       {stats && (
-        <section className="py-12 bg-muted">
+        <section 
+          ref={statsSection.elementRef as any}
+          className={`py-12 bg-muted transition-all duration-700 ${
+            statsSection.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+          }`}
+        >
           <div className="container">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
               <div className="text-center">
@@ -80,8 +110,13 @@ export default function Home() {
         </section>
       )}
 
-      {/* Featured Properties */}
-      <section className="py-16">
+      {/* Featured Properties with Pan-In Animation */}
+      <section 
+        ref={featuredSection.elementRef as any}
+        className={`py-16 transition-all duration-700 ${
+          featuredSection.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+        }`}
+      >
         <div className="container">
           <div className="text-center mb-12">
             <h2 className="font-serif text-3xl md:text-4xl font-bold text-foreground mb-4">
@@ -119,9 +154,22 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Services Section */}
-      <section className="py-16 bg-muted">
-        <div className="container">
+      {/* Services Section with Pan-In Animation & Parallax Background */}
+      <section 
+        ref={servicesSection.elementRef as any}
+        className={`py-16 bg-muted relative overflow-hidden transition-all duration-700 ${
+          servicesSection.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+        }`}
+      >
+        {/* Parallax Background Effect */}
+        <div 
+          className="absolute inset-0 bg-gradient-to-br from-muted via-background to-muted"
+          style={{
+            transform: `translateY(${(scrollY - 800) * 0.3}px)`,
+          }}
+        />
+        
+        <div className="container relative z-10">
           <div className="text-center mb-12">
             <h2 className="font-serif text-3xl md:text-4xl font-bold text-foreground mb-4">
               Why Choose {AGENT_INFO.name}?
@@ -162,8 +210,13 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-16">
+      {/* CTA Section with Pan-In Animation */}
+      <section 
+        ref={ctaSection.elementRef as any}
+        className={`py-16 transition-all duration-700 ${
+          ctaSection.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+        }`}
+      >
         <div className="container">
           <div className="bg-primary text-primary-foreground rounded-lg p-8 md:p-12 text-center">
             <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4">

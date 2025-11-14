@@ -5,6 +5,8 @@ import { Route, Switch, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import HomeAlternate from "./pages/HomeAlternate";
+import NeighborhoodsKobiStyle from "./pages/NeighborhoodsKobiStyle";
 import Properties from "./pages/Properties";
 import PropertyDetail from "./pages/PropertyDetail";
 import About from "./pages/About";
@@ -13,6 +15,9 @@ import Admin from "./pages/Admin";
 import AdminProperties from "./pages/AdminProperties";
 import AdminAIContent from "./pages/AdminAIContent";
 import Neighborhoods from "./pages/Neighborhoods";
+import NeighborhoodsOptionA from "./pages/NeighborhoodsOptionA";
+import NeighborhoodsOptionB from "./pages/NeighborhoodsOptionB";
+import NeighborhoodsOptionC from "./pages/NeighborhoodsOptionC";
 import NeighborhoodDetail from "./pages/NeighborhoodDetail";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
@@ -53,6 +58,8 @@ function Router() {
       <main className="flex-1">
         <Switch>
           <Route path={"/"} component={Home} />
+          <Route path={"/home-alternate"} component={HomeAlternate} />
+          <Route path={"/neighborhoods-kobi"} component={NeighborhoodsKobiStyle} />
           <Route path={"/properties"} component={Properties} />
           <Route path={"/properties/:slug"} component={PropertyDetail} />
           <Route path={"/closed-deals"} component={ClosedDeals} />
@@ -73,6 +80,9 @@ function Router() {
           <Route path={"/admin/properties"} component={AdminProperties} />
           <Route path={"/admin/ai-content"} component={AdminAIContent} />
           <Route path={"/neighborhoods"} component={Neighborhoods} />
+          <Route path={"/neighborhoods-option-a"} component={NeighborhoodsOptionA} />
+          <Route path={"/neighborhoods-option-b"} component={NeighborhoodsOptionB} />
+          <Route path={"/neighborhoods-option-c"} component={NeighborhoodsOptionC} />
           <Route path={"/neighborhoods/:slug"} component={NeighborhoodDetail} />
           <Route path={"/blog"} component={Blog} />
           <Route path={"/blog/:slug"} component={BlogPost} />

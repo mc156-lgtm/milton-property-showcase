@@ -108,6 +108,7 @@ export const neighborhoods = mysqlTable("neighborhoods", {
   transit: text("transit"), // JSON array
   parks: text("parks"), // JSON array
   images: text("images"), // JSON array
+  imageUrl: varchar("imageUrl", { length: 255 }), // Main neighborhood image
   seoTitle: varchar("seoTitle", { length: 255 }),
   seoDescription: text("seoDescription"),
   createdAt: timestamp("createdAt").defaultNow().notNull(),

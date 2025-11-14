@@ -1,0 +1,9 @@
+{
+  "query": "UPDATE neighborhoods SET imageUrl = '/images/gramarcy-.jpg' WHERE slug = 'gramercy';\nUPDATE neighborhoods SET imageUrl = '/images/queens.jpg' WHERE slug IN ('flushing', 'forest-hills', 'kew-gardens', 'rego-park', 'ridgewood', 'sunnyside', 'woodside', 'jackson-heights', 'elmhurst');\nUPDATE neighborhoods SET imageUrl = '/images/brownstones.jpg' WHERE slug IN ('bedford-stuyvesant', 'carroll-gardens', 'cobble-hill', 'fort-greene', 'prospect-heights', 'prospect-lefferts-gardens', 'prospect-park-south');\nUPDATE neighborhoods SET imageUrl = '/images/dumbo.jpg' WHERE slug = 'vinegar-hill';\nUPDATE neighborhoods SET imageUrl = '/images/nyc-street.jpg' WHERE slug IN ('schuylerville', 'spuyten-duyvil', 'throgs-neck');",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user LPLKGFNyZjaeZBf.bca11f9691b7 --database XbrcSUjsTWJKP9DahW4HFF --execute UPDATE neighborhoods SET imageUrl = '/images/gramarcy-.jpg' WHERE slug = 'gramercy';\nUPDATE neighborhoods SET imageUrl = '/images/queens.jpg' WHERE slug IN ('flushing', 'forest-hills', 'kew-gardens', 'rego-park', 'ridgewood', 'sunnyside', 'woodside', 'jackson-heights', 'elmhurst');\nUPDATE neighborhoods SET imageUrl = '/images/brownstones.jpg' WHERE slug IN ('bedford-stuyvesant', 'carroll-gardens', 'cobble-hill', 'fort-greene', 'prospect-heights', 'prospect-lefferts-gardens', 'prospect-park-south');\nUPDATE neighborhoods SET imageUrl = '/images/dumbo.jpg' WHERE slug = 'vinegar-hill';\nUPDATE neighborhoods SET imageUrl = '/images/nyc-street.jpg' WHERE slug IN ('schuylerville', 'spuyten-duyvil', 'throgs-neck');",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 88
+}
