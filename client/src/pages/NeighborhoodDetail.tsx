@@ -383,40 +383,6 @@ export default function NeighborhoodDetail() {
         </div>
       </section>
 
-      {/* MLS Listings Section */}
-      {hasMLS && mlsScripts && (
-        <section className="py-12">
-          <div className="container">
-            <h2 className="font-serif text-3xl font-bold mb-8">
-              Current MLS Listings in {neighborhood.name}
-            </h2>
-            
-            <Tabs defaultValue="rebny" className="w-full">
-              <TabsList className="grid w-full max-w-md grid-cols-2">
-                {mlsScripts?.rebnyScript && (
-                  <TabsTrigger value="rebny">REBNY MLS</TabsTrigger>
-                )}
-                {mlsScripts?.onekeyScript && (
-                  <TabsTrigger value="onekey">OneKey MLS</TabsTrigger>
-                )}
-              </TabsList>
-              
-              {mlsScripts?.rebnyScript && (
-                <TabsContent value="rebny" className="mt-6">
-                  <div ref={rebnyWidgetRef} className="min-h-[400px]" />
-                </TabsContent>
-              )}
-              
-              {mlsScripts?.onekeyScript && (
-                <TabsContent value="onekey" className="mt-6">
-                  <div ref={onekeyWidgetRef} className="min-h-[400px]" />
-                </TabsContent>
-              )}
-            </Tabs>
-          </div>
-        </section>
-      )}
-
       {/* Properties Section */}
       {properties && properties.length > 0 && (
         <section className="py-12 bg-muted/30">
@@ -472,6 +438,40 @@ export default function NeighborhoodDetail() {
                   </Card>
                 )}
               </TabsContent>
+            </Tabs>
+          </div>
+        </section>
+      )}
+
+      {/* MLS Listings Section - Placed at end so IDX widgets render here */}
+      {hasMLS && mlsScripts && (
+        <section className="py-12 bg-muted/50">
+          <div className="container">
+            <h2 className="font-serif text-3xl font-bold mb-8">
+              Current MLS Listings in {neighborhood.name}
+            </h2>
+            
+            <Tabs defaultValue="rebny" className="w-full">
+              <TabsList className="grid w-full max-w-md grid-cols-2">
+                {mlsScripts?.rebnyScript && (
+                  <TabsTrigger value="rebny">REBNY MLS</TabsTrigger>
+                )}
+                {mlsScripts?.onekeyScript && (
+                  <TabsTrigger value="onekey">OneKey MLS</TabsTrigger>
+                )}
+              </TabsList>
+              
+              {mlsScripts?.rebnyScript && (
+                <TabsContent value="rebny" className="mt-6">
+                  <div ref={rebnyWidgetRef} className="min-h-[400px]" />
+                </TabsContent>
+              )}
+              
+              {mlsScripts?.onekeyScript && (
+                <TabsContent value="onekey" className="mt-6">
+                  <div ref={onekeyWidgetRef} className="min-h-[400px]" />
+                </TabsContent>
+              )}
             </Tabs>
           </div>
         </section>

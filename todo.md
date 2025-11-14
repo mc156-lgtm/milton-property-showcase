@@ -551,3 +551,9 @@
 - [x] Test that widgets load without errors
 - [ ] Adjust MLS section placement for better UX
 - [ ] Save checkpoint with working solution
+
+## Phase 51: Fix MLS Widget Position (Current)
+- [x] Move MLS section to appear before footer in page layout
+- [x] Ensure widgets render above footer, not below
+- [x] Test on Astoria neighborhood page
+- [ ] Save checkpoint with correctly positioned widgets
