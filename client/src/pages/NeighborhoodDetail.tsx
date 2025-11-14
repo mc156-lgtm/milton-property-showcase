@@ -36,6 +36,7 @@ function MLSWidgetIframe({ scriptHtml, title }: { scriptHtml: string; title: str
               padding: 0;
               font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
               background: transparent;
+              overflow: hidden;
             }
             * {
               box-sizing: border-box;
@@ -51,15 +52,48 @@ function MLSWidgetIframe({ scriptHtml, title }: { scriptHtml: string; title: str
     iframeDoc.open();
     iframeDoc.write(htmlContent);
     iframeDoc.close();
+    
+    // Auto-resize iframe to fit content
+    const resizeIframe = () => {
+      try {
+        const body = iframeDoc.body;
+        const html = iframeDoc.documentElement;
+        const height = Math.max(
+          body.scrollHeight,
+          body.offsetHeight,
+          html.clientHeight,
+          html.scrollHeight,
+          html.offsetHeight
+        );
+        if (height > 0) {
+          iframe.style.height = height + 'px';
+        }
+      } catch (e) {
+        console.error('Error resizing iframe:', e);
+      }
+    };
+    
+    // Resize after content loads
+    const resizeTimer = setInterval(resizeIframe, 1000);
+    
+    // Stop resizing after 30 seconds
+    const stopTimer = setTimeout(() => {
+      clearInterval(resizeTimer);
+    }, 30000);
+    
+    return () => {
+      clearInterval(resizeTimer);
+      clearTimeout(stopTimer);
+    };
   }, [scriptHtml]);
   
   return (
     <iframe
       ref={iframeRef}
       title={title}
-      className="w-full min-h-[2000px] border-0"
+      className="w-full border-0"
       sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
-      style={{ pointerEvents: 'auto' }}
+      style={{ pointerEvents: 'auto', minHeight: '800px', overflow: 'hidden' }}
     />
   );
 }
