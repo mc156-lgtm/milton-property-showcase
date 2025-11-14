@@ -142,11 +142,30 @@ export default function NeighborhoodDetail() {
 
   return (
     <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="py-12 bg-gradient-to-b from-muted/50 to-background">
-        <div className="container">
+      {/* Hero Section with Background Image */}
+      <section className="relative py-24 overflow-hidden">
+        {/* Background Image */}
+        {neighborhood.imageUrl && (
+          <div 
+            className="absolute inset-0 bg-cover bg-center"
+            style={{ backgroundImage: `url(${neighborhood.imageUrl})` }}
+          >
+            <div className="absolute inset-0 bg-black/50"></div>
+          </div>
+        )}
+        
+        {/* Fallback gradient if no image */}
+        {!neighborhood.imageUrl && (
+          <div className="absolute inset-0 bg-gradient-to-b from-muted/50 to-background"></div>
+        )}
+        
+        <div className="container relative z-10">
           <Link href="/neighborhoods">
-            <Button variant="ghost" size="sm" className="mb-6">
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              className={`mb-6 ${neighborhood.imageUrl ? 'text-white hover:text-white hover:bg-white/20' : ''}`}
+            >
               <ArrowLeft className="h-4 w-4 mr-2" />
               All Neighborhoods
             </Button>
@@ -154,10 +173,10 @@ export default function NeighborhoodDetail() {
           
           <div className="flex items-start justify-between">
             <div>
-              <h1 className="font-serif text-4xl md:text-5xl font-bold mb-2">
+              <h1 className={`font-serif text-4xl md:text-5xl font-bold mb-2 ${neighborhood.imageUrl ? 'text-white' : ''}`}>
                 {neighborhood.name}
               </h1>
-              <p className="text-xl text-muted-foreground flex items-center">
+              <p className={`text-xl flex items-center ${neighborhood.imageUrl ? 'text-white/90' : 'text-muted-foreground'}`}>
                 <MapPin className="h-5 w-5 mr-2" />
                 {neighborhood.borough}
               </p>

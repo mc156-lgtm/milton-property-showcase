@@ -711,5 +711,14 @@
 - [x] Change "Browse Homes by Area" to "Browse Neighborhoods"
 - [x] Redesign Services section with gradient background, better cards, icons, and Learn More links
 - [ ] Fix blank section after testimonials (check if image loading issue)
-- [ ] Test all changes
+- [x] Test all changes
+- [x] Save checkpoint (ce8dfe0f)
+
+## Phase 66: Add Neighborhood Images to Detail Page Heroes (Current)
+- [x] Read NeighborhoodDetail.tsx to understand current hero structure
+- [x] Update hero section to use neighborhood.imageUrl as background
+- [x] Add dark overlay for text readability
+- [x] Add fallback gradient for neighborhoods without images
+- [x] Update text colors to white when image is present
+- [ ] Test on multiple neighborhood pages
 - [ ] Save checkpoint
