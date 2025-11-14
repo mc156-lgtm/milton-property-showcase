@@ -1,4 +1,4 @@
-import { useParams, Link } from "wouter";
+import { Link, useParams } from "wouter";
 import { useEffect, useRef } from "react";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,58 @@ import {
 } from "lucide-react";
 import { hasMLSWidgets, getMLSScripts } from "../../../shared/mlsScripts";
 
+// Component to render MLS widget in iframe
+function MLSWidgetIframe({ scriptHtml, title }: { scriptHtml: string; title: string }) {
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  
+  useEffect(() => {
+    if (!iframeRef.current || !scriptHtml) return;
+    
+    const iframe = iframeRef.current;
+    const iframeDoc = iframe.contentDocument || iframe.contentWindow?.document;
+    
+    if (!iframeDoc) return;
+    
+    // Write complete HTML document with the widget script
+    const htmlContent = `
+      <!DOCTYPE html>
+      <html>
+        <head>
+          <meta charset="UTF-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          <style>
+            body {
+              margin: 0;
+              padding: 0;
+              font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+              background: transparent;
+            }
+            * {
+              box-sizing: border-box;
+            }
+          </style>
+        </head>
+        <body>
+          ${scriptHtml}
+        </body>
+      </html>
+    `;
+    
+    iframeDoc.open();
+    iframeDoc.write(htmlContent);
+    iframeDoc.close();
+  }, [scriptHtml]);
+  
+  return (
+    <iframe
+      ref={iframeRef}
+      title={title}
+      className="w-full min-h-[800px] border-0"
+      sandbox="allow-scripts allow-same-origin allow-forms"
+    />
+  );
+}
+
 export default function NeighborhoodDetail() {
   const { slug } = useParams();
   const { data: neighborhood, isLoading } = trpc.neighborhoods.getBySlug.useQuery(slug || "");
@@ -19,74 +71,9 @@ export default function NeighborhoodDetail() {
     availableOnly: false 
   });
   
-  // MLS widget refs - MUST be declared before any conditional returns
-  const rebnyWidgetRef = useRef<HTMLDivElement>(null);
-  const onekeyWidgetRef = useRef<HTMLDivElement>(null);
-  
-  // MLS widget setup - compute before conditional returns
+  // MLS widget setup
   const hasMLS = hasMLSWidgets(slug || "");
   const mlsScripts = hasMLS ? getMLSScripts(slug || "") : null;
-  
-  // Load MLS widgets by appending scripts to document.body
-  useEffect(() => {
-    if (!hasMLS || !mlsScripts) return;
-    
-    const scripts: HTMLScriptElement[] = [];
-    
-    // Helper to create script element from HTML string
-    const createScriptFromHTML = (scriptHtml: string, idSuffix: string): HTMLScriptElement | null => {
-      const container = document.createElement('div');
-      container.innerHTML = scriptHtml;
-      
-      const scriptEl = container.querySelector('script');
-      if (!scriptEl) return null;
-      
-      const newScript = document.createElement('script');
-      Array.from(scriptEl.attributes).forEach(attr => {
-        // Modify ID to make it unique for this neighborhood
-        if (attr.name === 'id') {
-          newScript.setAttribute('id', `${attr.value}-${slug}-${idSuffix}`);
-        } else {
-          newScript.setAttribute(attr.name, attr.value);
-        }
-      });
-      if (scriptEl.textContent) {
-        newScript.textContent = scriptEl.textContent;
-      }
-      
-      return newScript;
-    };
-    
-    // Note: IDX Broker widgets will render at the bottom of the page
-    // We cannot move them into specific containers due to DOM hierarchy constraints
-    
-    // Create and append REBNY script to body
-    if (mlsScripts.rebnyScript) {
-      const rebnyScript = createScriptFromHTML(mlsScripts.rebnyScript, 'rebny');
-      if (rebnyScript) {
-        document.body.appendChild(rebnyScript);
-        scripts.push(rebnyScript);
-      }
-    }
-    
-    // Create and append OneKey script to body
-    if (mlsScripts.onekeyScript) {
-      const onekeyScript = createScriptFromHTML(mlsScripts.onekeyScript, 'onekey');
-      if (onekeyScript) {
-        document.body.appendChild(onekeyScript);
-        scripts.push(onekeyScript);
-      }
-    }
-    
-    // Cleanup: remove scripts when component unmounts or slug changes
-    return () => {
-      scripts.forEach(script => {
-        if (document.body.contains(script)) {
-          document.body.removeChild(script);
-        }
-      });
-    };
-  }, [hasMLS, mlsScripts, slug]);
 
   if (isLoading) {
     return (
@@ -100,13 +87,14 @@ export default function NeighborhoodDetail() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <Card className="max-w-md">
-          <CardContent className="p-8 text-center">
-            <h2 className="text-2xl font-bold mb-4">Neighborhood Not Found</h2>
+          <CardContent className="p-12 text-center">
+            <HelpCircle className="h-12 w-12 mx-auto mb-4 text-muted-foreground" />
+            <h2 className="text-2xl font-bold mb-2">Neighborhood Not Found</h2>
             <p className="text-muted-foreground mb-6">
               The neighborhood you're looking for doesn't exist.
             </p>
             <Link href="/neighborhoods">
-              <Button>Browse All Neighborhoods</Button>
+              <Button>View All Neighborhoods</Button>
             </Link>
           </CardContent>
         </Card>
@@ -114,17 +102,16 @@ export default function NeighborhoodDetail() {
     );
   }
 
-  const features = neighborhood.features ? JSON.parse(neighborhood.features) : {};
-  const availableProperties = properties?.filter(p => !p.rented) || [];
-  const rentedProperties = properties?.filter(p => p.rented) || [];
+  const availableProperties = properties?.filter(p => p.status === 'available') || [];
+  const rentedProperties = properties?.filter(p => p.status === 'rented') || [];
 
   return (
     <div className="min-h-screen">
-      {/* Header */}
-      <section className="bg-gradient-to-br from-background via-muted to-background py-12">
+      {/* Hero Section */}
+      <section className="py-12 bg-gradient-to-b from-muted/50 to-background">
         <div className="container">
           <Link href="/neighborhoods">
-            <Button variant="ghost" className="mb-4">
+            <Button variant="ghost" size="sm" className="mb-6">
               <ArrowLeft className="h-4 w-4 mr-2" />
               All Neighborhoods
             </Button>
@@ -144,7 +131,7 @@ export default function NeighborhoodDetail() {
         </div>
       </section>
 
-      {/* MLS Listings Section - Placed after title for prominence */}
+      {/* MLS Listings Section - Positioned after title */}
       {hasMLS && mlsScripts && (
         <section className="py-12 bg-muted/50">
           <div className="container">
@@ -153,24 +140,30 @@ export default function NeighborhoodDetail() {
             </h2>
             
             <Tabs defaultValue="rebny" className="w-full">
-              <TabsList className="grid w-full max-w-md grid-cols-2">
-                {mlsScripts?.rebnyScript && (
+              <TabsList className="grid w-full max-w-md grid-cols-2 mb-6">
+                {mlsScripts.rebnyScript && (
                   <TabsTrigger value="rebny">REBNY MLS</TabsTrigger>
                 )}
-                {mlsScripts?.onekeyScript && (
+                {mlsScripts.onekeyScript && (
                   <TabsTrigger value="onekey">OneKey MLS</TabsTrigger>
                 )}
               </TabsList>
               
-              {mlsScripts?.rebnyScript && (
-                <TabsContent value="rebny" className="mt-6">
-                  <div ref={rebnyWidgetRef} className="min-h-[400px]" />
+              {mlsScripts.rebnyScript && (
+                <TabsContent value="rebny">
+                  <MLSWidgetIframe 
+                    scriptHtml={mlsScripts.rebnyScript} 
+                    title={`REBNY MLS Listings for ${neighborhood.name}`}
+                  />
                 </TabsContent>
               )}
               
-              {mlsScripts?.onekeyScript && (
-                <TabsContent value="onekey" className="mt-6">
-                  <div ref={onekeyWidgetRef} className="min-h-[400px]" />
+              {mlsScripts.onekeyScript && (
+                <TabsContent value="onekey">
+                  <MLSWidgetIframe 
+                    scriptHtml={mlsScripts.onekeyScript} 
+                    title={`OneKey MLS Listings for ${neighborhood.name}`}
+                  />
                 </TabsContent>
               )}
             </Tabs>
@@ -233,183 +226,90 @@ export default function NeighborhoodDetail() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {/* Left Column - Main Content */}
             <div className="lg:col-span-2 space-y-8">
-              {/* Overview */}
+              {/* About Section */}
               {neighborhood.description && (
                 <Card>
                   <CardHeader>
                     <CardTitle>About {neighborhood.name}</CardTitle>
                   </CardHeader>
-                  <CardContent className="prose prose-sm max-w-none">
-                    {neighborhood.description.split('\n\n').map((para, idx) => (
-                      <p key={idx} className="mb-4 text-muted-foreground">{para}</p>
-                    ))}
+                  <CardContent>
+                    <p className="text-muted-foreground leading-relaxed">
+                      {neighborhood.description}
+                    </p>
                   </CardContent>
                 </Card>
               )}
 
-              {/* Housing Stock & Vibe */}
-              {(features.housing || features.vibe) && (
+              {/* Housing & Character */}
+              {(neighborhood.housingStock || neighborhood.neighborhoodVibe) && (
                 <Card>
                   <CardHeader>
                     <CardTitle className="flex items-center">
-                      <Home className="h-5 w-5 mr-2" />
+                      <Building2 className="h-5 w-5 mr-2" />
                       Housing & Character
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4">
-                    {features.housing && (
+                    {neighborhood.housingStock && (
                       <div>
                         <h4 className="font-semibold mb-2">Housing Stock</h4>
-                        <p className="text-muted-foreground">{features.housing}</p>
+                        <p className="text-muted-foreground">{neighborhood.housingStock}</p>
                       </div>
                     )}
-                    {features.vibe && (
+                    {neighborhood.neighborhoodVibe && (
                       <div>
                         <h4 className="font-semibold mb-2">Neighborhood Vibe</h4>
-                        <p className="text-muted-foreground">{features.vibe}</p>
-                      </div>
-                    )}
-                    {features.commuteTime && (
-                      <div className="p-4 bg-muted rounded-lg">
-                        <div className="flex items-center justify-between">
-                          <span className="font-semibold">Commute to Midtown</span>
-                          <span className="text-lg font-bold text-primary">{features.commuteTime} min</span>
-                        </div>
+                        <p className="text-muted-foreground">{neighborhood.neighborhoodVibe}</p>
                       </div>
                     )}
                   </CardContent>
                 </Card>
               )}
 
-              {/* Transit Information */}
-              {(() => {
-                const transit = neighborhood.transit ? JSON.parse(neighborhood.transit) : null;
-                return transit && transit.description ? (
-                  <Card>
-                    <CardHeader>
-                      <CardTitle className="flex items-center">
-                        <Train className="h-5 w-5 mr-2" />
-                        Transit & Commute
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-muted-foreground">{transit.description}</p>
-                    </CardContent>
-                  </Card>
-                ) : null;
-              })()}
-
-              {/* Transportation (Old Format - Keep for backward compatibility) */}
-              {features.transitLines && (
+              {/* Transit & Commute */}
+              {(neighborhood.transitAccess || neighborhood.commuteToMidtown) && (
                 <Card>
                   <CardHeader>
                     <CardTitle className="flex items-center">
                       <Train className="h-5 w-5 mr-2" />
-                      Transportation
+                      Transit & Commute
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4">
-                    {features.transitLines.subway && features.transitLines.subway.length > 0 && (
-                      <div>
-                        <h4 className="font-semibold mb-2">Subway Lines</h4>
-                        <div className="flex flex-wrap gap-2">
-                          {features.transitLines.subway.map((line: string, idx: number) => (
-                            <span key={idx} className="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm">
-                              {line}
-                            </span>
-                          ))}
-                        </div>
+                    {neighborhood.transitAccess && (
+                      <p className="text-muted-foreground">{neighborhood.transitAccess}</p>
+                    )}
+                    {neighborhood.commuteToMidtown && (
+                      <div className="flex items-center justify-between p-4 bg-muted/50 rounded-lg">
+                        <span className="text-sm font-medium">Commute to Midtown</span>
+                        <span className="text-lg font-bold text-primary">{neighborhood.commuteToMidtown}</span>
                       </div>
                     )}
-                    {features.transitLines.bus && features.transitLines.bus.length > 0 && (
-                      <div>
-                        <h4 className="font-semibold mb-2">Bus Lines</h4>
-                        <div className="flex flex-wrap gap-2">
-                          {features.transitLines.bus.map((line: string, idx: number) => (
-                            <span key={idx} className="px-3 py-1 bg-muted text-foreground rounded-full text-sm">
-                              {line}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                    {features.walkScore && (
-                      <div className="p-4 bg-muted rounded-lg">
-                        <div className="flex items-center justify-between">
-                          <span className="font-semibold">Walk Score</span>
-                          <span className="text-2xl font-bold text-primary">{features.walkScore}/100</span>
-                        </div>
-                        {features.bikeability && (
-                          <p className="text-sm text-muted-foreground mt-2">{features.bikeability}</p>
-                        )}
-                      </div>
-                    )}
-                  </CardContent>
-                </Card>
-              )}
-
-              {/* Parks & Recreation */}
-              {features.parks && features.parks.length > 0 && (
-                <Card>
-                  <CardHeader>
-                    <CardTitle>Parks & Recreation</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <ul className="space-y-2">
-                      {features.parks.map((park: string, idx: number) => (
-                        <li key={idx} className="flex items-center text-muted-foreground">
-                          <MapPin className="h-4 w-4 mr-2 text-primary" />
-                          {park}
-                        </li>
-                      ))}
-                    </ul>
                   </CardContent>
                 </Card>
               )}
             </div>
 
-            {/* Right Column - Sidebar */}
+            {/* Right Column - Quick Facts */}
             <div className="space-y-6">
-              {/* Quick Facts */}
               <Card>
                 <CardHeader>
                   <CardTitle>Quick Facts</CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-3 text-sm">
-                  {features.communityDistrict && (
-                    <div>
-                      <div className="font-semibold">Community District</div>
-                      <div className="text-muted-foreground">{features.communityDistrict}</div>
-                    </div>
-                  )}
-                  {features.adjacentNeighborhoods && features.adjacentNeighborhoods.length > 0 && (
-                    <div>
-                      <div className="font-semibold">Adjacent Neighborhoods</div>
-                      <div className="text-muted-foreground">
-                        {features.adjacentNeighborhoods.join(', ')}
+                <CardContent className="space-y-4">
+                  {properties && properties.length > 0 && (
+                    <div className="text-center p-4 bg-primary/10 rounded-lg">
+                      <div className="text-3xl font-bold text-primary mb-1">
+                        {properties.length}
+                      </div>
+                      <div className="text-sm text-muted-foreground">
+                        Properties in {neighborhood.name}
+                      </div>
+                      <div className="text-xs text-muted-foreground mt-2">
+                        {availableProperties.length} Available • {rentedProperties.length} Rented
                       </div>
                     </div>
                   )}
-                  {features.subAreas && features.subAreas.length > 0 && (
-                    <div>
-                      <div className="font-semibold">Sub-Areas</div>
-                      <div className="text-muted-foreground">
-                        {features.subAreas.join(', ')}
-                      </div>
-                    </div>
-                  )}
-                </CardContent>
-              </Card>
-
-              {/* Property Count */}
-              <Card>
-                <CardContent className="p-6 text-center">
-                  <Building2 className="h-12 w-12 mx-auto mb-3 text-primary" />
-                  <div className="text-3xl font-bold mb-1">{properties?.length || 0}</div>
-                  <div className="text-sm text-muted-foreground">Properties in {neighborhood.name}</div>
-                  <div className="mt-3 text-xs text-muted-foreground">
-                    {availableProperties.length} Available • {rentedProperties.length} Rented
-                  </div>
                 </CardContent>
               </Card>
             </div>
@@ -476,8 +376,6 @@ export default function NeighborhoodDetail() {
           </div>
         </section>
       )}
-
-
     </div>
   );
 }
