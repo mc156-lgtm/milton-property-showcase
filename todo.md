@@ -539,3 +539,9 @@
 - [x] Add JavaScript to detect and move rendered IDX widgets into tab containers
 - [ ] Test tabbed MLS widgets on multiple neighborhoods
 - [ ] Save checkpoint with tabbed MLS interface
+
+## Phase 48: Fix MLS Widget HierarchyRequestError (Current)
+- [x] Fix appendChild error by preventing duplicate widget moves
+- [x] Add check to avoid moving already-moved widgets
+- [x] Test fix on multiple neighborhood pages
+- [ ] Save checkpoint with working MLS widgets

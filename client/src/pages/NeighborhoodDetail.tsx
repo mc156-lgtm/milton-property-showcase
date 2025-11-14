@@ -71,11 +71,20 @@ export default function NeighborhoodDetail() {
       });
       
       // Move first widget to REBNY container, second to OneKey container
-      if (widgetDivs.length > 0 && rebnyWidgetRef.current) {
-        rebnyWidgetRef.current.appendChild(widgetDivs[0]);
+      // Check if widget is not already in the container to avoid hierarchy errors
+      if (widgetDivs.length > 0 && rebnyWidgetRef.current && !rebnyWidgetRef.current.contains(widgetDivs[0])) {
+        try {
+          rebnyWidgetRef.current.appendChild(widgetDivs[0]);
+        } catch (e) {
+          console.error('Error moving REBNY widget:', e);
+        }
       }
-      if (widgetDivs.length > 1 && onekeyWidgetRef.current) {
-        onekeyWidgetRef.current.appendChild(widgetDivs[1]);
+      if (widgetDivs.length > 1 && onekeyWidgetRef.current && !onekeyWidgetRef.current.contains(widgetDivs[1])) {
+        try {
+          onekeyWidgetRef.current.appendChild(widgetDivs[1]);
+        } catch (e) {
+          console.error('Error moving OneKey widget:', e);
+        }
       }
     };
     
