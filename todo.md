@@ -700,6 +700,16 @@
 
 ## Phase 64: Fix Alternate Homepage Neighborhood Cards & Create Checkpoint (Current)
 - [x] Update alternate homepage to use actual database images for neighborhoods
-- [ ] Create checkpoint with all image deployments
-- [ ] Query database for neighborhoods without images
-- [ ] Create list of neighborhoods needing images
+- [x] Create checkpoint with all image deployments
+- [x] Query database for neighborhoods without images
+- [x] Create list of neighborhoods needing images (13 neighborhoods)
+
+## Phase 65: Fix Homepage Issues (Current)
+- [x] Swap homepage routes (HomeAlternate → Home, Home → HomeOld)
+- [x] Fix icon naming conflict (Home → HomeIcon)
+- [x] Fix phone number in menu ((917) 858-1915 → (917) 416-7433)
+- [x] Change "Browse Homes by Area" to "Browse Neighborhoods"
+- [x] Redesign Services section with gradient background, better cards, icons, and Learn More links
+- [ ] Fix blank section after testimonials (check if image loading issue)
+- [ ] Test all changes
+- [ ] Save checkpoint

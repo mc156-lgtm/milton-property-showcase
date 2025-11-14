@@ -5,7 +5,7 @@ import { Route, Switch, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
-import HomeAlternate from "./pages/HomeAlternate";
+import HomeOld from "./pages/HomeOld";
 import NeighborhoodsKobiStyle from "./pages/NeighborhoodsKobiStyle";
 import Properties from "./pages/Properties";
 import PropertyDetail from "./pages/PropertyDetail";
@@ -58,7 +58,7 @@ function Router() {
       <main className="flex-1">
         <Switch>
           <Route path={"/"} component={Home} />
-          <Route path={"/home-alternate"} component={HomeAlternate} />
+          <Route path={"/home-old"} component={HomeOld} />
           <Route path={"/neighborhoods-kobi"} component={NeighborhoodsKobiStyle} />
           <Route path={"/properties"} component={Properties} />
           <Route path={"/properties/:slug"} component={PropertyDetail} />

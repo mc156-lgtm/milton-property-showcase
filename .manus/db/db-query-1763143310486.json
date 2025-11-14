@@ -1,0 +1,75 @@
+{
+  "query": "SELECT slug, name, borough FROM neighborhoods WHERE imageUrl IS NULL OR imageUrl = '' ORDER BY borough, name;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user LPLKGFNyZjaeZBf.bca11f9691b7 --database XbrcSUjsTWJKP9DahW4HFF --execute SELECT slug, name, borough FROM neighborhoods WHERE imageUrl IS NULL OR imageUrl = '' ORDER BY borough, name;",
+  "rows": [
+    {
+      "slug": "bedford-stuyvesant-bed-stuy",
+      "name": "Bedford-Stuyvesant (Bed-Stuy)",
+      "borough": "Brooklyn"
+    },
+    {
+      "slug": "carnegie-hill",
+      "name": "Carnegie Hill",
+      "borough": "Manhattan"
+    },
+    {
+      "slug": "financial-district-fidi",
+      "name": "Financial District (FiDi)",
+      "borough": "Manhattan"
+    },
+    {
+      "slug": "hamilton-heights",
+      "name": "Hamilton Heights",
+      "borough": "Manhattan"
+    },
+    {
+      "slug": "hudson-heights",
+      "name": "Hudson Heights",
+      "borough": "Manhattan"
+    },
+    {
+      "slug": "madison",
+      "name": "Madison",
+      "borough": "Manhattan"
+    },
+    {
+      "slug": "new-york",
+      "name": "New York",
+      "borough": "Manhattan"
+    },
+    {
+      "slug": "south-harlem",
+      "name": "South Harlem",
+      "borough": "Manhattan"
+    },
+    {
+      "slug": "sutton-place",
+      "name": "Sutton Place",
+      "borough": "Manhattan"
+    },
+    {
+      "slug": "yorkville",
+      "name": "Yorkville",
+      "borough": "Manhattan"
+    },
+    {
+      "slug": "new-york-city",
+      "name": "New York City",
+      "borough": "New York"
+    },
+    {
+      "slug": "long-island-city-lic",
+      "name": "Long Island City (LIC)",
+      "borough": "Queens"
+    },
+    {
+      "slug": "haverstraw",
+      "name": "Haverstraw",
+      "borough": "Rockland County"
+    }
+  ],
+  "messages": [],
+  "stdout": "slug\tname\tborough\nbedford-stuyvesant-bed-stuy\tBedford-Stuyvesant (Bed-Stuy)\tBrooklyn\ncarnegie-hill\tCarnegie Hill\tManhattan\nfinancial-district-fidi\tFinancial District (FiDi)\tManhattan\nhamilton-heights\tHamilton Heights\tManhattan\nhudson-heights\tHudson Heights\tManhattan\nmadison\tMadison\tManhattan\nnew-york\tNew York\tManhattan\nsouth-harlem\tSouth Harlem\tManhattan\nsutton-place\tSutton Place\tManhattan\nyorkville\tYorkville\tManhattan\nnew-york-city\tNew York City\tNew York\nlong-island-city-lic\tLong Island City (LIC)\tQueens\nhaverstraw\tHaverstraw\tRockland County\n",
+  "stderr": "",
+  "execution_time_ms": 56
+}
