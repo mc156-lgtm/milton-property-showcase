@@ -797,3 +797,11 @@
 - [x] Add image processing for listing ID-based folders
 - [x] Test duplicate detection logic
 - [x] Deliver instructions and script to user
+
+## Phase 71: Fix tRPC API Error on Property Detail Page
+- [x] Investigate error on /properties/420-east-80th-street-9d
+- [x] Identify which tRPC query is returning HTML instead of JSON
+- [x] Check property router and getBySlug procedure
+- [x] Fix the API response issue (changed getPropertyBySlug to return null instead of throwing error)
+- [x] Test property detail page loads correctly
+- [x] Save checkpoint with fix

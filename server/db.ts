@@ -165,13 +165,10 @@ export async function getPropertyById(id: number) {
 
 export async function getPropertyBySlug(slug: string) {
   const db = await getDb();
-  if (!db) throw new Error("Database not available");
+  if (!db) return null;
 
   const result = await db.select().from(properties).where(eq(properties.slug, slug)).limit(1);
-  if (result.length === 0) {
-    throw new Error(`Property not found: ${slug}`);
-  }
-  return result[0];
+  return result.length > 0 ? result[0] : null;
 }
 
 export async function getFeaturedProperties(limit: number = 6) {
