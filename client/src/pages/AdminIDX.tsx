@@ -303,7 +303,7 @@ export default function AdminIDX() {
                               </div>
                             </td>
                             <td className="p-3">{property.city}</td>
-                            <td className="p-3">${property.listPrice?.toLocaleString()}</td>
+                            <td className="p-3">${(property.listPrice || property.currentPrice || property.price || 0).toLocaleString()}</td>
                             <td className="p-3">{property.bedrooms || 0} bd / {property.totalBaths || 0} ba</td>
                             <td className="p-3">
                               <Badge variant="outline">{property.propStatus || 'Active'}</Badge>

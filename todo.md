@@ -886,3 +886,4 @@
 - [ ] Test property preview/import
 - [ ] Save checkpoint with fix
 - [x] Fix React key prop warning in AdminIDX property list rendering
+- [x] Fix IDX Broker property data parsing - properties showing empty address, city, price, beds/baths

@@ -97,15 +97,35 @@ export const appRouter = router({
           if (Array.isArray(response)) {
             properties = response;
           } else if (response && typeof response === 'object') {
-            const possibleKeys = ['data', 'properties', 'results', 'listings'];
-            for (const key of possibleKeys) {
-              if (Array.isArray(response[key])) {
-                properties = response[key];
-                break;
+            // IDX Broker returns { data: { propertyId: {...}, ... } }
+            if (response.data && typeof response.data === 'object') {
+              // Convert object of properties to array and flatten nested structure
+              properties = Object.entries(response.data).map(([id, prop]: [string, any]) => {
+                // Flatten the 'advanced' nested object if it exists
+                const flattened = { ...prop };
+                if (prop.advanced && typeof prop.advanced === 'object') {
+                  Object.assign(flattened, prop.advanced);
+                }
+                return {
+                  ...flattened,
+                  idxID: id,
+                  // Ensure we have the key fields
+                  listingID: prop.listingID || id,
+                  mlsNum: prop.mlsNum || prop.listingID || id,
+                };
+              });
+            } else {
+              // Fallback: try common keys
+              const possibleKeys = ['properties', 'results', 'listings'];
+              for (const key of possibleKeys) {
+                if (Array.isArray(response[key])) {
+                  properties = response[key];
+                  break;
+                }
               }
-            }
-            if (properties.length === 0) {
-              properties = Object.values(response).filter(v => typeof v === 'object');
+              if (properties.length === 0) {
+                properties = Object.values(response).filter(v => typeof v === 'object');
+              }
             }
           }
 
