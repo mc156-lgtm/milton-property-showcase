@@ -805,3 +805,17 @@
 - [x] Fix the API response issue (changed getPropertyBySlug to return null instead of throwing error)
 - [x] Test property detail page loads correctly
 - [x] Save checkpoint with fix
+
+## Phase 72: Import New Closed Properties with Strict Duplicate Detection (Current)
+- [x] Analyze CSV format and column mappings
+- [x] Check enriched neighborhood field (using neighborhood_corrected)
+- [x] Extract image tar.gz archive (799 folders extracted)
+- [x] Verify image folder structure matches listing IDs
+- [x] Update import script with strict duplicate rules (address + unit match)
+- [x] Add price and date comparison for likely matches
+- [x] Run duplicate detection report (0 duplicates found!)
+- [x] Report how many properties can be imported cleanly (761 properties: 754 rentals, 7 sales)
+- [x] Save checkpoint before import
+- [ ] Execute test import (10 properties)
+- [ ] Execute batch import if test succeeds
+- [ ] Verify imported properties display correctly
