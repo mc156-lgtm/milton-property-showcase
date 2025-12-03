@@ -1,0 +1,14 @@
+{
+  "query": "\n-- Remove parenthetical nicknames to match MLS exactly\nUPDATE neighborhoods SET name = 'Bedford-Stuyvesant' WHERE slug = 'bedford-stuyvesant';\nUPDATE neighborhoods SET name = 'Financial District' WHERE slug = 'financial-district';\nUPDATE neighborhoods SET name = 'Long Island City' WHERE slug = 'long-island-city';\nUPDATE neighborhoods SET name = 'TriBeCa' WHERE slug = 'tribeca';\n\n-- Return updated neighborhoods\nSELECT slug, name FROM neighborhoods WHERE slug IN ('bedford-stuyvesant', 'financial-district', 'long-island-city', 'tribeca');\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user LPLKGFNyZjaeZBf.bca11f9691b7 --database XbrcSUjsTWJKP9DahW4HFF --execute \n-- Remove parenthetical nicknames to match MLS exactly\nUPDATE neighborhoods SET name = 'Bedford-Stuyvesant' WHERE slug = 'bedford-stuyvesant';\nUPDATE neighborhoods SET name = 'Financial District' WHERE slug = 'financial-district';\nUPDATE neighborhoods SET name = 'Long Island City' WHERE slug = 'long-island-city';\nUPDATE neighborhoods SET name = 'TriBeCa' WHERE slug = 'tribeca';\n\n-- Return updated neighborhoods\nSELECT slug, name FROM neighborhoods WHERE slug IN ('bedford-stuyvesant', 'financial-district', 'long-island-city', 'tribeca');\n",
+  "rows": [
+    {
+      "slug": "tribeca",
+      "name": "TriBeCa"
+    }
+  ],
+  "messages": [],
+  "stdout": "slug\tname\ntribeca\tTriBeCa\n",
+  "stderr": "",
+  "execution_time_ms": 1453
+}

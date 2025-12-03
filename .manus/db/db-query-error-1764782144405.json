@@ -1,0 +1,8 @@
+{
+  "query": "\nSELECT \n  n.id,\n  n.name,\n  n.borough,\n  COUNT(DISTINCT p.id) as property_count,\n  COUNT(DISTINCT b.id) as building_count,\n  n.idxWidgetUrl,\n  CASE WHEN n.idxWidgetUrl IS NOT NULL AND n.idxWidgetUrl != '' THEN 'Yes' ELSE 'No' END as has_idx_widget\nFROM neighborhoods n\nLEFT JOIN properties p ON p.neighborhood = n.name\nLEFT JOIN buildings b ON b.neighborhood = n.name\nGROUP BY n.id, n.name, n.borough, n.idxWidgetUrl\nORDER BY property_count DESC, building_count DESC;\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user LPLKGFNyZjaeZBf.bca11f9691b7 --database XbrcSUjsTWJKP9DahW4HFF --execute \nSELECT \n  n.id,\n  n.name,\n  n.borough,\n  COUNT(DISTINCT p.id) as property_count,\n  COUNT(DISTINCT b.id) as building_count,\n  n.idxWidgetUrl,\n  CASE WHEN n.idxWidgetUrl IS NOT NULL AND n.idxWidgetUrl != '' THEN 'Yes' ELSE 'No' END as has_idx_widget\nFROM neighborhoods n\nLEFT JOIN properties p ON p.neighborhood = n.name\nLEFT JOIN buildings b ON b.neighborhood = n.name\nGROUP BY n.id, n.name, n.borough, n.idxWidgetUrl\nORDER BY property_count DESC, building_count DESC;\n",
+  "returncode": 1,
+  "logs": [
+    "ERROR 1054 (42S22) at line 2: Unknown column 'n.idxwidgeturl' in 'group statement'"
+  ]
+}

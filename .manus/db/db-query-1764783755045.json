@@ -1,0 +1,9 @@
+{
+  "query": "\n-- Fix Madison properties (all at 7 East 32nd Street → Murray Hill)\nUPDATE properties SET neighborhood = 'Murray Hill' WHERE id IN (182991, 192643, 192782, 197539, 197890, 197891, 200178, 200179, 200180);\n\n-- Fix New York properties\nUPDATE properties SET neighborhood = 'Greenwich Village' WHERE id = 186280;\nUPDATE properties SET neighborhood = 'Brooklyn Heights' WHERE id IN (186284, 192785, 192786);\n\n-- Verify corrections\nSELECT id, address, unit, neighborhood, zipCode \nFROM properties \nWHERE id IN (182991, 192643, 192782, 197539, 197890, 197891, 200178, 200179, 200180, 186280, 186284, 192785, 192786)\nORDER BY neighborhood, address;\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user LPLKGFNyZjaeZBf.bca11f9691b7 --database XbrcSUjsTWJKP9DahW4HFF --execute \n-- Fix Madison properties (all at 7 East 32nd Street → Murray Hill)\nUPDATE properties SET neighborhood = 'Murray Hill' WHERE id IN (182991, 192643, 192782, 197539, 197890, 197891, 200178, 200179, 200180);\n\n-- Fix New York properties\nUPDATE properties SET neighborhood = 'Greenwich Village' WHERE id = 186280;\nUPDATE properties SET neighborhood = 'Brooklyn Heights' WHERE id IN (186284, 192785, 192786);\n\n-- Verify corrections\nSELECT id, address, unit, neighborhood, zipCode \nFROM properties \nWHERE id IN (182991, 192643, 192782, 197539, 197890, 197891, 200178, 200179, 200180, 186280, 186284, 192785, 192786)\nORDER BY neighborhood, address;\n",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 64
+}

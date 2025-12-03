@@ -887,3 +887,9 @@
 - [ ] Save checkpoint with fix
 - [x] Fix React key prop warning in AdminIDX property list rendering
 - [x] Fix IDX Broker property data parsing - properties showing empty address, city, price, beds/baths
+- [x] Audit all 50 neighborhoods to identify which have working IDX widgets
+
+- [x] Fix neighborhood naming inconsistencies to match MLS subdivisions exactly
+- [x] Investigate Madison and New York neighborhoods - verify if valid MLS subdivisions
+- [x] Use ZIP code mapping to find MLS subdivisions for 17 missing neighborhoods
+- [x] Add all missing neighborhoods to mlsScripts.ts with correct REBNY/OneKey parameters

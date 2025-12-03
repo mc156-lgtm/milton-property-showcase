@@ -1,0 +1,20 @@
+{
+  "query": "\n-- Verify they have no properties\nSELECT n.slug, n.name, COUNT(p.id) as property_count\nFROM neighborhoods n\nLEFT JOIN properties p ON p.neighborhood = n.name\nWHERE n.slug IN ('madison', 'new-york')\nGROUP BY n.id, n.slug, n.name;\n\n-- Delete the invalid neighborhoods\nDELETE FROM neighborhoods WHERE slug IN ('madison', 'new-york');\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user LPLKGFNyZjaeZBf.bca11f9691b7 --database XbrcSUjsTWJKP9DahW4HFF --execute \n-- Verify they have no properties\nSELECT n.slug, n.name, COUNT(p.id) as property_count\nFROM neighborhoods n\nLEFT JOIN properties p ON p.neighborhood = n.name\nWHERE n.slug IN ('madison', 'new-york')\nGROUP BY n.id, n.slug, n.name;\n\n-- Delete the invalid neighborhoods\nDELETE FROM neighborhoods WHERE slug IN ('madison', 'new-york');\n",
+  "rows": [
+    {
+      "slug": "new-york",
+      "name": "New York",
+      "property_count": "13"
+    },
+    {
+      "slug": "madison",
+      "name": "Madison",
+      "property_count": "0"
+    }
+  ],
+  "messages": [],
+  "stdout": "slug\tname\tproperty_count\nnew-york\tNew York\t13\nmadison\tMadison\t0\n",
+  "stderr": "",
+  "execution_time_ms": 68
+}

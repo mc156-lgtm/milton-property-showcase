@@ -1,0 +1,360 @@
+{
+  "query": "\nSELECT \n  n.id,\n  n.name,\n  n.borough,\n  COUNT(DISTINCT p.id) as property_count,\n  COUNT(DISTINCT b.id) as building_count\nFROM neighborhoods n\nLEFT JOIN properties p ON p.neighborhood = n.name\nLEFT JOIN buildings b ON b.neighborhood = n.name\nGROUP BY n.id, n.name, n.borough\nORDER BY property_count DESC, building_count DESC\nLIMIT 60;\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user LPLKGFNyZjaeZBf.bca11f9691b7 --database XbrcSUjsTWJKP9DahW4HFF --execute \nSELECT \n  n.id,\n  n.name,\n  n.borough,\n  COUNT(DISTINCT p.id) as property_count,\n  COUNT(DISTINCT b.id) as building_count\nFROM neighborhoods n\nLEFT JOIN properties p ON p.neighborhood = n.name\nLEFT JOIN buildings b ON b.neighborhood = n.name\nGROUP BY n.id, n.name, n.borough\nORDER BY property_count DESC, building_count DESC\nLIMIT 60;\n",
+  "rows": [
+    {
+      "id": "30008",
+      "name": "Inwood",
+      "borough": "Manhattan",
+      "property_count": "153",
+      "building_count": "18"
+    },
+    {
+      "id": "8",
+      "name": "Washington Heights",
+      "borough": "Manhattan",
+      "property_count": "108",
+      "building_count": "12"
+    },
+    {
+      "id": "24",
+      "name": "Sunnyside",
+      "borough": "Queens",
+      "property_count": "66",
+      "building_count": "5"
+    },
+    {
+      "id": "28",
+      "name": "Rego Park",
+      "borough": "Queens",
+      "property_count": "34",
+      "building_count": "4"
+    },
+    {
+      "id": "30004",
+      "name": "Hamilton Heights",
+      "borough": "Manhattan",
+      "property_count": "28",
+      "building_count": "6"
+    },
+    {
+      "id": "29",
+      "name": "Kew Gardens",
+      "borough": "Queens",
+      "property_count": "27",
+      "building_count": "1"
+    },
+    {
+      "id": "23",
+      "name": "Jackson Heights",
+      "borough": "Queens",
+      "property_count": "25",
+      "building_count": "2"
+    },
+    {
+      "id": "30020",
+      "name": "Vinegar Hill",
+      "borough": "Brooklyn",
+      "property_count": "24",
+      "building_count": "1"
+    },
+    {
+      "id": "30007",
+      "name": "Hudson Yards",
+      "borough": "Manhattan",
+      "property_count": "21",
+      "building_count": "2"
+    },
+    {
+      "id": "19",
+      "name": "Astoria",
+      "borough": "Queens",
+      "property_count": "21",
+      "building_count": "1"
+    },
+    {
+      "id": "10",
+      "name": "Brooklyn Heights",
+      "borough": "Brooklyn",
+      "property_count": "20",
+      "building_count": "0"
+    },
+    {
+      "id": "21",
+      "name": "Forest Hills",
+      "borough": "Queens",
+      "property_count": "17",
+      "building_count": "1"
+    },
+    {
+      "id": "27",
+      "name": "Elmhurst",
+      "borough": "Queens",
+      "property_count": "16",
+      "building_count": "0"
+    },
+    {
+      "id": "2",
+      "name": "Upper East Side",
+      "borough": "Manhattan",
+      "property_count": "16",
+      "building_count": "0"
+    },
+    {
+      "id": "30019",
+      "name": "Throgs Neck",
+      "borough": "Bronx",
+      "property_count": "14",
+      "building_count": "3"
+    },
+    {
+      "id": "25",
+      "name": "Ridgewood",
+      "borough": "Queens",
+      "property_count": "13",
+      "building_count": "2"
+    },
+    {
+      "id": "30011",
+      "name": "New York",
+      "borough": "Manhattan",
+      "property_count": "13",
+      "building_count": "0"
+    },
+    {
+      "id": "30006",
+      "name": "Hudson Heights",
+      "borough": "Manhattan",
+      "property_count": "12",
+      "building_count": "3"
+    },
+    {
+      "id": "22",
+      "name": "Flushing",
+      "borough": "Queens",
+      "property_count": "11",
+      "building_count": "1"
+    },
+    {
+      "id": "7",
+      "name": "Harlem",
+      "borough": "Manhattan",
+      "property_count": "11",
+      "building_count": "0"
+    },
+    {
+      "id": "30009",
+      "name": "Lenox Hill",
+      "borough": "Manhattan",
+      "property_count": "9",
+      "building_count": "2"
+    },
+    {
+      "id": "30002",
+      "name": "Chinatown",
+      "borough": "Manhattan",
+      "property_count": "5",
+      "building_count": "2"
+    },
+    {
+      "id": "30001",
+      "name": "Carnegie Hill",
+      "borough": "Manhattan",
+      "property_count": "4",
+      "building_count": "1"
+    },
+    {
+      "id": "30021",
+      "name": "Yorkville",
+      "borough": "Manhattan",
+      "property_count": "3",
+      "building_count": "2"
+    },
+    {
+      "id": "1",
+      "name": "Upper West Side",
+      "borough": "Manhattan",
+      "property_count": "3",
+      "building_count": "1"
+    },
+    {
+      "id": "5",
+      "name": "Tribeca",
+      "borough": "Manhattan",
+      "property_count": "3",
+      "building_count": "0"
+    },
+    {
+      "id": "3",
+      "name": "Chelsea",
+      "borough": "Manhattan",
+      "property_count": "3",
+      "building_count": "0"
+    },
+    {
+      "id": "30015",
+      "name": "Schuylerville",
+      "borough": "Bronx",
+      "property_count": "2",
+      "building_count": "1"
+    },
+    {
+      "id": "30003",
+      "name": "East Village",
+      "borough": "Manhattan",
+      "property_count": "1",
+      "building_count": "1"
+    },
+    {
+      "id": "30005",
+      "name": "Haverstraw",
+      "borough": "Rockland County",
+      "property_count": "1",
+      "building_count": "1"
+    },
+    {
+      "id": "30013",
+      "name": "Prospect Lefferts Gardens",
+      "borough": "Brooklyn",
+      "property_count": "1",
+      "building_count": "1"
+    },
+    {
+      "id": "30018",
+      "name": "Sutton Place",
+      "borough": "Manhattan",
+      "property_count": "1",
+      "building_count": "1"
+    },
+    {
+      "id": "30014",
+      "name": "Prospect Park South",
+      "borough": "Brooklyn",
+      "property_count": "1",
+      "building_count": "1"
+    },
+    {
+      "id": "26",
+      "name": "Woodside",
+      "borough": "Queens",
+      "property_count": "1",
+      "building_count": "0"
+    },
+    {
+      "id": "30012",
+      "name": "New York City",
+      "borough": "New York",
+      "property_count": "0",
+      "building_count": "5"
+    },
+    {
+      "id": "30017",
+      "name": "Spuyten Duyvil",
+      "borough": "Bronx",
+      "property_count": "0",
+      "building_count": "4"
+    },
+    {
+      "id": "30016",
+      "name": "South Harlem",
+      "borough": "Manhattan",
+      "property_count": "0",
+      "building_count": "2"
+    },
+    {
+      "id": "30010",
+      "name": "Madison",
+      "borough": "Manhattan",
+      "property_count": "0",
+      "building_count": "1"
+    },
+    {
+      "id": "18",
+      "name": "Bedford-Stuyvesant (Bed-Stuy)",
+      "borough": "Brooklyn",
+      "property_count": "0",
+      "building_count": "0"
+    },
+    {
+      "id": "4",
+      "name": "Greenwich Village",
+      "borough": "Manhattan",
+      "property_count": "0",
+      "building_count": "0"
+    },
+    {
+      "id": "20",
+      "name": "Long Island City (LIC)",
+      "borough": "Queens",
+      "property_count": "0",
+      "building_count": "0"
+    },
+    {
+      "id": "11",
+      "name": "Park Slope",
+      "borough": "Brooklyn",
+      "property_count": "0",
+      "building_count": "0"
+    },
+    {
+      "id": "16",
+      "name": "Cobble Hill",
+      "borough": "Brooklyn",
+      "property_count": "0",
+      "building_count": "0"
+    },
+    {
+      "id": "13",
+      "name": "Fort Greene",
+      "borough": "Brooklyn",
+      "property_count": "0",
+      "building_count": "0"
+    },
+    {
+      "id": "15",
+      "name": "Carroll Gardens",
+      "borough": "Brooklyn",
+      "property_count": "0",
+      "building_count": "0"
+    },
+    {
+      "id": "9",
+      "name": "Williamsburg",
+      "borough": "Brooklyn",
+      "property_count": "0",
+      "building_count": "0"
+    },
+    {
+      "id": "17",
+      "name": "Greenpoint",
+      "borough": "Brooklyn",
+      "property_count": "0",
+      "building_count": "0"
+    },
+    {
+      "id": "14",
+      "name": "Prospect Heights",
+      "borough": "Brooklyn",
+      "property_count": "0",
+      "building_count": "0"
+    },
+    {
+      "id": "12",
+      "name": "DUMBO",
+      "borough": "Brooklyn",
+      "property_count": "0",
+      "building_count": "0"
+    },
+    {
+      "id": "6",
+      "name": "Financial District (FiDi)",
+      "borough": "Manhattan",
+      "property_count": "0",
+      "building_count": "0"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tname\tborough\tproperty_count\tbuilding_count\n30008\tInwood\tManhattan\t153\t18\n8\tWashington Heights\tManhattan\t108\t12\n24\tSunnyside\tQueens\t66\t5\n28\tRego Park\tQueens\t34\t4\n30004\tHamilton Heights\tManhattan\t28\t6\n29\tKew Gardens\tQueens\t27\t1\n23\tJackson Heights\tQueens\t25\t2\n30020\tVinegar Hill\tBrooklyn\t24\t1\n30007\tHudson Yards\tManhattan\t21\t2\n19\tAstoria\tQueens\t21\t1\n10\tBrooklyn Heights\tBrooklyn\t20\t0\n21\tForest Hills\tQueens\t17\t1\n27\tElmhurst\tQueens\t16\t0\n2\tUpper East Side\tManhattan\t16\t0\n30019\tThrogs Neck\tBronx\t14\t3\n25\tRidgewood\tQueens\t13\t2\n30011\tNew York\tManhattan\t13\t0\n30006\tHudson Heights\tManhattan\t12\t3\n22\tFlushing\tQueens\t11\t1\n7\tHarlem\tManhattan\t11\t0\n30009\tLenox Hill\tManhattan\t9\t2\n30002\tChinatown\tManhattan\t5\t2\n30001\tCarnegie Hill\tManhattan\t4\t1\n30021\tYorkville\tManhattan\t3\t2\n1\tUpper West Side\tManhattan\t3\t1\n5\tTribeca\tManhattan\t3\t0\n3\tChelsea\tManhattan\t3\t0\n30015\tSchuylerville\tBronx\t2\t1\n30003\tEast Village\tManhattan\t1\t1\n30005\tHaverstraw\tRockland County\t1\t1\n30013\tProspect Lefferts Gardens\tBrooklyn\t1\t1\n30018\tSutton Place\tManhattan\t1\t1\n30014\tProspect Park South\tBrooklyn\t1\t1\n26\tWoodside\tQueens\t1\t0\n30012\tNew York City\tNew York\t0\t5\n30017\tSpuyten Duyvil\tBronx\t0\t4\n30016\tSouth Harlem\tManhattan\t0\t2\n30010\tMadison\tManhattan\t0\t1\n18\tBedford-Stuyvesant (Bed-Stuy)\tBrooklyn\t0\t0\n4\tGreenwich Village\tManhattan\t0\t0\n20\tLong Island City (LIC)\tQueens\t0\t0\n11\tPark Slope\tBrooklyn\t0\t0\n16\tCobble Hill\tBrooklyn\t0\t0\n13\tFort Greene\tBrooklyn\t0\t0\n15\tCarroll Gardens\tBrooklyn\t0\t0\n9\tWilliamsburg\tBrooklyn\t0\t0\n17\tGreenpoint\tBrooklyn\t0\t0\n14\tProspect Heights\tBrooklyn\t0\t0\n12\tDUMBO\tBrooklyn\t0\t0\n6\tFinancial District (FiDi)\tManhattan\t0\t0\n",
+  "stderr": "",
+  "execution_time_ms": 59
+}

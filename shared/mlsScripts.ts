@@ -207,6 +207,74 @@ export const mlsScripts: Record<string, MLSScripts> = {
     rebnyScript: "<script src=\"https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/\" id=\"dynamic-widget-script-1763074584182\" data-filters=\"idxID:c566;pt:1;ccz:city;srt:pra;amin_photocount:1;a_subdivision:Yorkville;\"></script>",
     onekeyScript: "<script src=\"https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/\" id=\"dynamic-widget-script-1763073519679\" data-filters=\"idxID:c056;pt:1;ccz:city;srt:pra;a_manNyNeighborhood:Yorkville;\"></script>",
   },
+  
+  // BRONX NEIGHBORHOODS
+  'schuylerville': {
+    rebnyScript: "<script src=\"https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/\" id=\"dynamic-widget-script-1763074584182\" data-filters=\"idxID:c566;pt:1;ccz:city;srt:pra;amin_photocount:1;a_subdivision:Schuylerville;\"></script>",
+    onekeyScript: "<script src=\"https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/\" id=\"dynamic-widget-script-1763073519679\" data-filters=\"idxID:c056;pt:1;ccz:city;srt:pra;a_manNyNeighborhood:Schuylerville;\"></script>",
+  },
+  'spuyten-duyvil': {
+    rebnyScript: "<script src=\"https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/\" id=\"dynamic-widget-script-1763074584182\" data-filters=\"idxID:c566;pt:1;ccz:city;srt:pra;amin_photocount:1;a_subdivision:Spuyten Duyvil;\"></script>",
+    onekeyScript: "<script src=\"https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/\" id=\"dynamic-widget-script-1763073519679\" data-filters=\"idxID:c056;pt:1;ccz:city;srt:pra;a_manNyNeighborhood:Spuyten Duyvil;\"></script>",
+  },
+  'throgs-neck': {
+    rebnyScript: "<script src=\"https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/\" id=\"dynamic-widget-script-1763074584182\" data-filters=\"idxID:c566;pt:1;ccz:city;srt:pra;amin_photocount:1;a_subdivision:Throgs Neck;\"></script>",
+    onekeyScript: "<script src=\"https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/\" id=\"dynamic-widget-script-1763073519679\" data-filters=\"idxID:c056;pt:1;ccz:city;srt:pra;a_manNyNeighborhood:Throgs Neck;\"></script>",
+  },
+  
+  // BROOKLYN NEIGHBORHOODS
+  'carroll-gardens': {
+    rebnyScript: "<script src=\"https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/\" id=\"dynamic-widget-script-1763074584182\" data-filters=\"idxID:c566;pt:1;ccz:city;srt:pra;amin_photocount:1;a_subdivision:Carroll Gardens;\"></script>",
+    onekeyScript: "<script src=\"https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/\" id=\"dynamic-widget-script-1763073519679\" data-filters=\"idxID:c056;pt:1;ccz:city;srt:pra;a_manNyNeighborhood:Carroll Gardens;\"></script>",
+  },
+  'cobble-hill': {
+    rebnyScript: "<script src=\"https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/\" id=\"dynamic-widget-script-1763074584182\" data-filters=\"idxID:c566;pt:1;ccz:city;srt:pra;amin_photocount:1;a_subdivision:Cobble Hill;\"></script>",
+    onekeyScript: "<script src=\"https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/\" id=\"dynamic-widget-script-1763073519679\" data-filters=\"idxID:c056;pt:1;ccz:city;srt:pra;a_manNyNeighborhood:Cobble Hill;\"></script>",
+  },
+  'prospect-lefferts-gardens': {
+    rebnyScript: "<script src=\"https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/\" id=\"dynamic-widget-script-1763074584182\" data-filters=\"idxID:c566;pt:1;ccz:city;srt:pra;amin_photocount:1;a_subdivision:Prospect Lefferts Gardens;\"></script>",
+    onekeyScript: "<script src=\"https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/\" id=\"dynamic-widget-script-1763073519679\" data-filters=\"idxID:c056;pt:1;ccz:city;srt:pra;a_manNyNeighborhood:Prospect Lefferts Gardens;\"></script>",
+  },
+  'prospect-park-south': {
+    rebnyScript: "<script src=\"https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/\" id=\"dynamic-widget-script-1763074584182\" data-filters=\"idxID:c566;pt:1;ccz:city;srt:pra;amin_photocount:1;a_subdivision:Prospect Park South;\"></script>",
+    onekeyScript: "<script src=\"https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/\" id=\"dynamic-widget-script-1763073519679\" data-filters=\"idxID:c056;pt:1;ccz:city;srt:pra;a_manNyNeighborhood:Prospect Park South;\"></script>",
+  },
+  'vinegar-hill': {
+    rebnyScript: "<script src=\"https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/\" id=\"dynamic-widget-script-1763074584182\" data-filters=\"idxID:c566;pt:1;ccz:city;srt:pra;amin_photocount:1;a_subdivision:Vinegar Hill;\"></script>",
+    onekeyScript: "<script src=\"https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/\" id=\"dynamic-widget-script-1763073519679\" data-filters=\"idxID:c056;pt:1;ccz:city;srt:pra;a_manNyNeighborhood:Vinegar Hill;\"></script>",
+  },
+  
+  // MANHATTAN NEIGHBORHOODS
+  'chinatown': {
+    rebnyScript: "<script src=\"https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/\" id=\"dynamic-widget-script-1763074584182\" data-filters=\"idxID:c566;pt:1;ccz:city;srt:pra;amin_photocount:1;a_subdivision:Chinatown;\"></script>",
+    onekeyScript: "<script src=\"https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/\" id=\"dynamic-widget-script-1763073519679\" data-filters=\"idxID:c056;pt:1;ccz:city;srt:pra;a_manNyNeighborhood:Chinatown;\"></script>",
+  },
+  'hamilton-heights': {
+    rebnyScript: "<script src=\"https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/\" id=\"dynamic-widget-script-1763074584182\" data-filters=\"idxID:c566;pt:1;ccz:city;srt:pra;amin_photocount:1;a_subdivision:Hamilton Heights;\"></script>",
+    onekeyScript: "<script src=\"https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/\" id=\"dynamic-widget-script-1763073519679\" data-filters=\"idxID:c056;pt:1;ccz:city;srt:pra;a_manNyNeighborhood:Hamilton Heights;\"></script>",
+  },
+  'hudson-heights': {
+    rebnyScript: "<script src=\"https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/\" id=\"dynamic-widget-script-1763074584182\" data-filters=\"idxID:c566;pt:1;ccz:city;srt:pra;amin_photocount:1;a_subdivision:Hudson Heights;\"></script>",
+    onekeyScript: "<script src=\"https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/\" id=\"dynamic-widget-script-1763073519679\" data-filters=\"idxID:c056;pt:1;ccz:city;srt:pra;a_manNyNeighborhood:Hudson Heights;\"></script>",
+  },
+  'hudson-yards': {
+    rebnyScript: "<script src=\"https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/\" id=\"dynamic-widget-script-1763074584182\" data-filters=\"idxID:c566;pt:1;ccz:city;srt:pra;amin_photocount:1;a_subdivision:Hudson Yards;\"></script>",
+    onekeyScript: "<script src=\"https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/\" id=\"dynamic-widget-script-1763073519679\" data-filters=\"idxID:c056;pt:1;ccz:city;srt:pra;a_manNyNeighborhood:Hudson Yards;\"></script>",
+  },
+  'south-harlem': {
+    rebnyScript: "<script src=\"https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/\" id=\"dynamic-widget-script-1763074584182\" data-filters=\"idxID:c566;pt:1;ccz:city;srt:pra;amin_photocount:1;a_subdivision:South Harlem;\"></script>",
+    onekeyScript: "<script src=\"https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/\" id=\"dynamic-widget-script-1763073519679\" data-filters=\"idxID:c056;pt:1;ccz:city;srt:pra;a_manNyNeighborhood:South Harlem;\"></script>",
+  },
+  'sutton-place': {
+    rebnyScript: "<script src=\"https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/\" id=\"dynamic-widget-script-1763074584182\" data-filters=\"idxID:c566;pt:1;ccz:city;srt:pra;amin_photocount:1;a_subdivision:Sutton Place;\"></script>",
+    onekeyScript: "<script src=\"https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/\" id=\"dynamic-widget-script-1763073519679\" data-filters=\"idxID:c056;pt:1;ccz:city;srt:pra;a_manNyNeighborhood:Sutton Place;\"></script>",
+  },
+  
+  // QUEENS NEIGHBORHOODS
+  'ridgewood': {
+    rebnyScript: "<script src=\"https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/\" id=\"dynamic-widget-script-1763074584182\" data-filters=\"idxID:c566;pt:1;ccz:city;srt:pra;amin_photocount:1;a_subdivision:Ridgewood;\"></script>",
+    onekeyScript: "<script src=\"https://idxaddons.com/addon/dynamicwidget/S2tAZ0xWY19IeFQ%3DQDnvknqI7JG/\" id=\"dynamic-widget-script-1763074367847\" data-filters=\"idxID:c056;pt:1;ccz:city;srt:pra;amin_photocount:1;a_cityName:Ridgewood;\"></script>",
+  },
 };
 
 /**

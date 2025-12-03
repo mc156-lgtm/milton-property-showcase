@@ -1,0 +1,101 @@
+{
+  "query": "\nSELECT \n  id,\n  address,\n  unit,\n  neighborhood,\n  zipCode\nFROM properties \nWHERE neighborhood IN ('Madison', 'New York')\nORDER BY neighborhood, address;\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user LPLKGFNyZjaeZBf.bca11f9691b7 --database XbrcSUjsTWJKP9DahW4HFF --execute \nSELECT \n  id,\n  address,\n  unit,\n  neighborhood,\n  zipCode\nFROM properties \nWHERE neighborhood IN ('Madison', 'New York')\nORDER BY neighborhood, address;\n",
+  "rows": [
+    {
+      "id": "150270",
+      "address": "10 Hanover Square #14A, New York, NY 10005",
+      "unit": "14A",
+      "neighborhood": "New York",
+      "zipCode": "NULL"
+    },
+    {
+      "id": "150257",
+      "address": "100 John Street #2205, New York, NY 10038",
+      "unit": "2205",
+      "neighborhood": "New York",
+      "zipCode": "NULL"
+    },
+    {
+      "id": "150755",
+      "address": "120 East 90th Street #12G, NEW YORK, NY 10128",
+      "unit": "12G",
+      "neighborhood": "New York",
+      "zipCode": "NULL"
+    },
+    {
+      "id": "150267",
+      "address": "200 Water Street #315, New York, NY 10038",
+      "unit": "315",
+      "neighborhood": "New York",
+      "zipCode": "NULL"
+    },
+    {
+      "id": "150305",
+      "address": "201 East 86th Street #32-A, NEW YORK, NY 10028",
+      "unit": "32-A",
+      "neighborhood": "New York",
+      "zipCode": "NULL"
+    },
+    {
+      "id": "150575",
+      "address": "237 West 18th Street #1FW, NEW YORK, NY 10011",
+      "unit": "1FW",
+      "neighborhood": "New York",
+      "zipCode": "NULL"
+    },
+    {
+      "id": "150357",
+      "address": "493 Ninth Avenue #3C, NEW YORK, NY 10018",
+      "unit": "3C",
+      "neighborhood": "New York",
+      "zipCode": "NULL"
+    },
+    {
+      "id": "150473",
+      "address": "493 Ninth Avenue #4A, NEW YORK, NY 10018",
+      "unit": "4A",
+      "neighborhood": "New York",
+      "zipCode": "NULL"
+    },
+    {
+      "id": "150356",
+      "address": "493 Ninth Avenue #4D, NEW YORK, NY 10018",
+      "unit": "4D",
+      "neighborhood": "New York",
+      "zipCode": "NULL"
+    },
+    {
+      "id": "150266",
+      "address": "67 Wall Street #19J, New York, NY 10005",
+      "unit": "19J",
+      "neighborhood": "New York",
+      "zipCode": "NULL"
+    },
+    {
+      "id": "150268",
+      "address": "70 Pine Street #2603, NEW YORK, NY 10005",
+      "unit": "2603",
+      "neighborhood": "New York",
+      "zipCode": "NULL"
+    },
+    {
+      "id": "150261",
+      "address": "78  East 119th Street #3S, New York, NY 10035",
+      "unit": "3S",
+      "neighborhood": "New York",
+      "zipCode": "NULL"
+    },
+    {
+      "id": "150269",
+      "address": "90 West Street #19H, New York, NY 10006",
+      "unit": "19H",
+      "neighborhood": "New York",
+      "zipCode": "NULL"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\taddress\tunit\tneighborhood\tzipCode\n150270\t10 Hanover Square #14A, New York, NY 10005\t14A\tNew York\tNULL\n150257\t100 John Street #2205, New York, NY 10038\t2205\tNew York\tNULL\n150755\t120 East 90th Street #12G, NEW YORK, NY 10128\t12G\tNew York\tNULL\n150267\t200 Water Street #315, New York, NY 10038\t315\tNew York\tNULL\n150305\t201 East 86th Street #32-A, NEW YORK, NY 10028\t32-A\tNew York\tNULL\n150575\t237 West 18th Street #1FW, NEW YORK, NY 10011\t1FW\tNew York\tNULL\n150357\t493 Ninth Avenue #3C, NEW YORK, NY 10018\t3C\tNew York\tNULL\n150473\t493 Ninth Avenue #4A, NEW YORK, NY 10018\t4A\tNew York\tNULL\n150356\t493 Ninth Avenue #4D, NEW YORK, NY 10018\t4D\tNew York\tNULL\n150266\t67 Wall Street #19J, New York, NY 10005\t19J\tNew York\tNULL\n150268\t70 Pine Street #2603, NEW YORK, NY 10005\t2603\tNew York\tNULL\n150261\t78  East 119th Street #3S, New York, NY 10035\t3S\tNew York\tNULL\n150269\t90 West Street #19H, New York, NY 10006\t19H\tNew York\tNULL\n",
+  "stderr": "",
+  "execution_time_ms": 55
+}
