@@ -885,3 +885,4 @@
 - [ ] Test connection
 - [ ] Test property preview/import
 - [ ] Save checkpoint with fix
+- [x] Fix React key prop warning in AdminIDX property list rendering

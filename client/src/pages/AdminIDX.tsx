@@ -274,14 +274,14 @@ export default function AdminIDX() {
                       </tr>
                     </thead>
                     <tbody>
-                      {fetchProperties.data.properties.map((property: any) => {
+                      {fetchProperties.data.properties.map((property: any, index: number) => {
                         const propertyId = property.idxID || property.listingID || property.mlsNum;
                         const isSelected = selectedProperties.has(propertyId);
                         const isDuplicate = property.isDuplicate;
 
                         return (
                           <tr
-                            key={propertyId}
+                            key={propertyId || `property-${index}`}
                             className={`border-t hover:bg-muted/50 ${isDuplicate ? 'bg-yellow-50' : ''}`}
                           >
                             <td className="p-3">
