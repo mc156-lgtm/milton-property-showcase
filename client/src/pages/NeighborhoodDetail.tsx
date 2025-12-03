@@ -140,8 +140,10 @@ export default function NeighborhoodDetail() {
   const availableProperties = properties?.filter(p => p.status === 'available') || [];
   const rentedProperties = (properties?.filter(p => p.status === 'rented') || [])
     .sort((a, b) => {
-      // Sort by updatedAt descending (most recently updated first)
-      return new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime();
+      // Sort by closedDate descending (most recent first), fallback to updatedAt
+      const aDate = a.closedDate ? new Date(a.closedDate) : new Date(a.updatedAt);
+      const bDate = b.closedDate ? new Date(b.closedDate) : new Date(b.updatedAt);
+      return bDate.getTime() - aDate.getTime();
     });
 
   return (

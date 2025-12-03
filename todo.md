@@ -895,3 +895,4 @@
 - [x] Add all missing neighborhoods to mlsScripts.ts with correct REBNY/OneKey parameters
 - [x] Delete placeholder property at 61 Lenox Avenue 4C with $0 price
 - [x] Sort recently closed deals by updated date on neighborhood pages
+- [x] Add closedDate field to properties schema for tracking rental closing dates

@@ -61,6 +61,7 @@ export const properties = mysqlTable("properties", {
   roomCount: varchar("roomCount", { length: 50 }),
   daysOnMarket: int("daysOnMarket"),
   yearBuilt: int("yearBuilt"),
+  closedDate: timestamp("closedDate"),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
