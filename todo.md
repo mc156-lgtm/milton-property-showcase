@@ -847,3 +847,13 @@
 - [x] Fix to return null instead of undefined when not found
 - [x] Test neighborhood pages load correctly (displays "Not Found" gracefully)
 - [x] Save checkpoint with fix
+
+## Phase 76: Audit and Consolidate Neighborhood Names
+- [x] Extract all unique neighborhood names from properties table (48 unique)
+- [x] Count properties per neighborhood (818 properties with neighborhoods)
+- [x] Identify duplicate variations (Found: South Harlem + Harlem)
+- [x] Create consolidation mapping (South Harlem → Harlem)
+- [x] Create update script to standardize all neighborhood names
+- [x] Execute consolidation update (7 properties updated)
+- [x] Verify all properties have standardized neighborhood names (47 unique neighborhoods)
+- [x] Save checkpoint with consolidated data
