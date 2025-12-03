@@ -841,3 +841,9 @@
 - [ ] Fix import script to include all fields and relationships (if needed)
 - [ ] Update properties with complete data (pending description source)
 - [x] Save checkpoint
+
+## Phase 75: Fix Neighborhood Query Error
+- [x] Identify issue in neighborhoods.getBySlug router (returned undefined instead of null)
+- [x] Fix to return null instead of undefined when not found
+- [x] Test neighborhood pages load correctly (displays "Not Found" gracefully)
+- [x] Save checkpoint with fix

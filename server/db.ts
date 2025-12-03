@@ -250,10 +250,10 @@ export async function getAllNeighborhoods() {
 
 export async function getNeighborhoodBySlug(slug: string) {
   const db = await getDb();
-  if (!db) return undefined;
+  if (!db) return null;
 
   const result = await db.select().from(neighborhoods).where(eq(neighborhoods.slug, slug)).limit(1);
-  return result.length > 0 ? result[0] : undefined;
+  return result.length > 0 ? result[0] : null;
 }
 
 export async function getPropertiesByNeighborhood(neighborhoodName: string) {
