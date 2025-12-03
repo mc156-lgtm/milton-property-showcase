@@ -281,6 +281,16 @@ export async function checkDuplicates(idxProperties: any[]): Promise<any[]> {
   const propertiesWithStatus = [];
   
   for (const prop of idxProperties) {
+    // Skip if property doesn't have an address
+    if (!prop || !prop.address) {
+      propertiesWithStatus.push({
+        ...prop,
+        isDuplicate: false,
+        existingId: null
+      });
+      continue;
+    }
+    
     // Check if property already exists by address or MLS number
     const existing = await db.select().from(properties)
       .where(eq(properties.address, prop.address))
@@ -327,7 +337,8 @@ export async function importSelectedProperties(
     // Fetch all properties first
     let response;
     if (type === 'all') {
-      response = await client.getAllProperties();
+      // Use search with no filters to get all active listings
+      response = await client.searchProperties({});
     } else if (type === 'featured') {
       response = await client.getFeaturedProperties();
     } else {

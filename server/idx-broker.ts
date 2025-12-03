@@ -76,12 +76,18 @@ export class IDXBrokerClient {
     try {
       const response = await fetch(url, options);
       
+      const responseText = await response.text();
+      
       if (!response.ok) {
-        const errorText = await response.text();
-        throw new Error(`IDX Broker API Error (${response.status}): ${errorText}`);
+        throw new Error(`IDX Broker API Error (${response.status}): ${responseText}`);
       }
 
-      return await response.json();
+      // IDX Broker returns JSON with text/html content-type, so we parse manually
+      try {
+        return JSON.parse(responseText);
+      } catch (parseError) {
+        throw new Error(`Failed to parse IDX Broker response: ${responseText.substring(0, 200)}`);
+      }
     } catch (error) {
       console.error('IDX Broker API request failed:', error);
       throw error;
@@ -143,13 +149,6 @@ export class IDXBrokerClient {
    */
   async getSupplementalData(listingID: string) {
     return this.request<any>(`clients/supplemental/${listingID}`);
-  }
-
-  /**
-   * Get all properties (active listings)
-   */
-  async getAllProperties() {
-    return this.request<any>('clients/properties');
   }
 
   /**

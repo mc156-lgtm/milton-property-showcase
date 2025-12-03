@@ -84,7 +84,8 @@ export const appRouter = router({
         try {
           let response;
           if (input.type === 'all') {
-            response = await client.getAllProperties();
+            // Use search with no filters to get all active listings
+            response = await client.searchProperties({});
           } else if (input.type === 'featured') {
             response = await client.getFeaturedProperties();
           } else {

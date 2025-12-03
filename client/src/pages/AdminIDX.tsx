@@ -11,7 +11,7 @@ import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 export default function AdminIDX() {
-  const [propertyType, setPropertyType] = useState<'all' | 'featured' | 'sold_pending'>('all');
+  const [propertyType, setPropertyType] = useState<'all' | 'featured' | 'sold_pending'>('featured');
   const [selectedProperties, setSelectedProperties] = useState<Set<string>>(new Set());
   const [showPreview, setShowPreview] = useState(false);
 
@@ -173,12 +173,7 @@ export default function AdminIDX() {
               setPropertyType(value);
               setShowPreview(false);
             }}>
-              <div className="flex items-center space-x-2">
-                <RadioGroupItem value="all" id="all" />
-                <Label htmlFor="all" className="font-normal cursor-pointer">
-                  All My Properties (Active Listings)
-                </Label>
-              </div>
+
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="featured" id="featured" />
                 <Label htmlFor="featured" className="font-normal cursor-pointer">
@@ -192,6 +187,14 @@ export default function AdminIDX() {
                 </Label>
               </div>
             </RadioGroup>
+            
+            <Alert>
+              <AlertTriangle className="h-4 w-4" />
+              <AlertDescription>
+                <strong>Note:</strong> IDX Broker API only provides access to Featured Properties and Sold/Pending Properties. 
+                There is no endpoint to fetch "all active listings". To import more properties, mark them as Featured in your IDX Broker account first.
+              </AlertDescription>
+            </Alert>
           </div>
 
           {/* Fetch Button */}

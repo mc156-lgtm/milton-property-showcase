@@ -30,6 +30,7 @@
 ## Known Issues
 - [ ] Manus search API returns 404 - need alternative search solution (SerpAPI, Bing)
 - [ ] Need to add "Save as Property" button to AI Chat for creating database entries
+- [x] IDX Broker API: clients/properties endpoint returns 400 - endpoint doesn't exist, need to use clients/featured or clients/soldpending instead
 
 ## Phase 1: Database Schema & Setup
 - [x] Create properties table with all fields
@@ -865,3 +866,22 @@
 - [x] Add null checks for carousel item access
 - [x] Test property page loads correctly (no errors)
 - [x] Save checkpoint with fix
+
+## Phase 78: Clean Up Duplicate and Incomplete Properties (Current)
+- [ ] Find all properties with missing images (empty images array)
+- [ ] Find all properties with missing data (no description, $0 price, etc.)
+- [ ] Identify duplicate properties by exact address match
+- [ ] Create cleanup script prioritizing older listings (original 298)
+- [ ] Remove newer duplicates from recent import
+- [ ] Remove properties with no images and no data
+- [ ] Verify cleanup results
+- [ ] Save checkpoint with cleaned data
+
+## Phase 79: Fix IDX Broker API 400 Error (Current)
+- [ ] Check IDX Broker API client configuration
+- [ ] Verify API key is valid
+- [ ] Check API request format and headers
+- [ ] Fix API client to match IDX Broker API requirements
+- [ ] Test connection
+- [ ] Test property preview/import
+- [ ] Save checkpoint with fix
