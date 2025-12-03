@@ -249,20 +249,26 @@ export default function PropertyDetail() {
             </button>
 
             {/* Current item */}
-            {carouselItems[carouselIndex]?.type === "image" ? (
-              <img
-                src={carouselItems[carouselIndex].url}
-                alt={`${property.address} - Image ${carouselIndex + 1}`}
-                className="max-w-full max-h-full object-contain"
-              />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center p-8">
-                <iframe
-                  src={getYouTubeEmbedUrl(carouselItems[carouselIndex].url)}
-                  className="w-full max-w-5xl aspect-video"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
+            {carouselItems[carouselIndex] ? (
+              carouselItems[carouselIndex].type === "image" ? (
+                <img
+                  src={carouselItems[carouselIndex].url}
+                  alt={`${property.address} - Image ${carouselIndex + 1}`}
+                  className="max-w-full max-h-full object-contain"
                 />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center p-8">
+                  <iframe
+                    src={getYouTubeEmbedUrl(carouselItems[carouselIndex].url)}
+                    className="w-full max-w-5xl aspect-video"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                </div>
+              )
+            ) : (
+              <div className="w-full h-full flex items-center justify-center">
+                <p className="text-white text-lg">No media available</p>
               </div>
             )}
 
