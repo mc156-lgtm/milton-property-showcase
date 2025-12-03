@@ -897,3 +897,7 @@
 - [x] Sort recently closed deals by updated date on neighborhood pages
 - [x] Add closedDate field to properties schema for tracking rental closing dates
 - [x] Bulk update existing rented properties to set closedDate from updatedAt
+- [ ] Fix missing featured listings section on homepage
+- [x] Fix missing featured listings section on homepage
+- [x] Add tRPC query to fetch featured properties
+- [x] Display featured property cards with images, prices, and details

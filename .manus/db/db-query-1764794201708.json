@@ -1,0 +1,31 @@
+{
+  "query": "\nSELECT id, address, unit, featured, status \nFROM properties \nWHERE featured = 1 \nLIMIT 10;\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user LPLKGFNyZjaeZBf.bca11f9691b7 --database XbrcSUjsTWJKP9DahW4HFF --execute \nSELECT id, address, unit, featured, status \nFROM properties \nWHERE featured = 1 \nLIMIT 10;\n",
+  "rows": [
+    {
+      "id": "120002",
+      "address": "15 Fort Washington Avenue 3A, New York City, New York",
+      "unit": "",
+      "featured": "1",
+      "status": "active"
+    },
+    {
+      "id": "120004",
+      "address": "34-20 83rd Street 2D, New York, New York",
+      "unit": "",
+      "featured": "1",
+      "status": "active"
+    },
+    {
+      "id": "120005",
+      "address": "715 W 180th Street 24, New York City, New York",
+      "unit": "",
+      "featured": "1",
+      "status": "active"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\taddress\tunit\tfeatured\tstatus\n120002\t15 Fort Washington Avenue 3A, New York City, New York\t\t1\tactive\n120004\t34-20 83rd Street 2D, New York, New York\t\t1\tactive\n120005\t715 W 180th Street 24, New York City, New York\t\t1\tactive\n",
+  "stderr": "",
+  "execution_time_ms": 184
+}

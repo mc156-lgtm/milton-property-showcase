@@ -1,13 +1,17 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Building2, Home as HomeIcon, Search, TrendingUp, MapPin, Phone, Mail, ChevronRight } from "lucide-react";
+import { Building2, Home as HomeIcon, Search, TrendingUp, MapPin, Phone, Mail, ChevronRight, Bed, Bath, Maximize } from "lucide-react";
 import { APP_TITLE } from "@/const";
 import { useState, useEffect } from "react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { trpc } from "@/lib/trpc";
 
 export default function Home() {
   const [scrollY, setScrollY] = useState(0);
+  
+  // Fetch featured properties
+  const { data: featuredProperties, isLoading: loadingProperties } = trpc.properties.getFeatured.useQuery();
 
   // Scroll animations for each section
   const meetSection = useScrollAnimation({ threshold: 0.2 });
@@ -145,6 +149,80 @@ export default function Home() {
                 </Link>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Properties Section */}
+      <section className="py-24 bg-white">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-serif mb-4">Featured Properties</h2>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">Explore our handpicked selection of exceptional properties</p>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {loadingProperties ? (
+              <p className="col-span-3 text-center text-gray-500">Loading featured properties...</p>
+            ) : featuredProperties && featuredProperties.length > 0 ? (
+              featuredProperties.slice(0, 3).map((property) => (
+                <Link key={property.id} href={`/properties/${property.slug}`}>
+                  <Card className="overflow-hidden hover:shadow-xl transition-shadow duration-300 cursor-pointer">
+                    <div className="relative h-64">
+                      <img
+                        src={property.images?.[0] || '/placeholder-property.jpg'}
+                        alt={property.address}
+                        className="w-full h-full object-cover"
+                      />
+                      {property.status === 'available' && (
+                        <div className="absolute top-4 right-4 bg-green-600 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                          Available
+                        </div>
+                      )}
+                    </div>
+                    <div className="p-6">
+                      <h3 className="text-xl font-semibold mb-2">{property.address}</h3>
+                      <p className="text-gray-600 mb-4">{property.neighborhood}</p>
+                      <div className="flex items-center justify-between mb-4">
+                        <span className="text-2xl font-bold text-red-600">
+                          ${property.price?.toLocaleString()}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-4 text-gray-600">
+                        {property.bedrooms && (
+                          <div className="flex items-center gap-1">
+                            <Bed className="h-4 w-4" />
+                            <span>{property.bedrooms}</span>
+                          </div>
+                        )}
+                        {property.bathrooms && (
+                          <div className="flex items-center gap-1">
+                            <Bath className="h-4 w-4" />
+                            <span>{property.bathrooms}</span>
+                          </div>
+                        )}
+                        {property.squareFeet && (
+                          <div className="flex items-center gap-1">
+                            <Maximize className="h-4 w-4" />
+                            <span>{property.squareFeet} sq ft</span>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </Card>
+                </Link>
+              ))
+            ) : (
+              <p className="col-span-3 text-center text-gray-500">No featured properties available at this time.</p>
+            )}
+          </div>
+
+          <div className="text-center mt-12">
+            <Link href="/properties">
+              <Button variant="outline" size="lg" className="border-2 border-black hover:bg-black hover:text-white transition-all duration-300">
+                VIEW ALL PROPERTIES
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
