@@ -1,0 +1,90 @@
+{
+  "query": "\nSELECT id, address, unit, status, closedDate, updatedAt \nFROM properties \nWHERE status = 'rented' \nLIMIT 10;\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user LPLKGFNyZjaeZBf.bca11f9691b7 --database XbrcSUjsTWJKP9DahW4HFF --execute \nSELECT id, address, unit, status, closedDate, updatedAt \nFROM properties \nWHERE status = 'rented' \nLIMIT 10;\n",
+  "rows": [
+    {
+      "id": "1",
+      "address": "101 Wadsworth Avenue #20D",
+      "unit": "20D",
+      "status": "rented",
+      "closedDate": "2025-11-13 02:53:02",
+      "updatedAt": "2025-12-03 20:08:56"
+    },
+    {
+      "id": "2",
+      "address": "101 Wadsworth Avenue #30E",
+      "unit": "30E",
+      "status": "rented",
+      "closedDate": "2025-11-13 02:53:02",
+      "updatedAt": "2025-12-03 20:08:56"
+    },
+    {
+      "id": "3",
+      "address": "101 Wadsworth Avenue #3E",
+      "unit": "3E",
+      "status": "rented",
+      "closedDate": "2025-11-13 02:53:02",
+      "updatedAt": "2025-12-03 20:08:56"
+    },
+    {
+      "id": "4",
+      "address": "109 Gold Street #2B",
+      "unit": "2B",
+      "status": "rented",
+      "closedDate": "2025-11-13 02:53:02",
+      "updatedAt": "2025-12-03 20:08:56"
+    },
+    {
+      "id": "5",
+      "address": "109 Gold Street #2C",
+      "unit": "2C",
+      "status": "rented",
+      "closedDate": "2025-11-13 02:53:02",
+      "updatedAt": "2025-12-03 20:08:56"
+    },
+    {
+      "id": "6",
+      "address": "109 Gold Street #2D",
+      "unit": "2D",
+      "status": "rented",
+      "closedDate": "2025-11-13 02:53:02",
+      "updatedAt": "2025-12-03 20:08:56"
+    },
+    {
+      "id": "7",
+      "address": "109 Gold Street #2E",
+      "unit": "2E",
+      "status": "rented",
+      "closedDate": "2025-11-13 02:53:02",
+      "updatedAt": "2025-12-03 20:08:56"
+    },
+    {
+      "id": "8",
+      "address": "109 Gold Street #3A",
+      "unit": "3A",
+      "status": "rented",
+      "closedDate": "2025-11-13 02:53:02",
+      "updatedAt": "2025-12-03 20:08:56"
+    },
+    {
+      "id": "9",
+      "address": "109 Gold Street #3B",
+      "unit": "3B",
+      "status": "rented",
+      "closedDate": "2025-11-13 02:53:02",
+      "updatedAt": "2025-12-03 20:08:56"
+    },
+    {
+      "id": "10",
+      "address": "109 Gold Street #3C",
+      "unit": "3C",
+      "status": "rented",
+      "closedDate": "2025-11-13 02:53:02",
+      "updatedAt": "2025-12-03 20:08:56"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\taddress\tunit\tstatus\tclosedDate\tupdatedAt\n1\t101 Wadsworth Avenue #20D\t20D\trented\t2025-11-13 02:53:02\t2025-12-03 20:08:56\n2\t101 Wadsworth Avenue #30E\t30E\trented\t2025-11-13 02:53:02\t2025-12-03 20:08:56\n3\t101 Wadsworth Avenue #3E\t3E\trented\t2025-11-13 02:53:02\t2025-12-03 20:08:56\n4\t109 Gold Street #2B\t2B\trented\t2025-11-13 02:53:02\t2025-12-03 20:08:56\n5\t109 Gold Street #2C\t2C\trented\t2025-11-13 02:53:02\t2025-12-03 20:08:56\n6\t109 Gold Street #2D\t2D\trented\t2025-11-13 02:53:02\t2025-12-03 20:08:56\n7\t109 Gold Street #2E\t2E\trented\t2025-11-13 02:53:02\t2025-12-03 20:08:56\n8\t109 Gold Street #3A\t3A\trented\t2025-11-13 02:53:02\t2025-12-03 20:08:56\n9\t109 Gold Street #3B\t3B\trented\t2025-11-13 02:53:02\t2025-12-03 20:08:56\n10\t109 Gold Street #3C\t3C\trented\t2025-11-13 02:53:02\t2025-12-03 20:08:56\n",
+  "stderr": "",
+  "execution_time_ms": 150
+}
