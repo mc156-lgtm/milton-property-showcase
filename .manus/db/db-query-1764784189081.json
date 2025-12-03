@@ -1,0 +1,42 @@
+{
+  "query": "\n-- Find Elizabeth Street properties\nSELECT id, address, unit, price, status, images FROM properties WHERE address LIKE '%Elizabeth%' ORDER BY id;\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user LPLKGFNyZjaeZBf.bca11f9691b7 --database XbrcSUjsTWJKP9DahW4HFF --execute \n-- Find Elizabeth Street properties\nSELECT id, address, unit, price, status, images FROM properties WHERE address LIKE '%Elizabeth%' ORDER BY id;\n",
+  "rows": [
+    {
+      "id": "221",
+      "address": "58 Elizabeth Street #21",
+      "unit": "21",
+      "price": "2500",
+      "status": "rented",
+      "images": "[]"
+    },
+    {
+      "id": "120008",
+      "address": "58 Elizabeth Street 21, New York, New York",
+      "unit": "",
+      "price": "2767",
+      "status": "rented",
+      "images": "[\"https://s3.amazonaws.com/mlsphotos.idxbroker.com/photos/2083/3802dc27a2415f75313181efb6998673/c056\",\"https://s3.amazonaws.com/mlsphotos.idxbroker.com/photos/e8a2/2a8eb42e0b89b51930db245803cbcd7f/c056\",\"https://s3.amazonaws.com/mlsphotos.idxbroker.com/photos/2d7a/a7d29221c020bd6b1f1f8a9aba811598/c056\",\"https://s3.amazonaws.com/mlsphotos.idxbroker.com/photos/6cea/aec6c393179505634b7816ce405a85cd/c056\",\"https://s3.amazonaws.com/mlsphotos.idxbroker.com/photos/8dac/cad8def7fce1a92a4a67794985f285aa/c056\"]"
+    },
+    {
+      "id": "120011",
+      "address": "58 Elizabeth Street 21, New York City, New York",
+      "unit": "",
+      "price": "2767",
+      "status": "rented",
+      "images": "[\"https://api-trestle.corelogic.com/trestle/Media/RLS/Property/PHOTO-Jpeg/1110067125/1/MzczLzE5MTEvMjA/MjAvMTAyODUvMTc0NTUyMTY3Ng/e1rrEWucvalizUers9FIo58yH-_p7pcp-wdRBBa0Z7c\"]"
+    },
+    {
+      "id": "150759",
+      "address": "58 Elizabeth Street #21, NEW YORK, NY 10013",
+      "unit": "21",
+      "price": "0",
+      "status": "rented",
+      "images": "[\"/images/properties/58_Elizabeth_Street_21_NEW_YORK_NY_10013_0.jpg\"]"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\taddress\tunit\tprice\tstatus\timages\n221\t58 Elizabeth Street #21\t21\t2500\trented\t[]\n120008\t58 Elizabeth Street 21, New York, New York\t\t2767\trented\t[\"https://s3.amazonaws.com/mlsphotos.idxbroker.com/photos/2083/3802dc27a2415f75313181efb6998673/c056\",\"https://s3.amazonaws.com/mlsphotos.idxbroker.com/photos/e8a2/2a8eb42e0b89b51930db245803cbcd7f/c056\",\"https://s3.amazonaws.com/mlsphotos.idxbroker.com/photos/2d7a/a7d29221c020bd6b1f1f8a9aba811598/c056\",\"https://s3.amazonaws.com/mlsphotos.idxbroker.com/photos/6cea/aec6c393179505634b7816ce405a85cd/c056\",\"https://s3.amazonaws.com/mlsphotos.idxbroker.com/photos/8dac/cad8def7fce1a92a4a67794985f285aa/c056\"]\n120011\t58 Elizabeth Street 21, New York City, New York\t\t2767\trented\t[\"https://api-trestle.corelogic.com/trestle/Media/RLS/Property/PHOTO-Jpeg/1110067125/1/MzczLzE5MTEvMjA/MjAvMTAyODUvMTc0NTUyMTY3Ng/e1rrEWucvalizUers9FIo58yH-_p7pcp-wdRBBa0Z7c\"]\n150759\t58 Elizabeth Street #21, NEW YORK, NY 10013\t21\t0\trented\t[\"/images/properties/58_Elizabeth_Street_21_NEW_YORK_NY_10013_0.jpg\"]\n",
+  "stderr": "",
+  "execution_time_ms": 50
+}

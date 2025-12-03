@@ -1,0 +1,31 @@
+{
+  "query": "\n-- Delete properties with \"sample\" or \"Sample\" in images field\nDELETE FROM properties WHERE address LIKE '%Elizabeth%' AND (images LIKE '%sample%' OR images LIKE '%Sample%' OR price = 0 OR price IS NULL);\n\n-- Verify remaining Elizabeth Street properties\nSELECT id, address, unit, price, status FROM properties WHERE address LIKE '%Elizabeth%';\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user LPLKGFNyZjaeZBf.bca11f9691b7 --database XbrcSUjsTWJKP9DahW4HFF --execute \n-- Delete properties with \"sample\" or \"Sample\" in images field\nDELETE FROM properties WHERE address LIKE '%Elizabeth%' AND (images LIKE '%sample%' OR images LIKE '%Sample%' OR price = 0 OR price IS NULL);\n\n-- Verify remaining Elizabeth Street properties\nSELECT id, address, unit, price, status FROM properties WHERE address LIKE '%Elizabeth%';\n",
+  "rows": [
+    {
+      "id": "221",
+      "address": "58 Elizabeth Street #21",
+      "unit": "21",
+      "price": "2500",
+      "status": "rented"
+    },
+    {
+      "id": "120008",
+      "address": "58 Elizabeth Street 21, New York, New York",
+      "unit": "",
+      "price": "2767",
+      "status": "rented"
+    },
+    {
+      "id": "120011",
+      "address": "58 Elizabeth Street 21, New York City, New York",
+      "unit": "",
+      "price": "2767",
+      "status": "rented"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\taddress\tunit\tprice\tstatus\n221\t58 Elizabeth Street #21\t21\t2500\trented\n120008\t58 Elizabeth Street 21, New York, New York\t\t2767\trented\n120011\t58 Elizabeth Street 21, New York City, New York\t\t2767\trented\n",
+  "stderr": "",
+  "execution_time_ms": 74
+}

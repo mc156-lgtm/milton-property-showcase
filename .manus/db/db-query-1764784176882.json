@@ -1,0 +1,24 @@
+{
+  "query": "\n-- Find the property first\nSELECT id, address, unit, price, status FROM properties WHERE address LIKE '%61 Lenox%' OR address LIKE '%61 LENOX%';\n\n-- Delete it\nDELETE FROM properties WHERE address LIKE '%61 Lenox%' OR address LIKE '%61 LENOX%';\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user LPLKGFNyZjaeZBf.bca11f9691b7 --database XbrcSUjsTWJKP9DahW4HFF --execute \n-- Find the property first\nSELECT id, address, unit, price, status FROM properties WHERE address LIKE '%61 Lenox%' OR address LIKE '%61 LENOX%';\n\n-- Delete it\nDELETE FROM properties WHERE address LIKE '%61 Lenox%' OR address LIKE '%61 LENOX%';\n",
+  "rows": [
+    {
+      "id": "120010",
+      "address": "61 Lenox Avenue 4C, New York City, New York",
+      "unit": "",
+      "price": "3000",
+      "status": "rented"
+    },
+    {
+      "id": "150761",
+      "address": "61 Lenox Avenue #4C, New York, NY 10026",
+      "unit": "4C",
+      "price": "0",
+      "status": "rented"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\taddress\tunit\tprice\tstatus\n120010\t61 Lenox Avenue 4C, New York City, New York\t\t3000\trented\n150761\t61 Lenox Avenue #4C, New York, NY 10026\t4C\t0\trented\n",
+  "stderr": "",
+  "execution_time_ms": 108
+}

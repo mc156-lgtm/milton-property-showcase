@@ -138,7 +138,11 @@ export default function NeighborhoodDetail() {
   }
 
   const availableProperties = properties?.filter(p => p.status === 'available') || [];
-  const rentedProperties = properties?.filter(p => p.status === 'rented') || [];
+  const rentedProperties = (properties?.filter(p => p.status === 'rented') || [])
+    .sort((a, b) => {
+      // Sort by updatedAt descending (most recently updated first)
+      return new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime();
+    });
 
   return (
     <div className="min-h-screen">

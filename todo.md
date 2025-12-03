@@ -893,3 +893,5 @@
 - [x] Investigate Madison and New York neighborhoods - verify if valid MLS subdivisions
 - [x] Use ZIP code mapping to find MLS subdivisions for 17 missing neighborhoods
 - [x] Add all missing neighborhoods to mlsScripts.ts with correct REBNY/OneKey parameters
+- [x] Delete placeholder property at 61 Lenox Avenue 4C with $0 price
+- [x] Sort recently closed deals by updated date on neighborhood pages

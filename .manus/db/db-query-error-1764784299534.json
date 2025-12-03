@@ -1,0 +1,8 @@
+{
+  "query": "\nSELECT address, unit, price, closedDate \nFROM properties \nWHERE neighborhood = 'Hudson Heights' AND status = 'rented'\nORDER BY closedDate DESC;\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user LPLKGFNyZjaeZBf.bca11f9691b7 --database XbrcSUjsTWJKP9DahW4HFF --execute \nSELECT address, unit, price, closedDate \nFROM properties \nWHERE neighborhood = 'Hudson Heights' AND status = 'rented'\nORDER BY closedDate DESC;\n",
+  "returncode": 1,
+  "logs": [
+    "ERROR 1054 (42S22) at line 2: Unknown column 'closeddate' in 'field list'"
+  ]
+}
