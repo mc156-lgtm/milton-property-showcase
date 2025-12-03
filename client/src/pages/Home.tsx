@@ -174,11 +174,14 @@ export default function Home() {
                         alt={property.address}
                         className="w-full h-full object-cover"
                       />
-                      {property.status === 'available' && (
-                        <div className="absolute top-4 right-4 bg-green-600 text-white px-3 py-1 rounded-full text-sm font-semibold">
-                          Available
-                        </div>
-                      )}
+                      {/* Property Type Label */}
+                      <div className="absolute top-4 left-4 bg-white/95 text-gray-900 px-3 py-1 rounded text-sm font-semibold shadow-md">
+                        {property.propertyType === 'apartment' && property.listingType === 'rental' && 'Apartment for Rent'}
+                        {property.propertyType === 'condo' && property.listingType === 'sale' && 'Condo for Sale'}
+                        {property.propertyType === 'co-op' && property.listingType === 'sale' && 'Co-op for Sale'}
+                        {!property.propertyType && property.listingType === 'rental' && 'For Rent'}
+                        {!property.propertyType && property.listingType === 'sale' && 'For Sale'}
+                      </div>
                     </div>
                     <div className="p-6">
                       <h3 className="text-xl font-semibold mb-2">{property.address}</h3>

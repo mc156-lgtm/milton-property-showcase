@@ -1,0 +1,9 @@
+{
+  "query": "\nUPDATE properties \nSET propertyType = 'apartment', listingType = 'rental' \nWHERE id = 120005;\n\nUPDATE properties \nSET propertyType = 'condo', listingType = 'sale' \nWHERE id = 120003;\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user LPLKGFNyZjaeZBf.bca11f9691b7 --database XbrcSUjsTWJKP9DahW4HFF --execute \nUPDATE properties \nSET propertyType = 'apartment', listingType = 'rental' \nWHERE id = 120005;\n\nUPDATE properties \nSET propertyType = 'condo', listingType = 'sale' \nWHERE id = 120003;\n",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 67
+}

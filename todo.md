@@ -901,3 +901,6 @@
 - [x] Fix missing featured listings section on homepage
 - [x] Add tRPC query to fetch featured properties
 - [x] Display featured property cards with images, prices, and details
+- [x] Add property type labels to featured listings (Apartment for Rent, Condo for Sale, Co-op for Sale)
+- [x] Verify featured property images display correctly on homepage
+- [ ] Test IDX widget import workflow from admin page
