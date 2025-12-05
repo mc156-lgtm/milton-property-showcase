@@ -926,3 +926,9 @@
 ## Remove View All Listings Button (Current Task)
 - [x] Remove "View All Listings" button from homepage
 - [ ] Save checkpoint
+
+## Update Listings Menu (Current Task)
+- [x] Change Listings menu to dropdown with 3 featured properties
+- [x] Each property links to its detail page
+- [x] Remove direct link to listings page
+- [ ] Save checkpoint

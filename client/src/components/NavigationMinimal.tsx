@@ -1,11 +1,17 @@
 import { Link } from "wouter";
 import { APP_LOGO, APP_TITLE, COMPLIANCE_URLS } from "@/const";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
 import { useState } from "react";
+import { trpc } from "@/lib/trpc";
 
-// Minimal Navigation - Only Home, Listings, About, Compliance
+// Minimal Navigation - Only Home, Listings (dropdown with 3 featured), About, Compliance
 export default function NavigationMinimal() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [listingsOpen, setListingsOpen] = useState(false);
+  
+  // Fetch featured properties for dropdown
+  const { data: properties } = trpc.properties.getFeatured.useQuery();
+  const featuredProperties = properties?.slice(0, 3) || [];
 
   return (
     <>
@@ -44,11 +50,45 @@ export default function NavigationMinimal() {
                 </span>
               </Link>
 
-              <Link href="/properties">
-                <span className="text-sm font-medium hover:text-red-600 cursor-pointer transition-colors uppercase tracking-wider">
-                  Listings
-                </span>
-              </Link>
+              {/* Listings Dropdown */}
+              <div className="relative">
+                <button
+                  className="flex items-center gap-1 text-sm font-medium hover:text-red-600 cursor-pointer transition-colors uppercase tracking-wider"
+                  onMouseEnter={() => setListingsOpen(true)}
+                  onMouseLeave={() => setListingsOpen(false)}
+                  onClick={() => setListingsOpen(!listingsOpen)}
+                >
+                  Listings <ChevronDown className="h-4 w-4" />
+                </button>
+                
+                {listingsOpen && featuredProperties.length > 0 && (
+                  <div
+                    className="absolute top-full left-0 mt-2 w-72 bg-white border border-gray-200 shadow-lg rounded-sm z-50"
+                    onMouseEnter={() => setListingsOpen(true)}
+                    onMouseLeave={() => setListingsOpen(false)}
+                  >
+                    {featuredProperties.map((property) => (
+                      <Link key={property.id} href={`/properties/${property.slug}`}>
+                        <div
+                          className="px-4 py-3 hover:bg-gray-50 cursor-pointer border-b border-gray-100 last:border-b-0"
+                          onClick={() => setListingsOpen(false)}
+                        >
+                          <div className="text-sm font-medium text-gray-900 mb-1">
+                            {property.address}
+                          </div>
+                          <div className="text-xs text-gray-500 mb-1">
+                            {property.neighborhood}
+                          </div>
+                          <div className="text-sm font-semibold text-red-600">
+                            ${property.price?.toLocaleString()}
+                            {property.listingType === 'Rental' && <span className="text-xs">/mo</span>}
+                          </div>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
 
               <Link href="/about">
                 <span className="text-sm font-medium hover:text-red-600 cursor-pointer transition-colors uppercase tracking-wider">
@@ -84,14 +124,31 @@ export default function NavigationMinimal() {
                   </span>
                 </Link>
 
-                <Link href="/properties">
-                  <span 
-                    className="block px-4 py-2 text-sm font-medium hover:bg-gray-100 cursor-pointer uppercase tracking-wider"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
+                {/* Mobile Listings Submenu */}
+                <div>
+                  <div className="px-4 py-2 text-sm font-medium text-gray-900 uppercase tracking-wider">
                     Listings
-                  </span>
-                </Link>
+                  </div>
+                  {featuredProperties.map((property) => (
+                    <Link key={property.id} href={`/properties/${property.slug}`}>
+                      <div
+                        className="pl-8 pr-4 py-2 hover:bg-gray-50 cursor-pointer"
+                        onClick={() => setMobileMenuOpen(false)}
+                      >
+                        <div className="text-sm text-gray-900 mb-1">
+                          {property.address}
+                        </div>
+                        <div className="text-xs text-gray-500 mb-1">
+                          {property.neighborhood}
+                        </div>
+                        <div className="text-sm font-semibold text-red-600">
+                          ${property.price?.toLocaleString()}
+                          {property.listingType === 'Rental' && <span className="text-xs">/mo</span>}
+                        </div>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
 
                 <Link href="/about">
                   <span 
