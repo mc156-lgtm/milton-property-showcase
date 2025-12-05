@@ -26,6 +26,7 @@ import AdminCanva from "./pages/AdminCanva";
 import AdminCanvaCreate from "./pages/AdminCanvaCreate";
 import AdminCompliance from "./pages/AdminCompliance";
 import AdminIDX from "./pages/AdminIDX";
+import AdminDashboard from "./pages/AdminDashboard";
 import MLSWidgetTest from "./pages/MLSWidgetTest";
 import Buy from "./pages/Buy";
 import Sell from "./pages/Sell";
@@ -39,11 +40,7 @@ import RentalRequirements from "./pages/RentalRequirements";
 import TransitGuide from "./pages/TransitGuide";
 import MortgageLenders from "./pages/MortgageLenders";
 import ClosedDeals from "./pages/ClosedDeals";
-import ADADisclosure from "./pages/ADADisclosure";
-import FeaturedListings from "./pages/FeaturedListings";
-import AdminFeaturedSettings from "./pages/AdminFeaturedSettings";
 import Navigation from "./components/Navigation";
-import NavigationMinimal from "./components/NavigationMinimal";
 import Footer from "./components/Footer";
 import { trackPageView } from "./lib/analytics";
 import { useEffect } from "react";
@@ -54,13 +51,11 @@ function Router() {
   // Track page views on route changes
   useEffect(() => {
     trackPageView(location);
-    // Scroll to top on route change
-    window.scrollTo(0, 0);
   }, [location]);
   
   return (
     <div className="flex flex-col min-h-screen">
-      <NavigationMinimal />
+      <Navigation />
       <main className="flex-1">
         <Switch>
           <Route path={"/"} component={Home} />
@@ -80,10 +75,10 @@ function Router() {
           <Route path={"/rental-requirements"} component={RentalRequirements} />
           <Route path={"/transit-guide"} component={TransitGuide} />
           <Route path={"/mortgage-lenders"} component={MortgageLenders} />
-          <Route path={"/ada-disclosure"} component={ADADisclosure} />
           <Route path={"/about"} component={About} />
           <Route path={"/contact"} component={Contact} />
-          <Route path={"/admin"} component={Admin} />
+          <Route path={"/admin"} component={AdminDashboard} />
+          <Route path={"/admin/old"} component={Admin} />
           <Route path={"/admin/properties"} component={AdminProperties} />
           <Route path={"/admin/ai-content"} component={AdminAIContent} />
           <Route path={"/neighborhoods"} component={Neighborhoods} />
@@ -98,8 +93,6 @@ function Router() {
           <Route path={"/mls-test"} component={MLSWidgetTest} />
           <Route path={"/admin/compliance"} component={AdminCompliance} />
           <Route path={"/admin/idx"} component={AdminIDX} />
-          <Route path={"/admin/featured-settings"} component={AdminFeaturedSettings} />
-          <Route path={"/featured-listings"} component={FeaturedListings} />
           <Route path={"/404"} component={NotFound} />
           <Route component={NotFound} />
         </Switch>

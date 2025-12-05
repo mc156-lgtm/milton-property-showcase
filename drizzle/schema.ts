@@ -62,13 +62,6 @@ export const properties = mysqlTable("properties", {
   daysOnMarket: int("daysOnMarket"),
   yearBuilt: int("yearBuilt"),
   closedDate: timestamp("closedDate"),
-  // Open house information (JSON array for multiple open houses)
-  openHouses: text("openHouses"), // JSON array: [{date: "12/6/2025", startTime: "1:00PM", endTime: "1:45PM"}]
-  // Financial details
-  maintenance: int("maintenance"), // Monthly maintenance (co-ops)
-  maintenanceFee: int("maintenanceFee"), // Alternative field for maintenance
-  commonCharges: int("commonCharges"), // Common charges (condos)
-  taxAnnualAmount: int("taxAnnualAmount"), // Annual property tax
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });

@@ -117,29 +117,8 @@
     {
       "idx": 16,
       "version": "5",
-      "when": 1764960714660,
-      "tag": "0016_secret_stature",
-      "breakpoints": true
-    },
-    {
-      "idx": 17,
-      "version": "5",
-      "when": 1764960761229,
-      "tag": "0017_safe_wild_pack",
-      "breakpoints": true
-    },
-    {
-      "idx": 18,
-      "version": "5",
-      "when": 1764961201180,
-      "tag": "0018_faulty_reaper",
-      "breakpoints": true
-    },
-    {
-      "idx": 19,
-      "version": "5",
-      "when": 1764969640958,
-      "tag": "0019_silly_vengeance",
+      "when": 1764971348717,
+      "tag": "0016_steep_mongoose",
       "breakpoints": true
     }
   ]

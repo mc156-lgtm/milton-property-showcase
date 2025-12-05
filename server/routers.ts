@@ -129,9 +129,8 @@ export const appRouter = router({
             }
           }
 
-          // Filter out null/undefined properties and check for duplicates
-          const validProperties = properties.filter(p => p != null);
-          const propertiesWithDuplicateStatus = await checkDuplicates(validProperties);
+          // Check for duplicates
+          const propertiesWithDuplicateStatus = await checkDuplicates(properties);
           
           return {
             success: true,
@@ -153,54 +152,6 @@ export const appRouter = router({
         const { importSelectedProperties } = await import("./idx-sync");
         const result = await importSelectedProperties(input.propertyIds, input.type);
         return result;
-      }),
-  }),
-
-  // Contact form router
-  contact: router({ submitPropertyInquiry: publicProcedure
-      .input(z.object({
-        name: z.string(),
-        email: z.string().email(),
-        phone: z.string().optional(),
-        message: z.string(),
-        propertyAddress: z.string(),
-        propertySlug: z.string(),
-      }))
-      .mutation(async ({ input }) => {        const apiKey = process.env.manus_fub_landing2;
-        if (!apiKey) {
-          throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Follow Up Boss API key not configured' });
-        }
-
-        try {
-          const response = await fetch('https://api.followupboss.com/v1/events', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Authorization': `Basic ${Buffer.from(apiKey + ':').toString('base64')}`,
-            },
-            body: JSON.stringify({
-              source: 'Milton Coste Property Website',
-              type: 'PropertyInquiry',
-              person: {
-                firstName: input.name.split(' ')[0] || input.name,
-                lastName: input.name.split(' ').slice(1).join(' ') || '',
-                emails: [{ value: input.email }],
-                phones: input.phone ? [{ value: input.phone }] : [],
-              },
-              message: `Property Inquiry: ${input.propertyAddress}\n\n${input.message}\n\nProperty Link: ${process.env.VITE_APP_ID ? `https://${process.env.VITE_APP_ID}.manus.space/property/${input.propertySlug}` : input.propertySlug}`,
-            }),
-          });
-
-          if (!response.ok) {
-            const errorText = await response.text();
-            throw new Error(`Follow Up Boss API error: ${response.status} ${errorText}`);
-          }
-
-          return { success: true };
-        } catch (error: any) {
-          console.error('Follow Up Boss submission error:', error);
-          throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: `Failed to submit inquiry: ${error.message}` });
-        }
       }),
   }),
 
@@ -543,6 +494,33 @@ Include agent contact information and branding at the end.`;
       }),
   }),
 
+  // Pages management
+  pages: router({
+    getPage: publicProcedure
+      .input(z.string())
+      .query(async ({ input }) => {
+        const pageData = await db.getSetting(`page_${input}`);
+        if (!pageData) {
+          return { title: "", subtitle: "", content: "", headerImage: "" };
+        }
+        return JSON.parse(pageData);
+      }),
+
+    updatePage: adminProcedure
+      .input(z.object({
+        pageKey: z.string(),
+        title: z.string(),
+        subtitle: z.string().optional(),
+        content: z.string(),
+        headerImage: z.string().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        const { pageKey, ...pageData } = input;
+        await db.setSetting(`page_${pageKey}`, JSON.stringify(pageData));
+        return { success: true };
+      }),
+  }),
+
   // Mortgage rates (mock data for now)
   mortgage: router({
     getRates: publicProcedure.query(async () => {
@@ -555,39 +533,6 @@ Include agent contact information and branding at the end.`;
         lastUpdated: new Date().toISOString(),
       };
     }),
-  }),
-
-  // Settings router
-  settings: router({
-    getFeaturedSettings: publicProcedure
-      .query(async () => {
-        const showForRent = await db.getSetting('featured_show_for_rent');
-        const showForSale = await db.getSetting('featured_show_for_sale');
-        const showSold = await db.getSetting('featured_show_sold');
-        const showRented = await db.getSetting('featured_show_rented');
-
-        return {
-          showForRent: showForRent === 'true' || showForRent === null, // default true
-          showForSale: showForSale === 'true' || showForSale === null, // default true
-          showSold: showSold === 'true',
-          showRented: showRented === 'true',
-        };
-      }),
-
-    updateFeaturedSettings: adminProcedure
-      .input(z.object({
-        showForRent: z.boolean(),
-        showForSale: z.boolean(),
-        showSold: z.boolean(),
-        showRented: z.boolean(),
-      }))
-      .mutation(async ({ input }) => {
-        await db.setSetting('featured_show_for_rent', String(input.showForRent));
-        await db.setSetting('featured_show_for_sale', String(input.showForSale));
-        await db.setSetting('featured_show_sold', String(input.showSold));
-        await db.setSetting('featured_show_rented', String(input.showRented));
-        return { success: true };
-      }),
   }),
 });
 

@@ -46,7 +46,7 @@ export default function Footer() {
             <h3 className="font-semibold mb-4">Legal</h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <a href={COMPLIANCE_URLS.fairHousing} target="_blank" rel="noopener noreferrer" className="hover:text-primary">
+                <a href="/fair-housing" className="hover:text-primary">
                   Fair Housing Notice
                 </a>
               </li>
@@ -56,17 +56,17 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href={COMPLIANCE_URLS.reasonableAccommodation} className="hover:text-primary">
+                <a href={COMPLIANCE_URLS.reasonableAccommodation} target="_blank" rel="noopener noreferrer" className="hover:text-primary">
                   Reasonable Accommodation
                 </a>
               </li>
               <li>
-                <a href={COMPLIANCE_URLS.consumerAlert} target="_blank" rel="noopener noreferrer" className="hover:text-primary">
-                  Consumer Alert
+                <a href={COMPLIANCE_URLS.rentersRights} target="_blank" rel="noopener noreferrer" className="hover:text-primary">
+                  NYC Renter's Rights
                 </a>
               </li>
               <li>
-                <a href={COMPLIANCE_URLS.fareAct} target="_blank" rel="noopener noreferrer" className="hover:text-primary">
+                <a href="/fare-act" className="hover:text-primary">
                   FARE Act (Broker Fees)
                 </a>
               </li>
