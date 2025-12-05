@@ -6,8 +6,34 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Switch } from "@/components/ui/switch";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
 import { Plus, Edit, Trash2, GripVertical, ExternalLink } from "lucide-react";
+
+// List of all current pages on the website
+const AVAILABLE_PAGES = [
+  { label: "Home", url: "/" },
+  { label: "Properties", url: "/properties" },
+  { label: "Featured Listings", url: "/featured-listings" },
+  { label: "Neighborhoods", url: "/neighborhoods" },
+  { label: "Blog", url: "/blog" },
+  { label: "About", url: "/about" },
+  { label: "Contact", url: "/contact" },
+  { label: "Buy", url: "/buy" },
+  { label: "Sell", url: "/sell" },
+  { label: "Rent", url: "/rent" },
+  { label: "Fair Housing Notice", url: "/fair-housing" },
+  { label: "Standard Operating Procedure", url: "/sop" },
+  { label: "ADA Disclosure", url: "/ada-disclosure" },
+  { label: "FARE Act", url: "/fare-act" },
+  { label: "Co-op vs Condo", url: "/coop-vs-condo" },
+  { label: "Closing Costs", url: "/closing-costs" },
+  { label: "Market Data", url: "/market-data" },
+  { label: "Rental Requirements", url: "/rental-requirements" },
+  { label: "Transit Guide", url: "/transit-guide" },
+  { label: "Mortgage Lenders", url: "/mortgage-lenders" },
+  { label: "Custom URL", url: "" }, // For manual entry
+];
 
 export default function AdminMenuManager() {
   const { data: menuItems, refetch } = trpc.menu.list.useQuery();
@@ -119,12 +145,38 @@ export default function AdminMenuManager() {
                 />
               </div>
               <div>
-                <Label htmlFor="new-url">URL</Label>
+                <Label htmlFor="page-select">Select Page</Label>
+                <Select
+                  value={newItem.url}
+                  onValueChange={(value) => {
+                    const page = AVAILABLE_PAGES.find(p => p.url === value);
+                    if (page && page.url) {
+                      setNewItem(prev => ({ ...prev, url: value, label: prev.label || page.label }));
+                    } else {
+                      // Custom URL selected
+                      setNewItem(prev => ({ ...prev, url: "" }));
+                    }
+                  }}
+                >
+                  <SelectTrigger>
+                    <SelectValue placeholder="Choose a page or enter custom URL" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {AVAILABLE_PAGES.map((page) => (
+                      <SelectItem key={page.url || "custom"} value={page.url || "custom"}>
+                        {page.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div>
+                <Label htmlFor="new-url">URL {!newItem.url && "(Custom)"}</Label>
                 <Input
                   id="new-url"
                   value={newItem.url}
                   onChange={(e) => setNewItem(prev => ({ ...prev, url: e.target.value }))}
-                  placeholder="/about"
+                  placeholder="/about or https://example.com"
                 />
               </div>
               <div className="flex items-center space-x-2">
@@ -201,7 +253,32 @@ export default function AdminMenuManager() {
                 />
               </div>
               <div>
-                <Label htmlFor="edit-url">URL</Label>
+                <Label htmlFor="edit-page-select">Select Page</Label>
+                <Select
+                  value={editingItem.url}
+                  onValueChange={(value) => {
+                    const page = AVAILABLE_PAGES.find(p => p.url === value);
+                    if (page && page.url) {
+                      setEditingItem({ ...editingItem, url: value });
+                    } else {
+                      setEditingItem({ ...editingItem, url: "" });
+                    }
+                  }}
+                >
+                  <SelectTrigger>
+                    <SelectValue placeholder="Choose a page or enter custom URL" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {AVAILABLE_PAGES.map((page) => (
+                      <SelectItem key={page.url || "custom"} value={page.url || "custom"}>
+                        {page.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div>
+                <Label htmlFor="edit-url">URL {!editingItem.url && "(Custom)"}</Label>
                 <Input
                   id="edit-url"
                   value={editingItem.url}
