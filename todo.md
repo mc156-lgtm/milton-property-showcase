@@ -917,3 +917,48 @@
 - [ ] Build SEO Settings tab for meta tags
 - [ ] Build Compliance Documents tab
 - [x] Integrate existing admin pages (Properties, Blog, IDX, Canva, Featured Settings)
+
+## Admin System Expansion
+
+### IDX Field Mapping
+- [x] Document current IDX field mapping (IDX → Database → Display)
+- [x] Expand property database schema to store ALL IDX fields
+- [x] Update IDX sync to import ALL available fields including all images
+- [x] Create field logging to see what IDX Broker provides
+- [ ] Add new fields to property cards and detail views
+- [ ] Create admin interface to control which fields display
+
+### Page Editor
+- [ ] Complete Pages Editor with markdown support
+- [ ] Add image upload functionality
+- [ ] Enable editing of About, Buy, Sell, Rent pages
+- [ ] Add header image management
+
+### Menu Management
+- [ ] Build menu editor interface
+- [ ] Add/remove menu items functionality
+- [ ] Create submenu/dropdown support
+- [ ] Drag-and-drop reordering
+- [ ] Save menu structure to database
+
+### Featured Listings Management
+- [ ] Complete Featured Settings tab
+- [ ] Add property selection interface
+- [ ] Toggle featured status per property
+- [ ] Control listing type visibility
+
+### Homepage Block Manager
+- [ ] Create homepage section manager
+- [ ] Add/hide/reorder homepage blocks
+- [ ] Edit hero section (image, title, subtitle)
+- [ ] Manage featured listings section
+- [ ] Edit about me section
+- [ ] Manage social media links
+- [ ] Control section visibility
+
+### Additional Admin Sections
+- [ ] Media Library for file management
+- [ ] Theme Settings (colors, fonts)
+- [ ] SEO Settings per page
+- [ ] Lead Management dashboard
+- [ ] Analytics integration
