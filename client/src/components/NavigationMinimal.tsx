@@ -54,8 +54,6 @@ export default function NavigationMinimal() {
               <div className="relative">
                 <button
                   className="flex items-center gap-1 text-sm font-medium hover:text-red-600 cursor-pointer transition-colors uppercase tracking-wider"
-                  onMouseEnter={() => setListingsOpen(true)}
-                  onMouseLeave={() => setListingsOpen(false)}
                   onClick={() => setListingsOpen(!listingsOpen)}
                 >
                   Listings <ChevronDown className="h-4 w-4" />
@@ -64,8 +62,6 @@ export default function NavigationMinimal() {
                 {listingsOpen && featuredProperties.length > 0 && (
                   <div
                     className="absolute top-full left-0 mt-2 w-72 bg-white border border-gray-200 shadow-lg rounded-sm z-50"
-                    onMouseEnter={() => setListingsOpen(true)}
-                    onMouseLeave={() => setListingsOpen(false)}
                   >
                     {featuredProperties.map((property) => (
                       <Link key={property.id} href={`/properties/${property.slug}`}>
