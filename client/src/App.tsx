@@ -52,6 +52,8 @@ function Router() {
   // Track page views on route changes
   useEffect(() => {
     trackPageView(location);
+    // Scroll to top on route change
+    window.scrollTo(0, 0);
   }, [location]);
   
   return (
