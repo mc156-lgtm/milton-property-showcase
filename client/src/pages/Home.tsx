@@ -39,25 +39,6 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300" style={{
-        backgroundColor: scrollY > 50 ? "rgba(255, 255, 255, 0.98)" : "transparent",
-        backdropFilter: scrollY > 50 ? "blur(10px)" : "none",
-        borderBottom: scrollY > 50 ? "1px solid rgba(0,0,0,0.1)" : "none"
-      }}>
-        <div className="container mx-auto px-6 py-4 flex items-center justify-between">
-          <Link href="/">
-            <img src="/kw-logo.jpg" alt={APP_TITLE} className="h-12 w-auto" />
-          </Link>
-          <nav className="hidden md:flex items-center gap-8">
-            <Link href="/about" className="text-sm font-medium hover:text-red-600 transition-colors">ABOUT</Link>
-            <Link href="/properties" className="text-sm font-medium hover:text-red-600 transition-colors">PROPERTIES</Link>
-            <Link href="/neighborhoods" className="text-sm font-medium hover:text-red-600 transition-colors">NEIGHBORHOODS</Link>
-            <Link href="/contact" className="text-sm font-medium hover:text-red-600 transition-colors">CONTACT</Link>
-            <a href="tel:+19174167433" className="text-sm font-medium text-red-600">(917) 416-7433</a>
-          </nav>
-        </div>
-      </header>
 
       {/* Hero Section with Parallax */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden">
