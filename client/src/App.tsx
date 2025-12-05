@@ -40,6 +40,8 @@ import TransitGuide from "./pages/TransitGuide";
 import MortgageLenders from "./pages/MortgageLenders";
 import ClosedDeals from "./pages/ClosedDeals";
 import ADADisclosure from "./pages/ADADisclosure";
+import FeaturedListings from "./pages/FeaturedListings";
+import AdminFeaturedSettings from "./pages/AdminFeaturedSettings";
 import Navigation from "./components/Navigation";
 import NavigationMinimal from "./components/NavigationMinimal";
 import Footer from "./components/Footer";
@@ -96,6 +98,8 @@ function Router() {
           <Route path={"/mls-test"} component={MLSWidgetTest} />
           <Route path={"/admin/compliance"} component={AdminCompliance} />
           <Route path={"/admin/idx"} component={AdminIDX} />
+          <Route path={"/admin/featured-settings"} component={AdminFeaturedSettings} />
+          <Route path={"/featured-listings"} component={FeaturedListings} />
           <Route path={"/404"} component={NotFound} />
           <Route component={NotFound} />
         </Switch>

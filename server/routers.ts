@@ -556,6 +556,39 @@ Include agent contact information and branding at the end.`;
       };
     }),
   }),
+
+  // Settings router
+  settings: router({
+    getFeaturedSettings: publicProcedure
+      .query(async () => {
+        const showForRent = await db.getSetting('featured_show_for_rent');
+        const showForSale = await db.getSetting('featured_show_for_sale');
+        const showSold = await db.getSetting('featured_show_sold');
+        const showRented = await db.getSetting('featured_show_rented');
+
+        return {
+          showForRent: showForRent === 'true' || showForRent === null, // default true
+          showForSale: showForSale === 'true' || showForSale === null, // default true
+          showSold: showSold === 'true',
+          showRented: showRented === 'true',
+        };
+      }),
+
+    updateFeaturedSettings: adminProcedure
+      .input(z.object({
+        showForRent: z.boolean(),
+        showForSale: z.boolean(),
+        showSold: z.boolean(),
+        showRented: z.boolean(),
+      }))
+      .mutation(async ({ input }) => {
+        await db.setSetting('featured_show_for_rent', String(input.showForRent));
+        await db.setSetting('featured_show_for_sale', String(input.showForSale));
+        await db.setSetting('featured_show_sold', String(input.showSold));
+        await db.setSetting('featured_show_rented', String(input.showRented));
+        return { success: true };
+      }),
+  }),
 });
 
 export type AppRouter = typeof appRouter;

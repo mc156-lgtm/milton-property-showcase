@@ -1,6 +1,6 @@
 import { eq, desc, and, or, like, gte, lte, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users, properties, buildings, neighborhoods, blogPosts, InsertProperty, InsertBuilding, InsertNeighborhood, InsertBlogPost } from "../drizzle/schema";
+import { InsertUser, users, properties, buildings, neighborhoods, blogPosts, siteSettings, InsertProperty, InsertBuilding, InsertNeighborhood, InsertBlogPost } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -386,4 +386,33 @@ export async function getPropertyStats() {
     rented: Number(rentedResult?.count || 0),
     buildings: Number(buildingsResult?.count || 0),
   };
+}
+
+// Site Settings queries
+export async function getSetting(key: string) {
+  const db = await getDb();
+  if (!db) return null;
+
+  const result = await db.select().from(siteSettings).where(eq(siteSettings.settingKey, key)).limit(1);
+  return result.length > 0 ? result[0].settingValue : null;
+}
+
+export async function setSetting(key: string, value: string) {
+  const db = await getDb();
+  if (!db) return;
+
+  const existing = await db.select().from(siteSettings).where(eq(siteSettings.settingKey, key)).limit(1);
+  
+  if (existing.length > 0) {
+    await db.update(siteSettings).set({ settingValue: value }).where(eq(siteSettings.settingKey, key));
+  } else {
+    await db.insert(siteSettings).values({ settingKey: key, settingValue: value });
+  }
+}
+
+export async function getAllSettings() {
+  const db = await getDb();
+  if (!db) return [];
+
+  return db.select().from(siteSettings);
 }
