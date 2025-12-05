@@ -4,11 +4,25 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
 import { AGENT_INFO } from "@/const";
-import { Phone, Mail, MapPin, Clock, Instagram, Facebook, Linkedin, Youtube } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, Instagram, Facebook, Linkedin, Youtube, Twitter, Music, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 import { trackEvent } from "@/lib/analytics";
+import { trpc } from "@/lib/trpc";
 
 export default function Contact() {
+  const { data: socialLinks } = trpc.socialMedia.list.useQuery();
+  const visibleLinks = socialLinks?.filter(link => link.visible === 1) || [];
+  
+  const platformIcons: Record<string, any> = {
+    instagram: Instagram,
+    facebook: Facebook,
+    linkedin: Linkedin,
+    youtube: Youtube,
+    twitter: Twitter,
+    tiktok: Music,
+    whatsapp: MessageCircle,
+  };
+  
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -199,19 +213,22 @@ export default function Contact() {
               <Card>
                 <CardContent className="p-6">
                   <h3 className="font-semibold mb-4">Follow Me</h3>
-                  <div className="flex gap-4">
-                    <a href={AGENT_INFO.social.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-primary">
-                      <Instagram className="h-6 w-6" />
-                    </a>
-                    <a href={AGENT_INFO.social.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-primary">
-                      <Facebook className="h-6 w-6" />
-                    </a>
-                    <a href={AGENT_INFO.social.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-primary">
-                      <Linkedin className="h-6 w-6" />
-                    </a>
-                    <a href={AGENT_INFO.social.youtube} target="_blank" rel="noopener noreferrer" className="hover:text-primary">
-                      <Youtube className="h-6 w-6" />
-                    </a>
+                  <div className="flex gap-4 flex-wrap">
+                    {visibleLinks.map((link) => {
+                      const Icon = platformIcons[link.platform];
+                      return Icon ? (
+                        <a 
+                          key={link.platform}
+                          href={link.url} 
+                          target="_blank" 
+                          rel="noopener noreferrer" 
+                          className="hover:text-primary"
+                          aria-label={link.platform}
+                        >
+                          <Icon className="h-6 w-6" />
+                        </a>
+                      ) : null;
+                    })}
                   </div>
                 </CardContent>
               </Card>
