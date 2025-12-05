@@ -1,4 +1,4 @@
-import { eq, desc, and, or, like, gte, lte, sql } from "drizzle-orm";
+import { eq, desc, asc, and, or, like, gte, lte, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import { InsertUser, users, properties, buildings, neighborhoods, blogPosts, siteSettings, InsertProperty, InsertBuilding, InsertNeighborhood, InsertBlogPost } from "../drizzle/schema";
 import { ENV } from './_core/env';
@@ -152,7 +152,7 @@ export async function getAllProperties(filters?: {
     .select()
     .from(properties)
     .where(and(...conditions))
-    .orderBy(properties.rented, desc(properties.createdAt));
+    .orderBy(asc(properties.rented), desc(properties.createdAt));
 }
 
 export async function getPropertyById(id: number) {
