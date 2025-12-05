@@ -154,7 +154,14 @@ export default function PropertyDetail() {
           </span>
 
           <h2 className="text-4xl font-serif mb-8 text-gray-900">
-            {property.propertyType || "Residence"}
+            {property.propertyType
+              ? property.propertyType.split(" ").map((word: string) => 
+                  word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
+                ).join(" ")
+              : "Residence"}{" "}
+            <span className="text-2xl text-gray-600">
+              {property.listingType === "Sale" ? "For Sale" : "For Rent"}
+            </span>
           </h2>
 
           <div className="space-y-8 mb-12">
@@ -166,7 +173,7 @@ export default function PropertyDetail() {
               <span className="block text-3xl font-serif mb-1">{property.bathrooms || "1"}</span>
               <span className="text-xs uppercase tracking-widest text-gray-500">Bathrooms</span>
             </div>
-            {property.squareFeet && (
+            {property.squareFeet && property.squareFeet > 1 && (
               <div>
                 <span className="block text-3xl font-serif mb-1">
                   {property.squareFeet.toLocaleString()}
@@ -179,9 +186,6 @@ export default function PropertyDetail() {
           <div className="mt-auto">
             <p className="text-4xl font-serif text-gray-900">
               ${property.price.toLocaleString()}
-            </p>
-            <p className="text-xs uppercase tracking-widest text-gray-500 mt-2">
-              {property.listingType === "Sale" ? "Listing Price" : "Monthly Rent"}
             </p>
           </div>
         </div>
@@ -227,7 +231,9 @@ export default function PropertyDetail() {
               </div>
             )}
             <div className="text-center">
-              <span className="block text-4xl font-serif mb-2">{property.neighborhood}</span>
+              <span className="block text-4xl font-serif mb-2">
+                {property.neighborhood}{property.borough && `, ${property.borough}`}
+              </span>
               <span className="text-xs uppercase tracking-widest text-gray-500">Location</span>
             </div>
           </div>
@@ -453,23 +459,45 @@ export default function PropertyDetail() {
 
         <div className="relative z-10 container mx-auto px-6 flex justify-end">
           <div className="bg-white p-12 lg:p-20 max-w-xl shadow-2xl">
-            <h2 className="text-6xl font-serif mb-8 leading-none">
-              Let's
-              <br />
-              make a<br />
-              move.
+            <h2 className="text-5xl font-serif mb-8 leading-tight">
+              Interested in<br />this property?
             </h2>
-            <p className="text-gray-600 mb-12 text-lg leading-relaxed">
-              I'm looking forward to putting my expertise to work for you. With trusted experience and
-              unparalleled client service, I am here for you every step of the way.
+            <p className="text-gray-600 mb-8 leading-relaxed">
+              Contact me about <strong>{property.address}</strong>
             </p>
 
-            <a
-              href="tel:9174167433"
-              className="inline-block border-b border-black pb-1 text-sm font-bold uppercase tracking-widest hover:text-[#B40101] hover:border-[#B40101] transition-colors mb-12"
-            >
-              (917) 416-7433
-            </a>
+            {/* Contact Form */}
+            <form className="space-y-4 mb-8">
+              <input
+                type="text"
+                placeholder="Your Name"
+                className="w-full px-4 py-3 border border-gray-300 focus:border-[#B40101] focus:outline-none transition-colors"
+                required
+              />
+              <input
+                type="email"
+                placeholder="Your Email"
+                className="w-full px-4 py-3 border border-gray-300 focus:border-[#B40101] focus:outline-none transition-colors"
+                required
+              />
+              <input
+                type="tel"
+                placeholder="Your Phone"
+                className="w-full px-4 py-3 border border-gray-300 focus:border-[#B40101] focus:outline-none transition-colors"
+              />
+              <textarea
+                placeholder="Message"
+                rows={4}
+                className="w-full px-4 py-3 border border-gray-300 focus:border-[#B40101] focus:outline-none transition-colors resize-none"
+                required
+              ></textarea>
+              <button
+                type="submit"
+                className="w-full bg-[#B40101] text-white py-4 font-bold uppercase tracking-widest hover:bg-[#8B0000] transition-colors"
+              >
+                Send Inquiry
+              </button>
+            </form>
 
             <div className="border-t border-gray-200 pt-8">
               <div className="flex items-center gap-4 mb-2">
@@ -485,8 +513,20 @@ export default function PropertyDetail() {
                   </p>
                 </div>
               </div>
-              <div className="mt-8 text-[10px] text-gray-400 uppercase tracking-widest">
-                Keller Williams NYC • New York, NY
+              <div className="mt-4 space-y-2">
+                <p className="text-sm text-gray-600">
+                  <a href="tel:9174167433" className="hover:text-[#B40101] transition-colors">
+                    (917) 416-7433
+                  </a>
+                </p>
+                <p className="text-sm text-gray-600">
+                  <a href="mailto:mcoste@kwnyc.com" className="hover:text-[#B40101] transition-colors">
+                    mcoste@kwnyc.com
+                  </a>
+                </p>
+                <p className="text-[10px] text-gray-400 uppercase tracking-widest mt-4">
+                  Keller Williams NYC • New York, NY
+                </p>
               </div>
 
               {/* Social Links */}

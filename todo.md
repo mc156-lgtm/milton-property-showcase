@@ -981,3 +981,42 @@
 - [x] Add transit stations to map
 - [ ] Test map functionality
 - [ ] Save checkpoint
+
+
+## Property Detail Page Fixes (Current)
+- [x] Capitalize property types (Co-op, Condo, Apartment)
+- [x] Add "For Sale" or "For Rent" labels to property type
+- [x] Fix square feet showing "1" - clean bad data
+- [x] Hide field names when data is missing (only show price)
+- [x] Replace "Let's Make a Move" section with contact form
+- [x] Add contact form with listing reference
+- [x] Add agent info: name, title, phone, email, company address
+- [x] Add social media icons to contact form
+- [ ] Configure form to send to mcoste@kwnyc.com
+- [x] Add Follow Up Boss Widget Tracker script to all pages
+- [ ] Request manuslandingpagefollowupboss API secret
+- [ ] Test all changes
+- [ ] Save checkpoint
+- [x] Add borough display to property detail page (Queens, Manhattan, Brooklyn, etc.)
+
+
+## Update Compliance Links (Current)
+- [ ] Upload Fair Housing Notice PDF to S3
+- [ ] Upload SOP PDF to S3
+- [ ] Upload FARE Act PDF to S3
+- [ ] Update Consumer Alert link to open in new tab
+- [ ] Create ADA Disclosure page with formatted content
+- [ ] Update navigation with all new compliance links
+- [ ] Test all compliance links
+- [ ] Save checkpoint
+
+
+## Update Compliance Links (Current)
+- [ ] Upload Fair Housing Notice PDF to S3
+- [ ] Upload SOP PDF to S3
+- [ ] Upload FARE Act PDF to S3
+- [ ] Update Consumer Alert link to open in new tab
+- [ ] Create ADA Disclosure page with formatted content
+- [ ] Update navigation with all new compliance links
+- [ ] Test all compliance links
+- [ ] Save checkpoint
