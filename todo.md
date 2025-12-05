@@ -973,3 +973,11 @@
 - [x] Find and remove nested <a> tags in PropertyDetail.tsx
 - [ ] Test property detail page
 - [ ] Save checkpoint
+
+
+## Fix Google Maps in PropertyDetail (Current)
+- [x] Replace Gemini's Google Maps implementation with Manus Map component
+- [x] Add property marker to map
+- [x] Add transit stations to map
+- [ ] Test map functionality
+- [ ] Save checkpoint

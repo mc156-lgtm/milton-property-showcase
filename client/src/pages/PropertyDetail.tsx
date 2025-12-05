@@ -3,6 +3,7 @@ import { trpc } from "@/lib/trpc";
 import { Calendar, Train, Wallet, Share2, CheckCircle, Play } from "lucide-react";
 import { useState } from "react";
 import { APP_LOGO } from "@/const";
+import { MapView } from "@/components/Map";
 
 export default function PropertyDetail() {
   const { slug } = useParams();
@@ -351,17 +352,52 @@ export default function PropertyDetail() {
 
       {/* Location Map & Transit */}
       <section className="grid grid-cols-1 lg:grid-cols-2 min-h-[70vh] bg-white">
-        <div className="relative h-[50vh] lg:h-auto grayscale hover:grayscale-0 transition-all duration-1000">
-          <iframe
-            width="100%"
-            height="100%"
-            frameBorder="0"
-            style={{ border: 0 }}
-            src={`https://www.google.com/maps/embed/v1/place?key=&q=${encodeURIComponent(
-              property.address + ", New York, NY"
-            )}`}
-            allowFullScreen
-          ></iframe>
+        <div className="relative h-[50vh] lg:h-auto">
+          <MapView
+            initialCenter={{
+              lat: parseFloat(property.latitude || "40.7128"),
+              lng: parseFloat(property.longitude || "-74.0060"),
+            }}
+            initialZoom={15}
+            onMapReady={(map: any) => {
+              // Add property marker
+              new google.maps.Marker({
+                position: {
+                  lat: parseFloat(property.latitude || "40.7128"),
+                  lng: parseFloat(property.longitude || "-74.0060"),
+                },
+                map,
+                title: property.address,
+                icon: {
+                  path: google.maps.SymbolPath.CIRCLE,
+                  scale: 10,
+                  fillColor: "#DC2626",
+                  fillOpacity: 1,
+                  strokeColor: "#fff",
+                  strokeWeight: 2,
+                },
+              });
+
+              // Add transit station markers
+              transitStations.forEach((station: any) => {
+                if (station.lat && station.lng) {
+                  new google.maps.Marker({
+                    position: { lat: station.lat, lng: station.lng },
+                    map,
+                    title: station.name,
+                    icon: {
+                      path: google.maps.SymbolPath.CIRCLE,
+                      scale: 6,
+                      fillColor: "#2563EB",
+                      fillOpacity: 1,
+                      strokeColor: "#fff",
+                      strokeWeight: 1,
+                    },
+                  });
+                }
+              });
+            }}
+          />
         </div>
 
         <div className="p-12 lg:p-24 flex flex-col bg-[#F5F0EB] overflow-y-auto">
