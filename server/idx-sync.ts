@@ -1,6 +1,6 @@
 /**
  * IDX Broker Sync Service
- * Syncs ALL properties data from IDX Broker to local database
+ * Syncs properties from IDX Broker to local database
  */
 
 import { drizzle } from "drizzle-orm/mysql2";
@@ -23,90 +23,6 @@ interface SyncResult {
   updated: number;
   skipped: number;
   errors: string[];
-}
-
-/**
- * Helper to safely get value from IDX property
- */
-function getIdxValue(idxProp: any, ...keys: string[]): any {
-  for (const key of keys) {
-    if (idxProp[key] !== undefined && idxProp[key] !== null && idxProp[key] !== '') {
-      return idxProp[key];
-    }
-  }
-  return null;
-}
-
-/**
- * Helper to convert value to number
- */
-function toNumber(value: any): number | null {
-  if (value === null || value === undefined || value === '') return null;
-  const num = Number(value);
-  return isNaN(num) ? null : num;
-}
-
-/**
- * Helper to convert value to boolean (tinyint)
- */
-function toBoolean(value: any): number {
-  if (value === null || value === undefined) return 0;
-  if (typeof value === 'boolean') return value ? 1 : 0;
-  if (typeof value === 'string') {
-    const lower = value.toLowerCase();
-    return (lower === 'yes' || lower === 'true' || lower === '1') ? 1 : 0;
-  }
-  return value ? 1 : 0;
-}
-
-/**
- * Extract ALL images from IDX property
- */
-function extractAllImages(idxProp: any): string[] {
-  const images: string[] = [];
-  
-  // Try different image field formats
-  if (idxProp.image && typeof idxProp.image === 'object') {
-    Object.values(idxProp.image).forEach((img: any) => {
-      if (typeof img === 'string') {
-        images.push(img);
-      } else if (img?.url) {
-        images.push(img.url);
-      } else if (img?.large) {
-        images.push(img.large);
-      } else if (img?.medium) {
-        images.push(img.medium);
-      }
-    });
-  }
-  
-  // Try images array
-  if (Array.isArray(idxProp.images)) {
-    idxProp.images.forEach((img: any) => {
-      if (typeof img === 'string') {
-        images.push(img);
-      } else if (img?.url) {
-        images.push(img.url);
-      }
-    });
-  }
-  
-  // Try media array
-  if (Array.isArray(idxProp.media)) {
-    idxProp.media.forEach((media: any) => {
-      if (media?.type === 'image' && media?.url) {
-        images.push(media.url);
-      }
-    });
-  }
-  
-  // Try single image field
-  if (idxProp.imageURL) {
-    images.push(idxProp.imageURL);
-  }
-  
-  // Remove duplicates
-  return Array.from(new Set(images));
 }
 
 /**
@@ -139,6 +55,7 @@ export async function syncFeaturedProperties(): Promise<SyncResult> {
     
     console.log('[IDX Sync] Raw response type:', typeof response);
     console.log('[IDX Sync] Response keys:', response ? Object.keys(response) : 'null');
+    console.log('[IDX Sync] Full response:', JSON.stringify(response, null, 2));
     
     // Handle object response - IDX Broker often wraps data in an object
     let idxProperties: any[] = [];
@@ -203,169 +120,68 @@ export async function syncFeaturedProperties(): Promise<SyncResult> {
 }
 
 /**
- * Sync a single property - NOW IMPORTS ALL FIELDS
+ * Sync a single property
  */
 async function syncProperty(idxProp: any, result: SyncResult): Promise<void> {
-  // Log all available fields for first property
-  if (result.imported === 0 && result.updated === 0) {
-    console.log('[IDX Sync] Available fields in IDX property:', Object.keys(idxProp));
-    console.log('[IDX Sync] Sample property data:', JSON.stringify(idxProp, null, 2));
-  }
-  
   const slug = slugify(`${idxProp.address} ${idxProp.city}`);
   
-  // Check if property already exists
+  // Check if property already exists by MLS number
   const existing = await db
     .select()
     .from(properties)
     .where(eq(properties.slug, slug))
     .limit(1);
 
-  // Extract ALL images
-  const images = extractAllImages(idxProp);
-  console.log(`[IDX Sync] Extracted ${images.length} images for ${idxProp.address}`);
-
-  // Determine property status
-  const status = getIdxValue(idxProp, 'propStatus', 'status', 'listingStatus') || 'active';
-  const statusLower = String(status).toLowerCase();
-  const rented = statusLower.includes('sold') || statusLower.includes('rented') || statusLower.includes('closed') ? 1 : 0;
-
-  // Parse available date
-  let availableDate = null;
-  const availableDateStr = getIdxValue(idxProp, 'availableDate', 'dateAvailable', 'occupancyDate');
-  if (availableDateStr) {
-    const parsed = new Date(availableDateStr);
-    if (!isNaN(parsed.getTime())) {
-      availableDate = parsed;
-    }
+  // Extract images
+  const images: string[] = [];
+  if (idxProp.image) {
+    Object.values(idxProp.image).forEach((img: any) => {
+      if (img?.url) {
+        images.push(img.url);
+      }
+    });
   }
 
-  // Prepare comprehensive property data - MAP ALL FIELDS
-  const propertyData: any = {
+  // Determine property status
+  const status = idxProp.propStatus?.toLowerCase() || 'active';
+  const rented = status.includes('sold') || status.includes('rented') ? 1 : 0;
+
+  // Prepare property data
+  const propertyData = {
     slug,
-    
-    // Basic Info
     address: `${idxProp.address}, ${idxProp.city}`,
-    buildingAddress: getIdxValue(idxProp, 'address', 'streetAddress') || "",
-    unit: getIdxValue(idxProp, 'unit', 'unitNumber', 'aptNumber') || "",
-    neighborhood: getIdxValue(idxProp, 'city', 'neighborhood', 'area') || "",
-    borough: getIdxValue(idxProp, 'county', 'borough', 'countyOrParish') || "",
-    zipcode: getIdxValue(idxProp, 'zipcode', 'zip', 'postalCode') || "",
-    
-    // Location
-    latitude: getIdxValue(idxProp, 'latitude', 'lat') || "",
-    longitude: getIdxValue(idxProp, 'longitude', 'lng', 'lon') || "",
-    
-    // Pricing
-    price: toNumber(getIdxValue(idxProp, 'listPrice', 'price', 'askingPrice')) || 0,
-    monthlyFees: toNumber(getIdxValue(idxProp, 'hoaFees', 'maintenance', 'monthlyFees', 'condoFee')),
-    annualTaxes: toNumber(getIdxValue(idxProp, 'taxes', 'taxAnnualAmount', 'annualTaxes')),
-    securityDeposit: toNumber(getIdxValue(idxProp, 'securityDeposit', 'deposit')),
-    brokerFee: getIdxValue(idxProp, 'brokerFee', 'agentFee', 'commission'),
-    
-    // Property Details
-    bedrooms: String(getIdxValue(idxProp, 'bedrooms', 'beds', 'bedroomCount') || 0),
-    bathrooms: String(getIdxValue(idxProp, 'totalBaths', 'bathrooms', 'baths', 'bathroomCount') || 0),
-    halfBathrooms: String(getIdxValue(idxProp, 'halfBaths', 'partialBaths') || ""),
-    squareFeet: toNumber(getIdxValue(idxProp, 'sqFt', 'squareFeet', 'livingArea', 'sqft')),
-    lotSize: getIdxValue(idxProp, 'lotSizeArea', 'lotSize', 'landArea'),
-    floor: getIdxValue(idxProp, 'floorNumber', 'floor', 'level'),
-    buildingFloors: toNumber(getIdxValue(idxProp, 'totalFloors', 'buildingFloors', 'stories')),
-    roomCount: getIdxValue(idxProp, 'roomCount', 'totalRooms'),
-    
-    // Property Type & Status
+    buildingAddress: idxProp.address || "",
+    unit: "",
+    neighborhood: idxProp.city || "",
+    borough: idxProp.county || "",
+    zipcode: idxProp.zipcode || "",
+    latitude: idxProp.latitude || "",
+    longitude: idxProp.longitude || "",
+    price: idxProp.listPrice || 0,
+    bedrooms: String(idxProp.bedrooms || 0),
+    bathrooms: String(idxProp.totalBaths || 0),
+    squareFeet: idxProp.sqFt || null,
     rented,
-    status: String(status),
-    listingType: getIdxValue(idxProp, 'listingType', 'transactionType') || "rental",
-    propertyType: (getIdxValue(idxProp, 'propType', 'propertyType', 'type') || "apartment").toLowerCase(),
+    status,
+    listingType: "rental",
+    propertyType: idxProp.propType?.toLowerCase() || "apartment",
     active: rented ? 0 : 1,
-    featured: toBoolean(getIdxValue(idxProp, 'featured', 'isFeatured')),
-    
-    // Media
+    featured: idxProp.featured ? 1 : 0,
     images: JSON.stringify(images),
     localImages: JSON.stringify([]),
     localImage: images[0] || "",
-    videoUrl: getIdxValue(idxProp, 'virtualTourURL', 'videoUrl', 'tourURL') || "",
-    matterportUrl: getIdxValue(idxProp, 'matterportURL', 'threeDTourURL') || "",
-    hasVirtualTour: (getIdxValue(idxProp, 'virtualTourURL', 'videoUrl', 'matterportURL', 'tourURL') ? 1 : 0),
-    
-    // Description
-    description: getIdxValue(idxProp, 'remarksConcat', 'description', 'publicRemarks', 'remarks') || `Beautiful property at ${idxProp.address}`,
-    
-    // Amenities & Features (stored as JSON)
+    videoUrl: idxProp.virtualTourURL || "",
+    matterportUrl: idxProp.matterportURL || "",
+    hasVirtualTour: idxProp.virtualTourURL || idxProp.matterportURL ? 1 : 0,
+    description: idxProp.remarksConcat || `Beautiful property at ${idxProp.address}`,
     amenities: JSON.stringify([]),
     features: JSON.stringify([]),
     transitStations: JSON.stringify([]),
     rentalHistory: JSON.stringify([]),
     nearbyPlaces: JSON.stringify([]),
-    
-    // Dates
-    daysOnMarket: toNumber(getIdxValue(idxProp, 'daysOnMarket', 'dom', 'cdom')),
-    yearBuilt: toNumber(getIdxValue(idxProp, 'yearBuilt', 'constructionYear')),
-    availableDate,
-    closedDate: null,
-    
-    // IDX Identifiers
-    mlsNumber: getIdxValue(idxProp, 'mlsNumber', 'mlsNum', 'listingNumber'),
-    idxID: getIdxValue(idxProp, 'idxID', 'id'),
-    listingID: getIdxValue(idxProp, 'listingID', 'listingId'),
-    
-    // Agent Info
-    agentName: getIdxValue(idxProp, 'listingAgent', 'agentName', 'agent'),
-    officeName: getIdxValue(idxProp, 'listingOffice', 'officeName', 'brokerage'),
-    
-    // Building Features
-    hasElevator: toBoolean(getIdxValue(idxProp, 'elevator', 'hasElevator')),
-    hasDoorman: toBoolean(getIdxValue(idxProp, 'doorman', 'hasDoorman')),
-    hasConcierge: toBoolean(getIdxValue(idxProp, 'concierge', 'hasConcierge')),
-    hasGym: toBoolean(getIdxValue(idxProp, 'gym', 'fitness', 'hasGym', 'fitnessCenter')),
-    hasPool: toBoolean(getIdxValue(idxProp, 'pool', 'hasPool', 'swimmingPool')),
-    hasStorage: toBoolean(getIdxValue(idxProp, 'storage', 'hasStorage')),
-    hasOutdoorSpace: toBoolean(getIdxValue(idxProp, 'terrace', 'balcony', 'patio', 'deck', 'outdoorSpace')),
-    hasBasement: toBoolean(getIdxValue(idxProp, 'basement', 'hasBasement')),
-    hasAttic: toBoolean(getIdxValue(idxProp, 'attic', 'hasAttic')),
-    
-    // Parking
-    parking: getIdxValue(idxProp, 'parking', 'parkingFeatures'),
-    parkingSpaces: toNumber(getIdxValue(idxProp, 'parkingSpaces', 'garageSpaces')),
-    
-    // Systems
-    heatingType: getIdxValue(idxProp, 'heating', 'heatingType'),
-    coolingType: getIdxValue(idxProp, 'cooling', 'coolingType', 'airConditioning'),
-    laundryType: getIdxValue(idxProp, 'laundry', 'laundryFeatures'),
-    
-    // Policies
-    petsAllowed: toBoolean(getIdxValue(idxProp, 'pets', 'petsAllowed', 'petPolicy')),
-    furnished: toBoolean(getIdxValue(idxProp, 'furnished', 'isFurnished')),
-    utilitiesIncluded: getIdxValue(idxProp, 'utilities', 'utilitiesIncluded'),
-    leaseTerms: getIdxValue(idxProp, 'leaseLength', 'leaseTerms', 'leaseTerm'),
-    
-    // View & Exposure
-    viewType: getIdxValue(idxProp, 'view', 'viewType', 'viewDescription'),
-    exposure: getIdxValue(idxProp, 'exposure', 'direction'),
-    
-    // Scores
-    walkScore: toNumber(getIdxValue(idxProp, 'walkScore')),
-    transitScore: toNumber(getIdxValue(idxProp, 'transitScore')),
-    bikeScore: toNumber(getIdxValue(idxProp, 'bikeScore')),
-    
-    // Location Details
-    schoolDistrict: getIdxValue(idxProp, 'school', 'schoolDistrict', 'elementarySchool'),
-    subdivision: getIdxValue(idxProp, 'subdivision', 'development'),
-    zoning: getIdxValue(idxProp, 'zoning'),
-    
-    // Construction
-    constructionType: getIdxValue(idxProp, 'construction', 'constructionType'),
-    roofType: getIdxValue(idxProp, 'roof', 'roofType'),
-    foundationType: getIdxValue(idxProp, 'foundation', 'foundationType'),
-    fireplaceCount: toNumber(getIdxValue(idxProp, 'fireplace', 'fireplaces', 'fireplaceCount')),
-    
-    // Special Features
-    isWaterfront: toBoolean(getIdxValue(idxProp, 'waterfront', 'isWaterfront')),
-    isGated: toBoolean(getIdxValue(idxProp, 'gatedCommunity', 'isGated', 'gated')),
-    
-    // Store complete raw data for reference
-    idxRawData: JSON.stringify(idxProp),
+    roomCount: null,
+    daysOnMarket: idxProp.daysOnMarket || null,
+    yearBuilt: idxProp.yearBuilt || null,
   };
 
   if (existing.length > 0) {
@@ -376,13 +192,13 @@ async function syncProperty(idxProp: any, result: SyncResult): Promise<void> {
       .where(eq(properties.id, existing[0].id));
     
     result.updated++;
-    console.log(`[IDX Sync] Updated: ${idxProp.address} (${images.length} images)`);
+    console.log(`[IDX Sync] Updated: ${idxProp.address}`);
   } else {
     // Insert new property
     await db.insert(properties).values(propertyData);
     
     result.imported++;
-    console.log(`[IDX Sync] Imported: ${idxProp.address} (${images.length} images)`);
+    console.log(`[IDX Sync] Imported: ${idxProp.address}`);
   }
 }
 
@@ -547,9 +363,11 @@ export async function importSelectedProperties(
     }
 
     // Filter to only selected properties
-    const selectedProperties = allProperties.filter(prop => 
-      propertyIds.includes(prop.idxID || prop.listingID || prop.mlsNum || prop.mlsNumber)
-    );
+    const selectedProperties = allProperties.filter(prop => {
+      if (!prop) return false;
+      const propId = prop.idxID || prop.listingID || prop.mlsNum || prop.id;
+      return propId && propertyIds.includes(String(propId));
+    });
 
     console.log(`[IDX Sync] Importing ${selectedProperties.length} selected properties`);
 

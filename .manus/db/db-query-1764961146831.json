@@ -1,0 +1,25 @@
+{
+  "query": "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'properties' AND (COLUMN_NAME LIKE '%charge%' OR COLUMN_NAME LIKE '%tax%' OR COLUMN_NAME LIKE '%maintenance%' OR COLUMN_NAME LIKE '%fee%' OR COLUMN_NAME LIKE '%hoa%');",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user LPLKGFNyZjaeZBf.bca11f9691b7 --database XbrcSUjsTWJKP9DahW4HFF --execute SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'properties' AND (COLUMN_NAME LIKE '%charge%' OR COLUMN_NAME LIKE '%tax%' OR COLUMN_NAME LIKE '%maintenance%' OR COLUMN_NAME LIKE '%fee%' OR COLUMN_NAME LIKE '%hoa%');",
+  "rows": [
+    {
+      "COLUMN_NAME": "taxAnnualAmount"
+    },
+    {
+      "COLUMN_NAME": "taxBlock"
+    },
+    {
+      "COLUMN_NAME": "taxLot"
+    },
+    {
+      "COLUMN_NAME": "maintenanceFee"
+    },
+    {
+      "COLUMN_NAME": "maintenance"
+    }
+  ],
+  "messages": [],
+  "stdout": "COLUMN_NAME\ntaxAnnualAmount\ntaxBlock\ntaxLot\nmaintenanceFee\nmaintenance\n",
+  "stderr": "",
+  "execution_time_ms": 54
+}

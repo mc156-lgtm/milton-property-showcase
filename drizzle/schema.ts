@@ -62,58 +62,13 @@ export const properties = mysqlTable("properties", {
   daysOnMarket: int("daysOnMarket"),
   yearBuilt: int("yearBuilt"),
   closedDate: timestamp("closedDate"),
-  
-  // Extended IDX fields
-  mlsNumber: varchar("mlsNumber", { length: 100 }),
-  idxID: varchar("idxID", { length: 100 }),
-  listingID: varchar("listingID", { length: 100 }),
-  agentName: varchar("agentName", { length: 255 }),
-  officeName: varchar("officeName", { length: 255 }),
-  halfBathrooms: varchar("halfBathrooms", { length: 10 }),
-  monthlyFees: int("monthlyFees"),
-  annualTaxes: int("annualTaxes"),
-  petsAllowed: tinyint("petsAllowed").default(0),
-  furnished: tinyint("furnished").default(0),
-  floor: varchar("floor", { length: 20 }),
-  buildingFloors: int("buildingFloors"),
-  hasElevator: tinyint("hasElevator").default(0),
-  hasDoorman: tinyint("hasDoorman").default(0),
-  hasConcierge: tinyint("hasConcierge").default(0),
-  hasGym: tinyint("hasGym").default(0),
-  hasPool: tinyint("hasPool").default(0),
-  hasStorage: tinyint("hasStorage").default(0),
-  hasOutdoorSpace: tinyint("hasOutdoorSpace").default(0),
-  parking: varchar("parking", { length: 100 }),
-  parkingSpaces: int("parkingSpaces"),
-  lotSize: varchar("lotSize", { length: 50 }),
-  heatingType: varchar("heatingType", { length: 100 }),
-  coolingType: varchar("coolingType", { length: 100 }),
-  laundryType: varchar("laundryType", { length: 100 }),
-  utilitiesIncluded: varchar("utilitiesIncluded", { length: 255 }),
-  viewType: varchar("viewType", { length: 100 }),
-  exposure: varchar("exposure", { length: 50 }),
-  availableDate: timestamp("availableDate"),
-  leaseTerms: varchar("leaseTerms", { length: 255 }),
-  securityDeposit: int("securityDeposit"),
-  brokerFee: varchar("brokerFee", { length: 100 }),
-  schoolDistrict: varchar("schoolDistrict", { length: 100 }),
-  walkScore: int("walkScore"),
-  transitScore: int("transitScore"),
-  bikeScore: int("bikeScore"),
-  subdivision: varchar("subdivision", { length: 100 }),
-  zoning: varchar("zoning", { length: 100 }),
-  constructionType: varchar("constructionType", { length: 100 }),
-  roofType: varchar("roofType", { length: 100 }),
-  foundationType: varchar("foundationType", { length: 100 }),
-  hasBasement: tinyint("hasBasement").default(0),
-  hasAttic: tinyint("hasAttic").default(0),
-  fireplaceCount: int("fireplaceCount"),
-  isWaterfront: tinyint("isWaterfront").default(0),
-  isGated: tinyint("isGated").default(0),
-  
-  // Store raw IDX data for reference
-  idxRawData: text("idxRawData"), // Full JSON from IDX Broker
-  
+  // Open house information (JSON array for multiple open houses)
+  openHouses: text("openHouses"), // JSON array: [{date: "12/6/2025", startTime: "1:00PM", endTime: "1:45PM"}]
+  // Financial details
+  maintenance: int("maintenance"), // Monthly maintenance (co-ops)
+  maintenanceFee: int("maintenanceFee"), // Alternative field for maintenance
+  commonCharges: int("commonCharges"), // Common charges (condos)
+  taxAnnualAmount: int("taxAnnualAmount"), // Annual property tax
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
@@ -204,58 +159,4 @@ export const siteSettings = mysqlTable("siteSettings", {
 
 export type SiteSetting = typeof siteSettings.$inferSelect;
 export type InsertSiteSetting = typeof siteSettings.$inferInsert;
-
-/**
- * Pages table - stores editable content pages
- */
-export const pages = mysqlTable("pages", {
-  id: int("id").autoincrement().primaryKey(),
-  slug: varchar("slug", { length: 255 }).notNull().unique(),
-  title: varchar("title", { length: 255 }).notNull(),
-  content: text("content"), // Markdown content
-  headerImage: varchar("headerImage", { length: 500 }),
-  metaTitle: varchar("metaTitle", { length: 255 }),
-  metaDescription: text("metaDescription"),
-  published: tinyint("published").default(1).notNull(),
-  createdAt: timestamp("createdAt").defaultNow().notNull(),
-  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
-});
-
-export type Page = typeof pages.$inferSelect;
-export type InsertPage = typeof pages.$inferInsert;
-
-/**
- * Menu items table - stores navigation menu structure
- */
-export const menuItems = mysqlTable("menuItems", {
-  id: int("id").autoincrement().primaryKey(),
-  label: varchar("label", { length: 100 }).notNull(),
-  url: varchar("url", { length: 500 }).notNull(),
-  location: varchar("location", { length: 50 }).default("main").notNull(), // Menu preset/location (main, footer, services, etc.)
-  parentId: int("parentId"), // For submenus
-  order: int("order").default(0).notNull(),
-  isExternal: tinyint("isExternal").default(0).notNull(),
-  icon: varchar("icon", { length: 50 }), // Optional icon name
-  visible: tinyint("visible").default(1).notNull(),
-  createdAt: timestamp("createdAt").defaultNow().notNull(),
-  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
-});
-
-export type MenuItem = typeof menuItems.$inferSelect;
-export type InsertMenuItem = typeof menuItems.$inferInsert;
-
-/**
- * Social media links table
- */
-export const socialMedia = mysqlTable("socialMedia", {
-  id: int("id").autoincrement().primaryKey(),
-  platform: varchar("platform", { length: 50 }).notNull().unique(), // instagram, twitter, etc
-  url: varchar("url", { length: 500 }).notNull(),
-  visible: tinyint("visible").default(1).notNull(),
-  order: int("order").default(0).notNull(),
-  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
-});
-
-export type SocialMedia = typeof socialMedia.$inferSelect;
-export type InsertSocialMedia = typeof socialMedia.$inferInsert;
 

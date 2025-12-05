@@ -129,8 +129,9 @@ export const appRouter = router({
             }
           }
 
-          // Check for duplicates
-          const propertiesWithDuplicateStatus = await checkDuplicates(properties);
+          // Filter out null/undefined properties and check for duplicates
+          const validProperties = properties.filter(p => p != null);
+          const propertiesWithDuplicateStatus = await checkDuplicates(validProperties);
           
           return {
             success: true,
@@ -152,6 +153,54 @@ export const appRouter = router({
         const { importSelectedProperties } = await import("./idx-sync");
         const result = await importSelectedProperties(input.propertyIds, input.type);
         return result;
+      }),
+  }),
+
+  // Contact form router
+  contact: router({ submitPropertyInquiry: publicProcedure
+      .input(z.object({
+        name: z.string(),
+        email: z.string().email(),
+        phone: z.string().optional(),
+        message: z.string(),
+        propertyAddress: z.string(),
+        propertySlug: z.string(),
+      }))
+      .mutation(async ({ input }) => {        const apiKey = process.env.manus_fub_landing2;
+        if (!apiKey) {
+          throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Follow Up Boss API key not configured' });
+        }
+
+        try {
+          const response = await fetch('https://api.followupboss.com/v1/events', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Basic ${Buffer.from(apiKey + ':').toString('base64')}`,
+            },
+            body: JSON.stringify({
+              source: 'Milton Coste Property Website',
+              type: 'PropertyInquiry',
+              person: {
+                firstName: input.name.split(' ')[0] || input.name,
+                lastName: input.name.split(' ').slice(1).join(' ') || '',
+                emails: [{ value: input.email }],
+                phones: input.phone ? [{ value: input.phone }] : [],
+              },
+              message: `Property Inquiry: ${input.propertyAddress}\n\n${input.message}\n\nProperty Link: ${process.env.VITE_APP_ID ? `https://${process.env.VITE_APP_ID}.manus.space/property/${input.propertySlug}` : input.propertySlug}`,
+            }),
+          });
+
+          if (!response.ok) {
+            const errorText = await response.text();
+            throw new Error(`Follow Up Boss API error: ${response.status} ${errorText}`);
+          }
+
+          return { success: true };
+        } catch (error: any) {
+          console.error('Follow Up Boss submission error:', error);
+          throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: `Failed to submit inquiry: ${error.message}` });
+        }
       }),
   }),
 
@@ -494,8 +543,6 @@ Include agent contact information and branding at the end.`;
       }),
   }),
 
-
-
   // Mortgage rates (mock data for now)
   mortgage: router({
     getRates: publicProcedure.query(async () => {
@@ -510,6 +557,39 @@ Include agent contact information and branding at the end.`;
     }),
   }),
 
+  // Settings router
+  settings: router({
+    getFeaturedSettings: publicProcedure
+      .query(async () => {
+        const showForRent = await db.getSetting('featured_show_for_rent');
+        const showForSale = await db.getSetting('featured_show_for_sale');
+        const showSold = await db.getSetting('featured_show_sold');
+        const showRented = await db.getSetting('featured_show_rented');
+
+        return {
+          showForRent: showForRent === 'true' || showForRent === null, // default true
+          showForSale: showForSale === 'true' || showForSale === null, // default true
+          showSold: showSold === 'true',
+          showRented: showRented === 'true',
+        };
+      }),
+
+    updateFeaturedSettings: adminProcedure
+      .input(z.object({
+        showForRent: z.boolean(),
+        showForSale: z.boolean(),
+        showSold: z.boolean(),
+        showRented: z.boolean(),
+      }))
+      .mutation(async ({ input }) => {
+        await db.setSetting('featured_show_for_rent', String(input.showForRent));
+        await db.setSetting('featured_show_for_sale', String(input.showForSale));
+        await db.setSetting('featured_show_sold', String(input.showSold));
+        await db.setSetting('featured_show_rented', String(input.showRented));
+        return { success: true };
+      }),
+  }),
+
   // Social Media Management
   socialMedia: router({
     list: publicProcedure.query(async () => {
@@ -517,20 +597,56 @@ Include agent contact information and branding at the end.`;
     }),
     update: adminProcedure
       .input(z.object({
-        platform: z.string(),
-        url: z.string(),
+        id: z.number(),
+        url: z.string().optional(),
+        visible: z.boolean().optional(),
       }))
       .mutation(async ({ input }) => {
-        await db.updateSocialMedia(input.platform, input.url);
+        await db.updateSocialMedia(input.id, {
+          url: input.url,
+          visible: input.visible,
+        });
         return { success: true };
       }),
-    toggleVisibility: adminProcedure
+  }),
+
+  // Menu Management
+  menu: router({
+    list: publicProcedure.query(async () => {
+      return await db.getAllMenuItems();
+    }),
+    create: adminProcedure
       .input(z.object({
-        platform: z.string(),
-        visible: z.number(),
+        label: z.string(),
+        url: z.string(),
+        order: z.number(),
+        isExternal: z.boolean().default(false),
+        location: z.string().default('main'),
+        visible: z.boolean().default(true),
       }))
       .mutation(async ({ input }) => {
-        await db.toggleSocialMediaVisibility(input.platform, input.visible);
+        const id = await db.createMenuItem(input);
+        return { id };
+      }),
+    update: adminProcedure
+      .input(z.object({
+        id: z.number(),
+        label: z.string().optional(),
+        url: z.string().optional(),
+        order: z.number().optional(),
+        isExternal: z.boolean().optional(),
+        location: z.string().optional(),
+        visible: z.boolean().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        const { id, ...data } = input;
+        await db.updateMenuItem(id, data);
+        return { success: true };
+      }),
+    delete: adminProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        await db.deleteMenuItem(input.id);
         return { success: true };
       }),
   }),
@@ -547,26 +663,24 @@ Include agent contact information and branding at the end.`;
       }),
     create: adminProcedure
       .input(z.object({
-        slug: z.string(),
         title: z.string(),
-        content: z.string().optional(),
+        slug: z.string(),
+        content: z.string(),
         headerImage: z.string().optional(),
-        metaTitle: z.string().optional(),
-        metaDescription: z.string().optional(),
+        published: z.boolean().default(false),
       }))
       .mutation(async ({ input }) => {
-        await db.createPage(input);
-        return { success: true };
+        const id = await db.createPage(input);
+        return { id };
       }),
     update: adminProcedure
       .input(z.object({
         id: z.number(),
         title: z.string().optional(),
+        slug: z.string().optional(),
         content: z.string().optional(),
         headerImage: z.string().optional(),
-        metaTitle: z.string().optional(),
-        metaDescription: z.string().optional(),
-        published: z.number().optional(),
+        published: z.boolean().optional(),
       }))
       .mutation(async ({ input }) => {
         const { id, ...data } = input;
@@ -577,48 +691,6 @@ Include agent contact information and branding at the end.`;
       .input(z.object({ id: z.number() }))
       .mutation(async ({ input }) => {
         await db.deletePage(input.id);
-        return { success: true };
-      }),
-  }),
-
-  // Menu Management
-  menu: router({
-    list: publicProcedure.query(async () => {
-      return await db.getAllMenuItems();
-    }),
-    create: adminProcedure
-      .input(z.object({
-        label: z.string(),
-        url: z.string(),
-        parentId: z.number().optional(),
-        order: z.number().optional(),
-        isExternal: z.number().optional(),
-        icon: z.string().optional(),
-      }))
-      .mutation(async ({ input }) => {
-        await db.createMenuItem(input);
-        return { success: true };
-      }),
-    update: adminProcedure
-      .input(z.object({
-        id: z.number(),
-        label: z.string().optional(),
-        url: z.string().optional(),
-        parentId: z.number().optional(),
-        order: z.number().optional(),
-        isExternal: z.number().optional(),
-        icon: z.string().optional(),
-        visible: z.number().optional(),
-      }))
-      .mutation(async ({ input }) => {
-        const { id, ...data } = input;
-        await db.updateMenuItem(id, data);
-        return { success: true };
-      }),
-    delete: adminProcedure
-      .input(z.object({ id: z.number() }))
-      .mutation(async ({ input }) => {
-        await db.deleteMenuItem(input.id);
         return { success: true };
       }),
   }),

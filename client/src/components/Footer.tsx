@@ -1,23 +1,8 @@
 import { AGENT_INFO, COMPLIANCE_URLS } from "@/const";
-import { Facebook, Instagram, Linkedin, Youtube, Twitter, MessageCircle } from "lucide-react";
-import { TikTok } from "@/components/icons/TikTok";
-import { trpc } from "@/lib/trpc";
+import { Facebook, Instagram, Linkedin, Youtube, Twitter } from "lucide-react";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
-  const { data: socialLinks } = trpc.socialMedia.list.useQuery();
-  
-  const visibleLinks = socialLinks?.filter(link => link.visible === 1) || [];
-  
-  const platformIcons: Record<string, any> = {
-    instagram: Instagram,
-    facebook: Facebook,
-    linkedin: Linkedin,
-    youtube: Youtube,
-    twitter: Twitter,
-    tiktok: TikTok,
-    whatsapp: MessageCircle,
-  };
 
   return (
     <footer className="bg-muted mt-auto">
@@ -61,7 +46,7 @@ export default function Footer() {
             <h3 className="font-semibold mb-4">Legal</h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <a href="/fair-housing" className="hover:text-primary">
+                <a href={COMPLIANCE_URLS.fairHousing} target="_blank" rel="noopener noreferrer" className="hover:text-primary">
                   Fair Housing Notice
                 </a>
               </li>
@@ -71,17 +56,17 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href={COMPLIANCE_URLS.reasonableAccommodation} target="_blank" rel="noopener noreferrer" className="hover:text-primary">
+                <a href={COMPLIANCE_URLS.reasonableAccommodation} className="hover:text-primary">
                   Reasonable Accommodation
                 </a>
               </li>
               <li>
-                <a href={COMPLIANCE_URLS.rentersRights} target="_blank" rel="noopener noreferrer" className="hover:text-primary">
-                  NYC Renter's Rights
+                <a href={COMPLIANCE_URLS.consumerAlert} target="_blank" rel="noopener noreferrer" className="hover:text-primary">
+                  Consumer Alert
                 </a>
               </li>
               <li>
-                <a href="/fare-act" className="hover:text-primary">
+                <a href={COMPLIANCE_URLS.fareAct} target="_blank" rel="noopener noreferrer" className="hover:text-primary">
                   FARE Act (Broker Fees)
                 </a>
               </li>
@@ -91,22 +76,22 @@ export default function Footer() {
           {/* Social Media */}
           <div>
             <h3 className="font-semibold mb-4">Follow Us</h3>
-            <div className="flex gap-4 flex-wrap">
-              {visibleLinks.map((link) => {
-                const Icon = platformIcons[link.platform];
-                return Icon ? (
-                  <a 
-                    key={link.platform}
-                    href={link.url} 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="hover:text-primary"
-                    aria-label={link.platform}
-                  >
-                    <Icon className="h-5 w-5" />
-                  </a>
-                ) : null;
-              })}
+            <div className="flex gap-4">
+              <a href={AGENT_INFO.social.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-primary">
+                <Instagram className="h-5 w-5" />
+              </a>
+              <a href={AGENT_INFO.social.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-primary">
+                <Facebook className="h-5 w-5" />
+              </a>
+              <a href={AGENT_INFO.social.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-primary">
+                <Linkedin className="h-5 w-5" />
+              </a>
+              <a href={AGENT_INFO.social.youtube} target="_blank" rel="noopener noreferrer" className="hover:text-primary">
+                <Youtube className="h-5 w-5" />
+              </a>
+              <a href={AGENT_INFO.social.twitter} target="_blank" rel="noopener noreferrer" className="hover:text-primary">
+                <Twitter className="h-5 w-5" />
+              </a>
             </div>
             <div className="mt-6">
               <a href="/fair-housing" className="inline-block hover:opacity-80 transition-opacity">

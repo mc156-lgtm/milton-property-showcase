@@ -905,77 +905,137 @@
 - [x] Verify featured property images display correctly on homepage
 - [ ] Test IDX widget import workflow from admin page
 
-## Comprehensive Tabbed Admin Interface
+## Minimal Luxury Homepage (Current Task)
+- [x] Create simplified navigation (Home, Listings, About, Compliance only)
+- [x] Create minimal luxury homepage with:
+  - [x] Hero section with Milton's name and title
+  - [x] 3 specific featured properties with Gemini luxury styling
+  - [x] About Milton section with headshot and social links
+  - [x] Footer with compliance links
+- [x] Keep all existing pages intact (no deletions)
+- [ ] Test and save checkpoint
 
-- [x] Create main admin layout with tabbed navigation
-- [ ] Build Pages Editor tab for editing info pages
-- [ ] Build Menu Admin tab for navigation management
-- [ ] Build Header Admin tab for compliance links
-- [ ] Build Footer Admin tab for footer customization
-- [ ] Build Media Library tab for image management
-- [ ] Build Theme Settings tab for design customization
-- [ ] Build SEO Settings tab for meta tags
-- [ ] Build Compliance Documents tab
-- [x] Integrate existing admin pages (Properties, Blog, IDX, Canva, Featured Settings)
+## Fix Featured Properties (Current Task)
+- [x] Update Home.tsx to fetch featured properties from database using tRPC
+- [x] Remove hardcoded static property data
+- [x] Remove "Manhattan • Brooklyn • Queens" text from hero
+- [x] Reduce headshot size in About section
+- [ ] Test dynamic loading
+- [ ] Save checkpoint
 
-## Admin System Expansion
+## Remove View All Listings Button (Current Task)
+- [x] Remove "View All Listings" button from homepage
+- [ ] Save checkpoint
 
-### IDX Field Mapping
-- [x] Document current IDX field mapping (IDX → Database → Display)
-- [x] Expand property database schema to store ALL IDX fields
-- [x] Update IDX sync to import ALL available fields including all images
-- [x] Create field logging to see what IDX Broker provides
-- [ ] Add new fields to property cards and detail views
-- [ ] Create admin interface to control which fields display
+## Update Listings Menu (Current Task)
+- [x] Change Listings menu to dropdown with 3 featured properties
+- [x] Each property links to its detail page
+- [x] Remove direct link to listings page
+- [ ] Save checkpoint
 
-### Page Editor
-- [ ] Create pages database table
-- [ ] Build Pages Editor with markdown support and live preview
-- [ ] Add image upload functionality
-- [ ] Enable editing of About, Buy, Sell, Rent pages
-- [ ] Add header image management
-- [ ] Integrate with existing pages
+## Fix Dropdown and Add Luxury Property Detail (Current Task)
+- [x] Fix Listings dropdown click behavior (links not clickable)
+- [x] Integrate Gemini's luxury property detail page design
+- [x] Test property detail pages
+- [ ] Save checkpoint
 
-### Menu Management
-- [ ] Create menu database table
-- [ ] Build visual menu editor interface
-- [ ] Add/remove menu items functionality
-- [ ] Create submenu/dropdown support
-- [ ] Drag-and-drop reordering
-- [ ] Save menu structure to database
-- [ ] Update Header component to use database menu
+## Luxury Property Detail Page Redesign (Current Task)
+- [ ] Full-screen hero image with photo gallery
+- [ ] Property stats split layout (beds, baths, sqft, price)
+- [ ] Open house info banner (if available)
+- [ ] Description section
+- [ ] Financial details (maintenance for co-op, HOA/common charges/taxes for condo, skip for rentals)
+- [ ] Video tour section (if available)
+- [ ] 3D tour section (if available)
+- [ ] Location map with transit info
+- [ ] Agent contact section with all social links
+- [ ] Test and save checkpoint
 
-### Social Media Manager
-- [ ] Create social media links database table
-- [ ] Build social media admin interface
-- [ ] Add fields for all platforms (Instagram, Twitter, YouTube, Facebook, LinkedIn, TikTok, WhatsApp)
-- [ ] Update Footer to pull from database
-- [ ] Update other components using social links
 
-### Site Structure Admin
-- [ ] Build Header Admin (compliance links, top bar)
-- [ ] Build Footer Admin (links, logos, layout)
-- [ ] Create settings for header/footer customization
+## Luxury Property Detail Page Redesign (Current)
+- [x] Create luxury property detail page with Gemini aesthetic
+- [x] Full-screen hero with photo gallery
+- [x] Property stats split layout
+- [x] Open house info banner
+- [x] Description section
+- [x] Financial details (maintenance/common charges/taxes conditional by property type)
+- [x] Video tour (if available)
+- [x] 3D Matterport tour (if available)
+- [x] Location map with transit info
+- [x] Agent contact with social links
+- [x] Fix database schema to include all financial fields
+- [x] Fix tRPC query signature
+- [ ] Test luxury property detail page
+- [ ] Save checkpoint
 
-### Featured Listings Management
-- [ ] Complete Featured Settings tab
-- [ ] Add property selection interface
-- [ ] Toggle featured status per property
-- [ ] Control listing type visibility
-- [ ] Bulk featured status updates
 
-### Homepage Block Manager
-- [ ] Create homepage section manager
-- [ ] Add/hide/reorder homepage blocks
-- [ ] Edit hero section (image, title, subtitle)
-- [ ] Manage featured listings section
-- [ ] Edit about me section
-- [ ] Manage social media links
-- [ ] Control section visibility
+## Fix Nested Anchor Tag Error (Current)
+- [x] Find and remove nested <a> tags in PropertyDetail.tsx
+- [ ] Test property detail page
+- [ ] Save checkpoint
 
-### Additional Admin Sections
-- [ ] Media Library for file management
-- [ ] Theme Settings (colors, fonts)
-- [ ] SEO Settings per page
-- [ ] Lead Management dashboard
-- [ ] Analytics integration
+
+## Fix Google Maps in PropertyDetail (Current)
+- [x] Replace Gemini's Google Maps implementation with Manus Map component
+- [x] Add property marker to map
+- [x] Add transit stations to map
+- [ ] Test map functionality
+- [ ] Save checkpoint
+
+
+## Property Detail Page Fixes (Current)
+- [x] Capitalize property types (Co-op, Condo, Apartment)
+- [x] Add "For Sale" or "For Rent" labels to property type
+- [x] Fix square feet showing "1" - clean bad data
+- [x] Hide field names when data is missing (only show price)
+- [x] Replace "Let's Make a Move" section with contact form
+- [x] Add contact form with listing reference
+- [x] Add agent info: name, title, phone, email, company address
+- [x] Add social media icons to contact form
+- [x] Configure form to send to mcoste@kwnyc.com
+- [x] Add Follow Up Boss Widget Tracker script to all pages
+- [ ] Request manuslandingpagefollowupboss API secret
+- [ ] Test all changes
+- [ ] Save checkpoint
+- [x] Add borough display to property detail page (Queens, Manhattan, Brooklyn, etc.)
+
+
+## Update Compliance Links (Current)
+- [ ] Upload Fair Housing Notice PDF to S3
+- [ ] Upload SOP PDF to S3
+- [ ] Upload FARE Act PDF to S3
+- [ ] Update Consumer Alert link to open in new tab
+- [ ] Create ADA Disclosure page with formatted content
+- [ ] Update navigation with all new compliance links
+- [ ] Test all compliance links
+- [ ] Save checkpoint
+
+
+## Update Compliance Links (Current)
+- [ ] Upload Fair Housing Notice PDF to S3
+- [ ] Upload SOP PDF to S3
+- [ ] Upload FARE Act PDF to S3
+- [ ] Update Consumer Alert link to open in new tab
+- [ ] Create ADA Disclosure page with formatted content
+- [ ] Update navigation with all new compliance links
+- [ ] Test all compliance links
+- [ ] Save checkpoint
+
+
+## Implement Contact Form Submission (Current)
+- [x] Create tRPC procedure for contact form using manus_fub_landing2 API
+- [x] Update PropertyDetail form to submit via tRPC
+- [ ] Test form submission to mcoste@kwnyc.com
+- [ ] Verify listing reference is included in submission
+
+
+## Update Compliance Links (Current)
+- [x] Upload Fair Housing Notice PDF to S3
+- [x] Upload SOP PDF to S3
+- [x] Upload FARE Act PDF to S3
+- [x] Create ADA Disclosure page with formatted content
+- [x] Update compliance URLs in const.ts
+- [x] Update NavigationMinimal with all compliance links (Fair Housing, SOP, ADA, FARE Act, Consumer Alert)
+- [x] Add ADA Disclosure route to App.tsx
+- [ ] Test all compliance links
+- [ ] Save checkpoint

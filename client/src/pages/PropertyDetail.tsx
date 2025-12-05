@@ -1,55 +1,58 @@
 import { useParams, Link } from "wouter";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
-import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { trpc } from "@/lib/trpc";
-import { MapPin, Bed, Bath, Maximize, Calendar, Building2, ChevronLeft, ChevronRight, X, Phone, Mail, MessageSquare, Video } from "lucide-react";
-import { useState, useEffect } from "react";
-import { AGENT_INFO } from "@/const";
-import { FaFacebook, FaInstagram, FaLinkedin, FaYoutube, FaTwitter, FaWhatsapp } from "react-icons/fa";
+import { Calendar, Train, Wallet, Share2, CheckCircle, Play } from "lucide-react";
+import { useState, FormEvent } from "react";
+import { APP_LOGO } from "@/const";
+import { MapView } from "@/components/Map";
 
 export default function PropertyDetail() {
-  const { slug } = useParams<{ slug: string }>();
+  const { slug } = useParams();
+  const [copied, setCopied] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const [isCarouselOpen, setIsCarouselOpen] = useState(false);
-  const [carouselIndex, setCarouselIndex] = useState(0);
+  const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitSuccess, setSubmitSuccess] = useState(false);
 
   const { data: property, isLoading, error } = trpc.properties.getBySlug.useQuery(
     slug || "",
     { enabled: !!slug }
   );
 
-  // Scroll to top when component mounts
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [slug]);
+  const submitInquiry = trpc.contact.submitPropertyInquiry.useMutation();
 
-  // Handle keyboard navigation in carousel
-  useEffect(() => {
-    if (!isCarouselOpen) return;
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!property) return;
+    setIsSubmitting(true);
+    try {
+      await submitInquiry.mutateAsync({
+        ...formData,
+        propertyAddress: property.address,
+        propertySlug: property.slug,
+      });
+      setSubmitSuccess(true);
+      setFormData({ name: '', email: '', phone: '', message: '' });
+      setTimeout(() => setSubmitSuccess(false), 5000);
+    } catch (error) {
+      console.error('Form submission error:', error);
+      alert('Failed to send inquiry. Please try again or call (917) 416-7433.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "ArrowLeft") {
-        prevCarouselImage();
-      } else if (e.key === "ArrowRight") {
-        nextCarouselImage();
-      } else if (e.key === "Escape") {
-        setIsCarouselOpen(false);
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isCarouselOpen, carouselIndex]);
+  const handleShare = () => {
+    navigator.clipboard.writeText(window.location.href);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
 
   if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
-          <p className="text-muted-foreground">Loading property...</p>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900 mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading property...</p>
         </div>
       </div>
     );
@@ -59,564 +62,564 @@ export default function PropertyDetail() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-2xl font-bold mb-2">Property Not Found</h1>
-          <p className="text-muted-foreground mb-4">The property you're looking for doesn't exist.</p>
-          <Link href="/properties">
-            <Button>Back to Properties</Button>
+          <h1 className="text-2xl font-bold mb-4">Property Not Found</h1>
+          <Link href="/" className="text-blue-600 hover:underline">
+            Return Home
           </Link>
         </div>
       </div>
     );
   }
 
-  // Parse images
-  const images: string[] = [];
-  if (property.localImages) {
-    try {
-      const localImages = JSON.parse(property.localImages);
-      images.push(...localImages);
-    } catch (e) {
-      console.error("Error parsing localImages:", e);
-    }
-  }
-  if (property.localImage && !images.includes(property.localImage)) {
-    images.push(property.localImage);
-  }
-  if (property.images && images.length === 0) {
-    try {
-      const remoteImages = JSON.parse(property.images);
-      images.push(...remoteImages);
-    } catch (e) {
-      console.error("Error parsing images:", e);
-    }
-  }
+  const images = property.localImages ? JSON.parse(property.localImages) : [];
+  const transitStations = property.transitStations ? JSON.parse(property.transitStations) : [];
+  const openHouses = property.openHouses ? JSON.parse(property.openHouses) : [];
+  const amenities = property.amenities ? JSON.parse(property.amenities) : [];
 
-  // Create carousel items (images + video if exists)
-  const carouselItems: Array<{ type: "image" | "video"; url: string }> = images.map(img => ({ type: "image", url: img }));
-  if (property.videoUrl) {
-    carouselItems.push({ type: "video", url: property.videoUrl });
-  }
-
-  const nextImage = () => {
-    setCurrentImageIndex((prev) => (prev + 1) % images.length);
-  };
-
-  const prevImage = () => {
-    setCurrentImageIndex((prev) => (prev - 1 + images.length) % images.length);
-  };
-
-  const openCarousel = (index: number) => {
-    setCarouselIndex(index);
-    setIsCarouselOpen(true);
-  };
-
-  const nextCarouselImage = () => {
-    setCarouselIndex((prev) => (prev + 1) % carouselItems.length);
-  };
-
-  const prevCarouselImage = () => {
-    setCarouselIndex((prev) => (prev - 1 + carouselItems.length) % carouselItems.length);
-  };
-
-  // Parse amenities
-  let amenities: string[] = [];
-  if (property.amenities) {
-    try {
-      amenities = JSON.parse(property.amenities);
-    } catch (e) {
-      console.error("Error parsing amenities:", e);
-    }
-  }
-
-  // Parse transit stations
-  let transitStations: Array<{ name: string; routes: string[]; distance: number }> = [];
-  if (property.transitStations) {
-    try {
-      transitStations = JSON.parse(property.transitStations);
-    } catch (e) {
-      console.error("Error parsing transitStations:", e);
-    }
-  }
-
-  // Get watermark text
-  const getWatermarkText = () => {
-    if (property.rented === 1 || property.status === "rented") return "Rented";
-    if (property.status === "sold") return "Sold";
-    if (property.listingType === "sale") return "For Sale";
-    return "For Rent";
-  };
-
-  // Get watermark color
-  const getWatermarkColor = () => {
-    const status = getWatermarkText();
-    if (status === "Rented") return "bg-yellow-600";
-    if (status === "Sold") return "bg-gray-700";
-    if (status === "For Sale") return "bg-blue-600";
-    return "bg-green-600";
-  };
-
-  // Format amenity text
-  const formatAmenity = (amenity: string) => {
-    return amenity
-      .replace(/_/g, " ")
-      .split(" ")
-      .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
-      .join(" ");
-  };
-
-  // Get subway line color
-  const getSubwayLineColor = (line: string) => {
-    const colors: Record<string, string> = {
-      "1": "bg-red-600", "2": "bg-red-600", "3": "bg-red-600",
-      "4": "bg-green-600", "5": "bg-green-600", "6": "bg-green-600",
-      "7": "bg-purple-600",
-      "A": "bg-blue-600", "C": "bg-blue-600", "E": "bg-blue-600",
-      "B": "bg-orange-600", "D": "bg-orange-600", "F": "bg-orange-600", "M": "bg-orange-600",
-      "N": "bg-yellow-600", "Q": "bg-yellow-600", "R": "bg-yellow-600", "W": "bg-yellow-600",
-      "G": "bg-lime-600",
-      "J": "bg-amber-700", "Z": "bg-amber-700",
-      "L": "bg-gray-500",
-      "S": "bg-gray-600",
-      "LIRR": "bg-indigo-600",
+  // Helper function for subway line styling
+  const getSubwayStyle = (line: string) => {
+    const styles: Record<string, string> = {
+      '1': 'bg-red-600 text-white',
+      '2': 'bg-red-600 text-white',
+      '3': 'bg-red-600 text-white',
+      '4': 'bg-green-600 text-white',
+      '5': 'bg-green-600 text-white',
+      '6': 'bg-green-600 text-white',
+      '7': 'bg-purple-600 text-white',
+      'A': 'bg-blue-600 text-white',
+      'C': 'bg-blue-600 text-white',
+      'E': 'bg-blue-600 text-white',
+      'B': 'bg-orange-500 text-white',
+      'D': 'bg-orange-500 text-white',
+      'F': 'bg-orange-500 text-white',
+      'M': 'bg-orange-500 text-white',
+      'N': 'bg-yellow-500 text-black',
+      'Q': 'bg-yellow-500 text-black',
+      'R': 'bg-yellow-500 text-black',
+      'W': 'bg-yellow-500 text-black',
+      'L': 'bg-gray-600 text-white',
+      'G': 'bg-lime-600 text-white',
+      'J': 'bg-brown-600 text-white',
+      'Z': 'bg-brown-600 text-white',
     };
-    return colors[line] || "bg-gray-600";
-  };
-
-  // Extract video ID from YouTube URL
-  const getYouTubeEmbedUrl = (url: string) => {
-    const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
-    const match = url.match(regExp);
-    const videoId = match && match[2].length === 11 ? match[2] : null;
-    return videoId ? `https://www.youtube.com/embed/${videoId}` : url;
+    return styles[line] || 'bg-gray-500 text-white';
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Image Gallery */}
-      {images.length > 0 && (
-        <div className="relative aspect-[3/2] bg-muted cursor-pointer" onClick={() => openCarousel(currentImageIndex)}>
+    <div className="min-h-screen bg-white">
+      {/* Navigation Override */}
+      <div className="fixed top-0 right-20 z-50 py-6 hidden md:flex gap-6 px-6">
+        <Link href="/" className="text-white mix-blend-difference text-xs font-bold uppercase tracking-widest hover:underline">
+          Back to Home
+        </Link>
+        <button
+          onClick={handleShare}
+          className="text-white mix-blend-difference text-xs font-bold uppercase tracking-widest hover:underline flex items-center gap-2"
+        >
+          {copied ? <CheckCircle size={14} /> : <Share2 size={14} />} Share
+        </button>
+      </div>
+
+      {/* Hero Section with Gallery */}
+      <header className="relative h-screen w-full overflow-hidden">
+        <div className="absolute inset-0">
           <img
-            src={images[currentImageIndex]}
-            alt={`${property.address} - Image ${currentImageIndex + 1}`}
-            className="w-full h-full object-cover"
+            src={images[currentImageIndex] || property.localImage || "/placeholder-property.jpg"}
+            alt={property.address}
+            className="w-full h-full object-cover transition-opacity duration-500"
           />
-          
-          {/* Status Badge - Top Left */}
-          <div className="absolute top-4 left-4 z-10">
-            <div className={`${getWatermarkColor()} text-white px-4 py-2 text-lg font-bold shadow-lg rounded`}>
-              {getWatermarkText()}
+          <div className="absolute inset-0 bg-black/20"></div>
+        </div>
+
+        {/* Image Navigation */}
+        {images.length > 1 && (
+          <div className="absolute bottom-24 left-1/2 transform -translate-x-1/2 flex gap-2 z-20">
+            {images.map((_: string, idx: number) => (
+              <button
+                key={idx}
+                onClick={() => setCurrentImageIndex(idx)}
+                className={`w-2 h-2 rounded-full transition-all ${
+                  idx === currentImageIndex ? "bg-white w-8" : "bg-white/50"
+                }`}
+              />
+            ))}
+          </div>
+        )}
+
+        <div className="relative h-full flex flex-col justify-center items-center text-center text-white px-4 animate-fade-in-up">
+          <h1 className="text-5xl md:text-8xl font-serif mb-6">
+            {property.address.split(",")[0]}
+          </h1>
+          <p className="text-xl font-light tracking-wide mb-8">
+            {property.neighborhood}, New York
+          </p>
+          <p className="text-xs font-bold uppercase tracking-[0.3em]">
+            Keller Williams NYC
+          </p>
+        </div>
+
+        {/* Open House Banner */}
+        {openHouses.length > 0 && (
+          <div className="absolute bottom-0 w-full bg-[#B40101] text-white text-center py-4 z-10">
+            <div className="space-y-2">
+              {openHouses.map((oh: any, idx: number) => (
+                <p key={idx} className="text-sm font-bold uppercase tracking-[0.2em] flex items-center justify-center gap-3">
+                  <Calendar size={18} /> Open House • {oh.date} {oh.startTime} - {oh.endTime}
+                </p>
+              ))}
             </div>
           </div>
-          
-          {/* Click to view hint */}
-          <div className="absolute bottom-4 right-4 z-10 bg-black/60 text-white px-4 py-2 rounded-full text-sm font-medium">
-            Click to view gallery
-          </div>
-          
-          {images.length > 1 && (
-            <>
-              <button
-                onClick={(e) => { e.stopPropagation(); prevImage(); }}
-                className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-3 rounded-full transition z-10"
-              >
-                <ChevronLeft className="h-6 w-6" />
-              </button>
-              <button
-                onClick={(e) => { e.stopPropagation(); nextImage(); }}
-                className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-3 rounded-full transition z-10"
-              >
-                <ChevronRight className="h-6 w-6" />
-              </button>
-              <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-black/60 text-white px-4 py-2 rounded-full text-sm font-medium z-10">
-                {currentImageIndex + 1} / {images.length}
+        )}
+      </header>
+
+      {/* Property Stats Split Layout */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 min-h-[80vh]">
+        <div className="lg:col-span-5 bg-[#F5F0EB] p-12 lg:p-24 flex flex-col justify-center">
+          <span className="text-xs font-bold uppercase tracking-widest text-gray-500 mb-12 block">
+            Your Home
+          </span>
+
+          <h2 className="text-4xl font-serif mb-8 text-gray-900">
+            {property.propertyType
+              ? property.propertyType.split(" ").map((word: string) => 
+                  word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
+                ).join(" ")
+              : "Residence"}{" "}
+            <span className="text-2xl text-gray-600">
+              {property.listingType === "Sale" ? "For Sale" : "For Rent"}
+            </span>
+          </h2>
+
+          <div className="space-y-8 mb-12">
+            <div>
+              <span className="block text-3xl font-serif mb-1">{property.bedrooms || "Studio"}</span>
+              <span className="text-xs uppercase tracking-widest text-gray-500">Bedrooms</span>
+            </div>
+            <div>
+              <span className="block text-3xl font-serif mb-1">{property.bathrooms || "1"}</span>
+              <span className="text-xs uppercase tracking-widest text-gray-500">Bathrooms</span>
+            </div>
+            {property.squareFeet && property.squareFeet > 1 && (
+              <div>
+                <span className="block text-3xl font-serif mb-1">
+                  {property.squareFeet.toLocaleString()}
+                </span>
+                <span className="text-xs uppercase tracking-widest text-gray-500">Square Feet</span>
               </div>
-            </>
-          )}
+            )}
+          </div>
+
+          <div className="mt-auto">
+            <p className="text-4xl font-serif text-gray-900">
+              ${property.price.toLocaleString()}
+            </p>
+          </div>
         </div>
+
+        <div className="lg:col-span-7 h-[50vh] lg:h-auto relative">
+          <img
+            src={images[1] || images[0] || property.localImage || "/placeholder-property.jpg"}
+            className="absolute inset-0 w-full h-full object-cover"
+            alt="Interior"
+          />
+        </div>
+      </section>
+
+      {/* Description Section */}
+      {property.description && (
+        <section className="py-32 px-6 max-w-[1400px] mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+            <div>
+              <h3 className="text-4xl font-serif mb-8 leading-tight">
+                {property.description.substring(0, 100)}...
+              </h3>
+            </div>
+            <div className="prose prose-lg text-gray-600 leading-relaxed">
+              <p>{property.description}</p>
+            </div>
+          </div>
+
+          <div className="mt-32 border-t border-gray-300 pt-16 grid grid-cols-2 md:grid-cols-4 gap-12">
+            <div className="text-center border-r border-gray-300 last:border-r-0">
+              <span className="block text-4xl font-serif mb-2">{property.status || "Active"}</span>
+              <span className="text-xs uppercase tracking-widest text-gray-500">Current Status</span>
+            </div>
+            <div className="text-center border-r border-gray-300 last:border-r-0">
+              <span className="block text-4xl font-serif mb-2">{property.yearBuilt || "N/A"}</span>
+              <span className="text-xs uppercase tracking-widest text-gray-500">Year Built</span>
+            </div>
+            {property.squareFeet && (
+              <div className="text-center border-r border-gray-300 last:border-r-0">
+                <span className="block text-4xl font-serif mb-2">
+                  ${Math.round(property.price / property.squareFeet)}
+                </span>
+                <span className="text-xs uppercase tracking-widest text-gray-500">Price / SqFt</span>
+              </div>
+            )}
+            <div className="text-center">
+              <span className="block text-4xl font-serif mb-2">
+                {property.neighborhood}{property.borough && `, ${property.borough}`}
+              </span>
+              <span className="text-xs uppercase tracking-widest text-gray-500">Location</span>
+            </div>
+          </div>
+        </section>
       )}
 
-      {/* Carousel Modal */}
-      <Dialog open={isCarouselOpen} onOpenChange={setIsCarouselOpen}>
-        <DialogContent className="max-w-[95vw] max-h-[95vh] p-0 bg-black">
-          <DialogTitle className="sr-only">Property Image Gallery</DialogTitle>
-          <div className="relative w-full h-[95vh] flex items-center justify-center">
-            {/* Close button */}
-            <button
-              onClick={() => setIsCarouselOpen(false)}
-              className="absolute top-4 right-4 z-50 bg-black/50 hover:bg-black/70 text-white p-2 rounded-full transition"
-            >
-              <X className="h-6 w-6" />
-            </button>
-
-            {/* Current item */}
-            {carouselItems[carouselIndex] ? (
-              carouselItems[carouselIndex].type === "image" ? (
-                <img
-                  src={carouselItems[carouselIndex].url}
-                  alt={`${property.address} - Image ${carouselIndex + 1}`}
-                  className="max-w-full max-h-full object-contain"
-                />
-              ) : (
-                <div className="w-full h-full flex items-center justify-center p-8">
-                  <iframe
-                    src={getYouTubeEmbedUrl(carouselItems[carouselIndex].url)}
-                    className="w-full max-w-5xl aspect-video"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  />
-                </div>
-              )
-            ) : (
-              <div className="w-full h-full flex items-center justify-center">
-                <p className="text-white text-lg">No media available</p>
-              </div>
-            )}
-
-            {/* Navigation */}
-            {carouselItems.length > 1 && (
-              <>
-                <button
-                  onClick={prevCarouselImage}
-                  className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-4 rounded-full transition z-40"
-                >
-                  <ChevronLeft className="h-8 w-8" />
-                </button>
-                <button
-                  onClick={nextCarouselImage}
-                  className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-4 rounded-full transition z-40"
-                >
-                  <ChevronRight className="h-8 w-8" />
-                </button>
-                <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 bg-black/70 text-white px-6 py-3 rounded-full text-lg font-medium z-40">
-                  {carouselIndex + 1} / {carouselItems.length}
-                  {carouselItems[carouselIndex]?.type === "video" && " (Video)"}
-                </div>
-              </>
-            )}
+      {/* Video Tour Section */}
+      {property.videoUrl && (
+        <section className="w-full h-[80vh] relative group overflow-hidden">
+          <iframe
+            className="w-full h-full object-cover pointer-events-none group-hover:pointer-events-auto transition-opacity duration-700 opacity-90 group-hover:opacity-100"
+            src={`${property.videoUrl}?autoplay=0&controls=1`}
+            title="Video Tour"
+            allowFullScreen
+          ></iframe>
+          <div className="absolute inset-0 bg-black/20 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-500">
+            <div className="w-20 h-20 bg-white/20 backdrop-blur rounded-full flex items-center justify-center border border-white/40 text-white">
+              <Play size={32} fill="currentColor" />
+            </div>
           </div>
-        </DialogContent>
-      </Dialog>
+        </section>
+      )}
 
-      <div className="container py-8">
-        {/* Breadcrumb */}
-        <div className="mb-6">
-          <Link href="/properties">
-            <Button variant="ghost" size="sm" className="gap-2">
-              <ChevronLeft className="h-4 w-4" />
-              Back to Properties
-            </Button>
-          </Link>
-        </div>
+      {/* 3D Tour Section */}
+      {property.matterportUrl && (
+        <section className="py-32 px-6 bg-white">
+          <div className="max-w-[1400px] mx-auto">
+            <div className="mb-12 text-center">
+              <h3 className="text-3xl font-serif mb-4">Virtual Walkthrough</h3>
+              <div className="w-20 h-[1px] bg-gray-300 mx-auto"></div>
+            </div>
+            <div className="w-full h-[80vh] bg-gray-100">
+              <iframe
+                className="w-full h-full"
+                src={property.matterportUrl}
+                title="3D Tour"
+                allowFullScreen
+              ></iframe>
+            </div>
+          </div>
+        </section>
+      )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Main Content */}
-          <div className="lg:col-span-2 space-y-6">
-            {/* Property Header */}
-            <div>
-              <div className="flex items-start justify-between mb-4">
-                <div>
-                  <h1 className="text-4xl font-bold mb-2">${property.price.toLocaleString()}</h1>
-                  <div className="flex items-center gap-4 text-lg text-muted-foreground mb-2">
-                    {property.bedrooms && (
-                      <span className="flex items-center gap-1">
-                        <Bed className="h-5 w-5" />
-                        {property.bedrooms} bd
-                      </span>
-                    )}
-                    {property.bathrooms && (
-                      <span className="flex items-center gap-1">
-                        <Bath className="h-5 w-5" />
-                        {property.bathrooms} ba
-                      </span>
-                    )}
-                    {property.squareFeet && (
-                      <span className="flex items-center gap-1">
-                        <Maximize className="h-5 w-5" />
-                        {property.squareFeet.toLocaleString()} sqft
-                      </span>
-                    )}
-                    {getWatermarkText() && (
-                      <span className="font-semibold">- {getWatermarkText()}</span>
-                    )}
-                  </div>
-                  <div className="flex items-center gap-2 text-lg">
-                    <MapPin className="h-5 w-5 text-muted-foreground" />
-                    <span>{property.address}</span>
-                  </div>
-                  {property.neighborhood && (
-                    <p className="text-muted-foreground mt-1">
-                      {property.neighborhood}{property.borough && `, ${property.borough}`}
-                    </p>
-                  )}
-                </div>
-              </div>
-
-              <div className="flex gap-2">
-                {property.featured === 1 && (
-                  <Badge variant="secondary" className="bg-amber-500 text-white">
-                    ⭐ Featured
-                  </Badge>
-                )}
-                {property.propertyType && (
-                  <Badge variant="outline">{property.propertyType}</Badge>
-                )}
-                {property.listingType && (
-                  <Badge variant="outline">
-                    {property.listingType === "sale" ? "For Sale" : "For Rent"}
-                  </Badge>
-                )}
-              </div>
+      {/* Financial Details & Amenities */}
+      <section className="py-32 px-6 bg-[#F5F0EB]">
+        <div className="max-w-[1400px] mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-12">
+            <div className="lg:col-span-1">
+              <h3 className="text-5xl font-serif leading-tight">
+                Property
+                <br />
+                Highlights
+              </h3>
             </div>
 
-            <Separator />
-
-            {/* Description */}
-            {property.description && (
-              <Card>
-                <CardHeader>
-                  <CardTitle>About</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground whitespace-pre-wrap">{property.description}</p>
-                </CardContent>
-              </Card>
-            )}
-
-            {/* Video Embed Section */}
-            {property.videoUrl && (
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Video className="h-5 w-5" />
-                    Video Tour
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="aspect-video">
-                    <iframe
-                      src={getYouTubeEmbedUrl(property.videoUrl)}
-                      className="w-full h-full rounded-lg"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                    />
-                  </div>
-                </CardContent>
-              </Card>
-            )}
-
-            {/* Matterport Virtual Tour */}
-            {property.matterportUrl && (
-              <Card>
-                <CardHeader>
-                  <CardTitle>Virtual Tour</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="aspect-video">
-                    <iframe
-                      src={property.matterportUrl}
-                      className="w-full h-full rounded-lg"
-                      allowFullScreen
-                    />
-                  </div>
-                </CardContent>
-              </Card>
-            )}
-
-            {/* Amenities & Features */}
-            {amenities.length > 0 && (
-              <Card>
-                <CardHeader>
-                  <CardTitle>Home Features</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid grid-cols-2 gap-3">
-                    {amenities.map((amenity, index) => (
-                      <div key={index} className="flex items-center gap-2">
-                        <div className="h-2 w-2 rounded-full bg-primary"></div>
-                        <span>{formatAmenity(amenity)}</span>
-                      </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            )}
-
-            {/* Property Details */}
-            <Card>
-              <CardHeader>
-                <CardTitle>Property Details</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="grid grid-cols-2 gap-4">
-                  {property.yearBuilt && (
-                    <div>
-                      <p className="text-sm text-muted-foreground">Year Built</p>
-                      <p className="font-medium">{property.yearBuilt}</p>
-                    </div>
-                  )}
-                  {property.daysOnMarket && (
-                    <div>
-                      <p className="text-sm text-muted-foreground">Days on Market</p>
-                      <p className="font-medium">{property.daysOnMarket} days</p>
-                    </div>
-                  )}
-                  {property.roomCount && (
-                    <div>
-                      <p className="text-sm text-muted-foreground">Total Rooms</p>
-                      <p className="font-medium">{property.roomCount}</p>
-                    </div>
-                  )}
-                  {property.propertyType && (
-                    <div>
-                      <p className="text-sm text-muted-foreground">Property Type</p>
-                      <p className="font-medium">{property.propertyType}</p>
-                    </div>
-                  )}
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Building Info */}
-            {property.buildingAddress && (
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Building2 className="h-5 w-5" />
-                    About the Building
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-2">
-                    <div>
-                      <p className="font-semibold">{property.buildingAddress}</p>
-                      <p className="text-sm text-muted-foreground">
-                        {property.buildingAddress.replace(/,\s*,/g, ",")}
+            <div className="lg:col-span-3">
+              {/* Amenities */}
+              {amenities.length > 0 && (
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-20">
+                  {amenities.slice(0, 3).map((amenity: string, i: number) => (
+                    <div key={i} className="border-t border-black pt-6">
+                      <h4 className="text-xl font-serif mb-4">{amenity}</h4>
+                      <p className="text-gray-600 text-sm leading-relaxed">
+                        Enjoy premium features designed for modern living.
                       </p>
                     </div>
-                  </div>
-                </CardContent>
-              </Card>
-            )}
+                  ))}
+                </div>
+              )}
 
-            {/* Transit */}
-            {transitStations.length > 0 && (
-              <Card>
-                <CardHeader>
-                  <CardTitle>Transit</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-4">
-                    <div className="grid grid-cols-1 gap-3">
-                      <div className="grid grid-cols-12 gap-2 text-sm font-semibold text-muted-foreground pb-2 border-b">
-                        <div className="col-span-5">Lines</div>
-                        <div className="col-span-4">Station</div>
-                        <div className="col-span-3 text-right">Distance (mi)</div>
+              {/* Financial Details - Conditional by Property Type */}
+              {(property.maintenance || property.commonCharges || property.taxAnnualAmount) && (
+                <div className="pt-12 border-t border-black">
+                  <h4 className="text-2xl font-serif mb-8 flex items-center gap-2">
+                    <Wallet className="text-gray-400" size={24} /> Monthly Financials
+                  </h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    {/* Co-op: Show Maintenance */}
+                    {property.propertyType?.toLowerCase().includes("co-op") && property.maintenance && (
+                      <div className="flex justify-between items-center border-b border-gray-300 pb-4">
+                        <span className="text-gray-600 uppercase tracking-widest text-xs">
+                          Monthly Maintenance
+                        </span>
+                        <span className="font-serif text-2xl">${property.maintenance.toLocaleString()}</span>
                       </div>
-                      {transitStations.slice(0, 5).map((station, index) => (
-                        <div key={index} className="grid grid-cols-12 gap-2 items-center">
-                          <div className="col-span-5 flex flex-wrap gap-1">
-                            {station.routes?.map((route, idx) => (
-                              <Badge
-                                key={idx}
-                                className={`${getSubwayLineColor(route)} text-white font-bold px-2 py-0.5 text-xs`}
-                              >
-                                {route}
-                              </Badge>
-                            ))}
+                    )}
+
+                    {/* Condo: Show Common Charges & HOA */}
+                    {property.propertyType?.toLowerCase().includes("condo") && (
+                      <>
+                        {property.commonCharges && (
+                          <div className="flex justify-between items-center border-b border-gray-300 pb-4">
+                            <span className="text-gray-600 uppercase tracking-widest text-xs">
+                              Common Charges
+                            </span>
+                            <span className="font-serif text-2xl">
+                              ${property.commonCharges.toLocaleString()}
+                            </span>
                           </div>
-                          <div className="col-span-4 text-sm">
-                            {station.name}
-                          </div>
-                          <div className="col-span-3 text-sm text-right">
-                            {station.distance ? Number(station.distance).toFixed(2) : "N/A"}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            )}
-          </div>
+                        )}
+                      </>
+                    )}
 
-          {/* Sidebar - Contact Agent */}
-          <div className="lg:col-span-1">
-            <Card className="sticky top-4">
-              <CardHeader>
-                <CardTitle>Contact Agent</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                {/* Agent Photo */}
-                <div className="flex flex-col items-center">
-                  <img
-                    src="/milton-headshot.jpg"
-                    alt={AGENT_INFO.name}
-                    className="w-32 h-32 rounded-full object-cover mb-3"
-                    onError={(e) => {
-                      e.currentTarget.src = "https://ui-avatars.com/api/?name=" + encodeURIComponent(AGENT_INFO.name) + "&size=128&background=0D8ABC&color=fff";
-                    }}
-                  />
-                  <h3 className="font-semibold text-lg">{AGENT_INFO.name}</h3>
-                  <p className="text-sm text-muted-foreground text-center">{AGENT_INFO.title}</p>
-                  <p className="text-sm text-muted-foreground text-center">{AGENT_INFO.company}</p>
-                </div>
-
-                {/* Contact Buttons */}
-                <div className="space-y-2">
-                  <Button className="w-full gap-2" asChild>
-                    <a href={`tel:${AGENT_INFO.phone}`}>
-                      <Phone className="h-4 w-4" />
-                      {AGENT_INFO.phone}
-                    </a>
-                  </Button>
-                  <Button variant="outline" className="w-full gap-2" asChild>
-                    <a href={`mailto:${AGENT_INFO.email}`}>
-                      <Mail className="h-4 w-4" />
-                      Email
-                    </a>
-                  </Button>
-                  <Button variant="outline" className="w-full gap-2" asChild>
-                    <a href={`https://wa.me/${AGENT_INFO.whatsapp}`} target="_blank" rel="noopener noreferrer">
-                      <FaWhatsapp className="h-4 w-4" />
-                      WhatsApp
-                    </a>
-                  </Button>
-                  <Button variant="outline" className="w-full gap-2" asChild>
-                    <a href={AGENT_INFO.calendlyUrl} target="_blank" rel="noopener noreferrer">
-                      <Calendar className="h-4 w-4" />
-                      Schedule Showing
-                    </a>
-                  </Button>
-                </div>
-
-                <Separator />
-
-                {/* Social Links */}
-                <div>
-                  <p className="text-sm font-semibold mb-3">Follow Me</p>
-                  <div className="flex gap-3 justify-center">
-                    <a href={AGENT_INFO.social.instagram} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition">
-                      <FaInstagram className="h-5 w-5" />
-                    </a>
-                    <a href={AGENT_INFO.social.facebook} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition">
-                      <FaFacebook className="h-5 w-5" />
-                    </a>
-                    <a href={AGENT_INFO.social.linkedin} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition">
-                      <FaLinkedin className="h-5 w-5" />
-                    </a>
-                    <a href={AGENT_INFO.social.youtube} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition">
-                      <FaYoutube className="h-5 w-5" />
-                    </a>
-                    <a href={AGENT_INFO.social.twitter} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition">
-                      <FaTwitter className="h-5 w-5" />
-                    </a>
+                    {/* Property Tax (for Sales only) */}
+                    {property.listingType === "Sale" && property.taxAnnualAmount && (
+                      <div className="flex justify-between items-center border-b border-gray-300 pb-4">
+                        <span className="text-gray-600 uppercase tracking-widest text-xs">
+                          Monthly Taxes
+                        </span>
+                        <span className="font-serif text-2xl">
+                          ${Math.round(property.taxAnnualAmount / 12).toLocaleString()}
+                        </span>
+                      </div>
+                    )}
                   </div>
                 </div>
-              </CardContent>
-            </Card>
+              )}
+            </div>
           </div>
         </div>
-      </div>
+      </section>
+
+      {/* Location Map & Transit */}
+      <section className="grid grid-cols-1 lg:grid-cols-2 min-h-[70vh] bg-white">
+        <div className="relative h-[50vh] lg:h-auto">
+          <MapView
+            initialCenter={{
+              lat: parseFloat(property.latitude || "40.7128"),
+              lng: parseFloat(property.longitude || "-74.0060"),
+            }}
+            initialZoom={15}
+            onMapReady={(map: any) => {
+              // Add property marker
+              new google.maps.Marker({
+                position: {
+                  lat: parseFloat(property.latitude || "40.7128"),
+                  lng: parseFloat(property.longitude || "-74.0060"),
+                },
+                map,
+                title: property.address,
+                icon: {
+                  path: google.maps.SymbolPath.CIRCLE,
+                  scale: 10,
+                  fillColor: "#DC2626",
+                  fillOpacity: 1,
+                  strokeColor: "#fff",
+                  strokeWeight: 2,
+                },
+              });
+
+              // Add transit station markers
+              transitStations.forEach((station: any) => {
+                if (station.lat && station.lng) {
+                  new google.maps.Marker({
+                    position: { lat: station.lat, lng: station.lng },
+                    map,
+                    title: station.name,
+                    icon: {
+                      path: google.maps.SymbolPath.CIRCLE,
+                      scale: 6,
+                      fillColor: "#2563EB",
+                      fillOpacity: 1,
+                      strokeColor: "#fff",
+                      strokeWeight: 1,
+                    },
+                  });
+                }
+              });
+            }}
+          />
+        </div>
+
+        <div className="p-12 lg:p-24 flex flex-col bg-[#F5F0EB] overflow-y-auto">
+          <span className="text-xs font-bold uppercase tracking-widest text-gray-500 mb-8">
+            Location Details
+          </span>
+
+          {/* Transit Section */}
+          {transitStations.length > 0 && (
+            <div className="mb-12">
+              <h3 className="text-2xl font-serif mb-6 flex items-center gap-2">
+                <Train className="text-gray-800" /> Transportation
+              </h3>
+              <div className="space-y-4">
+                {transitStations.map((t: any, idx: number) => (
+                  <div
+                    key={idx}
+                    className="flex items-center justify-between border-b border-gray-300 pb-3 last:border-0"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="flex gap-1 flex-wrap">
+                        {t.lines?.map((line: string) => (
+                          <span
+                            key={line}
+                            className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold shadow-sm ${getSubwayStyle(
+                              line
+                            )}`}
+                          >
+                            {line}
+                          </span>
+                        ))}
+                      </div>
+                      <span className="font-bold text-sm">{t.name}</span>
+                    </div>
+                    <span className="text-xs text-gray-500">{t.distance}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Agent Contact Section */}
+      <section className="relative min-h-[90vh] flex items-center">
+        <div className="absolute inset-0 w-full h-full">
+          <img
+            src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1600&q=80"
+            className="w-full h-full object-cover"
+            alt="Exterior"
+          />
+        </div>
+
+        <div className="relative z-10 container mx-auto px-6 flex justify-end">
+          <div className="bg-white p-12 lg:p-20 max-w-xl shadow-2xl">
+            <h2 className="text-5xl font-serif mb-8 leading-tight">
+              Interested in<br />this property?
+            </h2>
+            <p className="text-gray-600 mb-8 leading-relaxed">
+              Contact me about <strong>{property.address}</strong>
+            </p>
+
+            {/* Contact Form */}
+            {submitSuccess && (
+              <div className="mb-4 p-4 bg-green-50 border border-green-200 text-green-800">
+                Thank you! Your inquiry has been sent successfully.
+              </div>
+            )}
+            <form onSubmit={handleSubmit} className="space-y-4 mb-8">
+              <input
+                type="text"
+                placeholder="Your Name"
+                value={formData.name}
+                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                className="w-full px-4 py-3 border border-gray-300 focus:border-[#B40101] focus:outline-none transition-colors"
+                required
+                disabled={isSubmitting}
+              />
+              <input
+                type="email"
+                placeholder="Your Email"
+                value={formData.email}
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                className="w-full px-4 py-3 border border-gray-300 focus:border-[#B40101] focus:outline-none transition-colors"
+                required
+                disabled={isSubmitting}
+              />
+              <input
+                type="tel"
+                placeholder="Your Phone"
+                value={formData.phone}
+                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                className="w-full px-4 py-3 border border-gray-300 focus:border-[#B40101] focus:outline-none transition-colors"
+                disabled={isSubmitting}
+              />
+              <textarea
+                placeholder="Message"
+                rows={4}
+                value={formData.message}
+                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                className="w-full px-4 py-3 border border-gray-300 focus:border-[#B40101] focus:outline-none transition-colors resize-none"
+                required
+                disabled={isSubmitting}
+              ></textarea>
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="w-full bg-[#B40101] text-white py-4 font-bold uppercase tracking-widest hover:bg-[#8B0000] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {isSubmitting ? 'Sending...' : 'Send Inquiry'}
+              </button>
+            </form>
+
+            <div className="border-t border-gray-200 pt-8">
+              <div className="flex items-center gap-4 mb-2">
+                <img
+                  src={APP_LOGO}
+                  className="w-12 h-12 rounded-full object-cover"
+                  alt="Milton Coste"
+                />
+                <div>
+                  <p className="font-serif text-lg">Milton Coste</p>
+                  <p className="text-xs uppercase tracking-widest text-gray-500">
+                    Licensed Real Estate Associate Broker
+                  </p>
+                </div>
+              </div>
+              <div className="mt-4 space-y-2">
+                <p className="text-sm text-gray-600">
+                  <a href="tel:9174167433" className="hover:text-[#B40101] transition-colors">
+                    (917) 416-7433
+                  </a>
+                </p>
+                <p className="text-sm text-gray-600">
+                  <a href="mailto:mcoste@kwnyc.com" className="hover:text-[#B40101] transition-colors">
+                    mcoste@kwnyc.com
+                  </a>
+                </p>
+                <p className="text-[10px] text-gray-400 uppercase tracking-widest mt-4">
+                  Keller Williams NYC • New York, NY
+                </p>
+              </div>
+
+              {/* Social Links */}
+              <div className="mt-6 flex gap-4">
+                <a
+                  href="https://www.instagram.com/miltoncoste"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-gray-400 hover:text-[#B40101] transition-colors text-xs uppercase tracking-widest"
+                >
+                  Instagram
+                </a>
+                <a
+                  href="https://www.tiktok.com/@miltoncoste"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-gray-400 hover:text-[#B40101] transition-colors text-xs uppercase tracking-widest"
+                >
+                  TikTok
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/miltoncoste"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-gray-400 hover:text-[#B40101] transition-colors text-xs uppercase tracking-widest"
+                >
+                  LinkedIn
+                </a>
+                <a
+                  href="https://www.facebook.com/miltoncoste"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-gray-400 hover:text-[#B40101] transition-colors text-xs uppercase tracking-widest"
+                >
+                  Facebook
+                </a>
+                <a
+                  href="https://www.youtube.com/@miltoncoste"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-gray-400 hover:text-[#B40101] transition-colors text-xs uppercase tracking-widest"
+                >
+                  YouTube
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
