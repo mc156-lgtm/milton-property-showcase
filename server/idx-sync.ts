@@ -363,9 +363,11 @@ export async function importSelectedProperties(
     }
 
     // Filter to only selected properties
-    const selectedProperties = allProperties.filter(prop => 
-      propertyIds.includes(prop.idxID || prop.listingID || prop.mlsNum)
-    );
+    const selectedProperties = allProperties.filter(prop => {
+      if (!prop) return false;
+      const propId = prop.idxID || prop.listingID || prop.mlsNum || prop.id;
+      return propId && propertyIds.includes(String(propId));
+    });
 
     console.log(`[IDX Sync] Importing ${selectedProperties.length} selected properties`);
 

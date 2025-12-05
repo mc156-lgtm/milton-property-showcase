@@ -129,8 +129,9 @@ export const appRouter = router({
             }
           }
 
-          // Check for duplicates
-          const propertiesWithDuplicateStatus = await checkDuplicates(properties);
+          // Filter out null/undefined properties and check for duplicates
+          const validProperties = properties.filter(p => p != null);
+          const propertiesWithDuplicateStatus = await checkDuplicates(validProperties);
           
           return {
             success: true,
