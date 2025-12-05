@@ -992,7 +992,7 @@
 - [x] Add contact form with listing reference
 - [x] Add agent info: name, title, phone, email, company address
 - [x] Add social media icons to contact form
-- [ ] Configure form to send to mcoste@kwnyc.com
+- [x] Configure form to send to mcoste@kwnyc.com
 - [x] Add Follow Up Boss Widget Tracker script to all pages
 - [ ] Request manuslandingpagefollowupboss API secret
 - [ ] Test all changes
@@ -1020,3 +1020,10 @@
 - [ ] Update navigation with all new compliance links
 - [ ] Test all compliance links
 - [ ] Save checkpoint
+
+
+## Implement Contact Form Submission (Current)
+- [x] Create tRPC procedure for contact form using manus_fub_landing2 API
+- [x] Update PropertyDetail form to submit via tRPC
+- [ ] Test form submission to mcoste@kwnyc.com
+- [ ] Verify listing reference is included in submission

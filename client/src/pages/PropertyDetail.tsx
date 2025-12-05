@@ -1,7 +1,7 @@
 import { useParams, Link } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { Calendar, Train, Wallet, Share2, CheckCircle, Play } from "lucide-react";
-import { useState } from "react";
+import { useState, FormEvent } from "react";
 import { APP_LOGO } from "@/const";
 import { MapView } from "@/components/Map";
 
@@ -9,11 +9,37 @@ export default function PropertyDetail() {
   const { slug } = useParams();
   const [copied, setCopied] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitSuccess, setSubmitSuccess] = useState(false);
 
   const { data: property, isLoading, error } = trpc.properties.getBySlug.useQuery(
     slug || "",
     { enabled: !!slug }
   );
+
+  const submitInquiry = trpc.contact.submitPropertyInquiry.useMutation();
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!property) return;
+    setIsSubmitting(true);
+    try {
+      await submitInquiry.mutateAsync({
+        ...formData,
+        propertyAddress: property.address,
+        propertySlug: property.slug,
+      });
+      setSubmitSuccess(true);
+      setFormData({ name: '', email: '', phone: '', message: '' });
+      setTimeout(() => setSubmitSuccess(false), 5000);
+    } catch (error) {
+      console.error('Form submission error:', error);
+      alert('Failed to send inquiry. Please try again or call (917) 416-7433.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   const handleShare = () => {
     navigator.clipboard.writeText(window.location.href);
@@ -467,35 +493,53 @@ export default function PropertyDetail() {
             </p>
 
             {/* Contact Form */}
-            <form className="space-y-4 mb-8">
+            {submitSuccess && (
+              <div className="mb-4 p-4 bg-green-50 border border-green-200 text-green-800">
+                Thank you! Your inquiry has been sent successfully.
+              </div>
+            )}
+            <form onSubmit={handleSubmit} className="space-y-4 mb-8">
               <input
                 type="text"
                 placeholder="Your Name"
+                value={formData.name}
+                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 className="w-full px-4 py-3 border border-gray-300 focus:border-[#B40101] focus:outline-none transition-colors"
                 required
+                disabled={isSubmitting}
               />
               <input
                 type="email"
                 placeholder="Your Email"
+                value={formData.email}
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 className="w-full px-4 py-3 border border-gray-300 focus:border-[#B40101] focus:outline-none transition-colors"
                 required
+                disabled={isSubmitting}
               />
               <input
                 type="tel"
                 placeholder="Your Phone"
+                value={formData.phone}
+                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                 className="w-full px-4 py-3 border border-gray-300 focus:border-[#B40101] focus:outline-none transition-colors"
+                disabled={isSubmitting}
               />
               <textarea
                 placeholder="Message"
                 rows={4}
+                value={formData.message}
+                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                 className="w-full px-4 py-3 border border-gray-300 focus:border-[#B40101] focus:outline-none transition-colors resize-none"
                 required
+                disabled={isSubmitting}
               ></textarea>
               <button
                 type="submit"
-                className="w-full bg-[#B40101] text-white py-4 font-bold uppercase tracking-widest hover:bg-[#8B0000] transition-colors"
+                disabled={isSubmitting}
+                className="w-full bg-[#B40101] text-white py-4 font-bold uppercase tracking-widest hover:bg-[#8B0000] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                Send Inquiry
+                {isSubmitting ? 'Sending...' : 'Send Inquiry'}
               </button>
             </form>
 

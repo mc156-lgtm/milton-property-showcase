@@ -155,6 +155,54 @@ export const appRouter = router({
       }),
   }),
 
+  // Contact form router
+  contact: router({ submitPropertyInquiry: publicProcedure
+      .input(z.object({
+        name: z.string(),
+        email: z.string().email(),
+        phone: z.string().optional(),
+        message: z.string(),
+        propertyAddress: z.string(),
+        propertySlug: z.string(),
+      }))
+      .mutation(async ({ input }) => {        const apiKey = process.env.manus_fub_landing2;
+        if (!apiKey) {
+          throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Follow Up Boss API key not configured' });
+        }
+
+        try {
+          const response = await fetch('https://api.followupboss.com/v1/events', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Basic ${Buffer.from(apiKey + ':').toString('base64')}`,
+            },
+            body: JSON.stringify({
+              source: 'Milton Coste Property Website',
+              type: 'PropertyInquiry',
+              person: {
+                firstName: input.name.split(' ')[0] || input.name,
+                lastName: input.name.split(' ').slice(1).join(' ') || '',
+                emails: [{ value: input.email }],
+                phones: input.phone ? [{ value: input.phone }] : [],
+              },
+              message: `Property Inquiry: ${input.propertyAddress}\n\n${input.message}\n\nProperty Link: ${process.env.VITE_APP_ID ? `https://${process.env.VITE_APP_ID}.manus.space/property/${input.propertySlug}` : input.propertySlug}`,
+            }),
+          });
+
+          if (!response.ok) {
+            const errorText = await response.text();
+            throw new Error(`Follow Up Boss API error: ${response.status} ${errorText}`);
+          }
+
+          return { success: true };
+        } catch (error: any) {
+          console.error('Follow Up Boss submission error:', error);
+          throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: `Failed to submit inquiry: ${error.message}` });
+        }
+      }),
+  }),
+
   // Properties router
   properties: router({
     list: publicProcedure
