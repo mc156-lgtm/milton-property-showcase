@@ -24,8 +24,14 @@ export default function NavigationMinimal() {
           <a href={COMPLIANCE_URLS.standardOperatingProcedure} target="_blank" rel="noopener noreferrer" className="hover:text-gray-900">
             Standard Operating Procedure
           </a>
-          <a href={COMPLIANCE_URLS.reasonableAccommodation} target="_blank" rel="noopener noreferrer" className="hover:text-gray-900">
-            Reasonable Accommodation
+          <Link href={COMPLIANCE_URLS.reasonableAccommodation}>
+            <span className="hover:text-gray-900 cursor-pointer">Reasonable Accommodation</span>
+          </Link>
+          <a href={COMPLIANCE_URLS.fareAct} target="_blank" rel="noopener noreferrer" className="hover:text-gray-900">
+            FARE Act
+          </a>
+          <a href={COMPLIANCE_URLS.consumerAlert} target="_blank" rel="noopener noreferrer" className="hover:text-gray-900">
+            Consumer Alert
           </a>
         </div>
       </div>

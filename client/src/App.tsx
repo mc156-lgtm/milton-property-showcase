@@ -39,6 +39,7 @@ import RentalRequirements from "./pages/RentalRequirements";
 import TransitGuide from "./pages/TransitGuide";
 import MortgageLenders from "./pages/MortgageLenders";
 import ClosedDeals from "./pages/ClosedDeals";
+import ADADisclosure from "./pages/ADADisclosure";
 import Navigation from "./components/Navigation";
 import NavigationMinimal from "./components/NavigationMinimal";
 import Footer from "./components/Footer";
@@ -75,6 +76,7 @@ function Router() {
           <Route path={"/rental-requirements"} component={RentalRequirements} />
           <Route path={"/transit-guide"} component={TransitGuide} />
           <Route path={"/mortgage-lenders"} component={MortgageLenders} />
+          <Route path={"/ada-disclosure"} component={ADADisclosure} />
           <Route path={"/about"} component={About} />
           <Route path={"/contact"} component={Contact} />
           <Route path={"/admin"} component={Admin} />

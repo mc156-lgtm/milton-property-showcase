@@ -22,11 +22,11 @@ export const getLoginUrl = () => {
 
 // Compliance notice URLs
 export const COMPLIANCE_URLS = {
-  fairHousing: 'https://www.hud.gov/program_offices/fair_housing_equal_opp',
-  standardOperatingProcedure: 'https://www.kw.com/agent/miltoncoste',
-  reasonableAccommodation: 'https://www.hud.gov/program_offices/fair_housing_equal_opp/reasonable_accommodations_and_modifications',
-  rentersRights: 'https://www.nyc.gov/site/rentguidelinesboard/resources/tenants-rights.page',
-  consumerProtection: 'https://www.dos.ny.gov/licensing/docs/FairHousingNotice.pdf'
+  fairHousing: 'https://files.manuscdn.com/user_upload_by_module/session_file/87428834/QXeRJjIbzyiSpmNn.pdf',
+  standardOperatingProcedure: 'https://files.manuscdn.com/user_upload_by_module/session_file/87428834/dWgpTCLSzMoSmbZk.pdf',
+  reasonableAccommodation: '/ada-disclosure',
+  fareAct: 'https://files.manuscdn.com/user_upload_by_module/session_file/87428834/AnnmjdkRmdENMzpI.pdf',
+  consumerAlert: 'https://dos.ny.gov/news/consumer-alert-new-york-department-states-division-consumer-protection-reminds-new-yorkers-3'
 };
 
 // Agent contact information

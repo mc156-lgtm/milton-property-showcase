@@ -1027,3 +1027,15 @@
 - [x] Update PropertyDetail form to submit via tRPC
 - [ ] Test form submission to mcoste@kwnyc.com
 - [ ] Verify listing reference is included in submission
+
+
+## Update Compliance Links (Current)
+- [x] Upload Fair Housing Notice PDF to S3
+- [x] Upload SOP PDF to S3
+- [x] Upload FARE Act PDF to S3
+- [x] Create ADA Disclosure page with formatted content
+- [x] Update compliance URLs in const.ts
+- [x] Update NavigationMinimal with all compliance links (Fair Housing, SOP, ADA, FARE Act, Consumer Alert)
+- [x] Add ADA Disclosure route to App.tsx
+- [ ] Test all compliance links
+- [ ] Save checkpoint
