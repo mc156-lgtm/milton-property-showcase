@@ -152,7 +152,7 @@ export async function getAllProperties(filters?: {
     .select()
     .from(properties)
     .where(and(...conditions))
-    .orderBy(desc(properties.createdAt));
+    .orderBy(properties.rented, desc(properties.createdAt));
 }
 
 export async function getPropertyById(id: number) {
