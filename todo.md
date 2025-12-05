@@ -1039,3 +1039,9 @@
 - [x] Add ADA Disclosure route to App.tsx
 - [ ] Test all compliance links
 - [ ] Save checkpoint
+
+## Admin Properties Enhancements
+- [x] Show all property images in admin properties page (not just first one)
+- [x] Add Edit Listing button/link to each property in admin list
+- [x] Test image gallery display
+- [x] Test edit functionality

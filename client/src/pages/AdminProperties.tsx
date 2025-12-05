@@ -120,14 +120,24 @@ export default function AdminProperties() {
                 <Card key={property.id}>
                   <CardContent className="p-6">
                     <div className="flex gap-6">
-                      {/* Image */}
+                      {/* Image Gallery */}
                       {images.length > 0 && (
-                        <div className="w-32 h-32 flex-shrink-0">
-                          <img
-                            src={images[0]}
-                            alt={property.address}
-                            className="w-full h-full object-cover rounded"
-                          />
+                        <div className="w-48 flex-shrink-0">
+                          <div className="grid grid-cols-2 gap-2">
+                            {images.slice(0, 4).map((img: string, idx: number) => (
+                              <img
+                                key={idx}
+                                src={img}
+                                alt={`${property.address} ${idx + 1}`}
+                                className="w-full h-20 object-cover rounded"
+                              />
+                            ))}
+                          </div>
+                          {images.length > 4 && (
+                            <p className="text-xs text-muted-foreground mt-1 text-center">
+                              +{images.length - 4} more
+                            </p>
+                          )}
                         </div>
                       )}
 
@@ -181,9 +191,9 @@ export default function AdminProperties() {
                           </Button>
 
                           <Link href={`/properties/${property.slug}`}>
-                            <Button size="sm" variant="outline">
+                            <Button size="sm" variant="default">
                               <Edit className="h-4 w-4 mr-1" />
-                              View
+                              Edit Listing
                             </Button>
                           </Link>
 
