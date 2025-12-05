@@ -4,7 +4,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
 import { AGENT_INFO } from "@/const";
-import { Phone, Mail, MapPin, Clock, Instagram, Facebook, Linkedin, Youtube, Twitter, Music, MessageCircle } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, Instagram, Facebook, Linkedin, Youtube, Twitter, MessageCircle } from "lucide-react";
+import { TikTok } from "@/components/icons/TikTok";
 import { toast } from "sonner";
 import { trackEvent } from "@/lib/analytics";
 import { trpc } from "@/lib/trpc";
@@ -19,7 +20,7 @@ export default function Contact() {
     linkedin: Linkedin,
     youtube: Youtube,
     twitter: Twitter,
-    tiktok: Music,
+    tiktok: TikTok,
     whatsapp: MessageCircle,
   };
   

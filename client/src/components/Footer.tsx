@@ -1,5 +1,6 @@
 import { AGENT_INFO, COMPLIANCE_URLS } from "@/const";
-import { Facebook, Instagram, Linkedin, Youtube, Twitter, Music, MessageCircle } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Youtube, Twitter, MessageCircle } from "lucide-react";
+import { TikTok } from "@/components/icons/TikTok";
 import { trpc } from "@/lib/trpc";
 
 export default function Footer() {
@@ -14,7 +15,7 @@ export default function Footer() {
     linkedin: Linkedin,
     youtube: Youtube,
     twitter: Twitter,
-    tiktok: Music,
+    tiktok: TikTok,
     whatsapp: MessageCircle,
   };
 

@@ -5,7 +5,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { toast } from "sonner";
-import { Instagram, Twitter, Youtube, Facebook, Linkedin, Music, MessageCircle, Save, Eye, EyeOff } from "lucide-react";
+import { Instagram, Twitter, Youtube, Facebook, Linkedin, MessageCircle, Save, Eye, EyeOff } from "lucide-react";
+import { TikTok } from "@/components/icons/TikTok";
 
 const platformIcons: Record<string, any> = {
   instagram: Instagram,
@@ -13,7 +14,7 @@ const platformIcons: Record<string, any> = {
   youtube: Youtube,
   facebook: Facebook,
   linkedin: Linkedin,
-  tiktok: Music,
+  tiktok: TikTok,
   whatsapp: MessageCircle,
 };
 
