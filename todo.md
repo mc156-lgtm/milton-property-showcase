@@ -929,23 +929,40 @@
 - [ ] Create admin interface to control which fields display
 
 ### Page Editor
-- [ ] Complete Pages Editor with markdown support
+- [ ] Create pages database table
+- [ ] Build Pages Editor with markdown support and live preview
 - [ ] Add image upload functionality
 - [ ] Enable editing of About, Buy, Sell, Rent pages
 - [ ] Add header image management
+- [ ] Integrate with existing pages
 
 ### Menu Management
-- [ ] Build menu editor interface
+- [ ] Create menu database table
+- [ ] Build visual menu editor interface
 - [ ] Add/remove menu items functionality
 - [ ] Create submenu/dropdown support
 - [ ] Drag-and-drop reordering
 - [ ] Save menu structure to database
+- [ ] Update Header component to use database menu
+
+### Social Media Manager
+- [ ] Create social media links database table
+- [ ] Build social media admin interface
+- [ ] Add fields for all platforms (Instagram, Twitter, YouTube, Facebook, LinkedIn, TikTok, WhatsApp)
+- [ ] Update Footer to pull from database
+- [ ] Update other components using social links
+
+### Site Structure Admin
+- [ ] Build Header Admin (compliance links, top bar)
+- [ ] Build Footer Admin (links, logos, layout)
+- [ ] Create settings for header/footer customization
 
 ### Featured Listings Management
 - [ ] Complete Featured Settings tab
 - [ ] Add property selection interface
 - [ ] Toggle featured status per property
 - [ ] Control listing type visibility
+- [ ] Bulk featured status updates
 
 ### Homepage Block Manager
 - [ ] Create homepage section manager

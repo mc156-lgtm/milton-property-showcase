@@ -1,194 +1,246 @@
 import { useState } from "react";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Save, Upload, Eye } from "lucide-react";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "sonner";
-import { Link } from "wouter";
-
-const EDITABLE_PAGES = [
-  { value: "about", label: "About", path: "/about" },
-  { value: "buy", label: "Buy", path: "/buy" },
-  { value: "sell", label: "Sell", path: "/sell" },
-  { value: "rent", label: "Rent", path: "/rent" },
-  { value: "fare-act", label: "FARE Act", path: "/fare-act" },
-  { value: "fair-housing", label: "Fair Housing", path: "/fair-housing" },
-  { value: "coop-vs-condo", label: "Co-op vs Condo", path: "/coop-vs-condo" },
-  { value: "closing-costs", label: "Closing Costs", path: "/closing-costs" },
-  { value: "rental-requirements", label: "Rental Requirements", path: "/rental-requirements" },
-  { value: "transit-guide", label: "Transit Guide", path: "/transit-guide" },
-  { value: "mortgage-lenders", label: "Mortgage Lenders", path: "/mortgage-lenders" },
-  { value: "ada-disclosure", label: "ADA Disclosure", path: "/ada-disclosure" },
-];
+import { Plus, Edit, Trash2, Eye, Save } from "lucide-react";
+import { Streamdown } from "streamdown";
 
 export default function AdminPagesEditor() {
-  const [selectedPage, setSelectedPage] = useState("about");
-  const [title, setTitle] = useState("");
-  const [subtitle, setSubtitle] = useState("");
-  const [content, setContent] = useState("");
-  const [headerImage, setHeaderImage] = useState("");
+  const { data: pages, refetch } = trpc.pages.list.useQuery();
+  const createMutation = trpc.pages.create.useMutation();
+  const updateMutation = trpc.pages.update.useMutation();
+  const deleteMutation = trpc.pages.delete.useMutation();
 
-  const { data: pageData, isLoading } = trpc.pages.getPage.useQuery(selectedPage);
-  
-  const updatePage = trpc.pages.updatePage.useMutation({
-    onSuccess: () => {
-      toast.success("Page updated successfully");
-    },
-    onError: () => {
-      toast.error("Failed to update page");
-    }
+  const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
+  const [editingPage, setEditingPage] = useState<any>(null);
+  const [newPage, setNewPage] = useState({
+    slug: "",
+    title: "",
+    content: "",
+    headerImage: "",
+    metaTitle: "",
+    metaDescription: "",
   });
 
-  // Load page data when selected
-  useState(() => {
-    if (pageData) {
-      setTitle(pageData.title || "");
-      setSubtitle(pageData.subtitle || "");
-      setContent(pageData.content || "");
-      setHeaderImage(pageData.headerImage || "");
+  const handleCreate = async () => {
+    if (!newPage.slug || !newPage.title) {
+      toast.error("Slug and title are required");
+      return;
     }
-  });
 
-  const handleSave = () => {
-    updatePage.mutate({
-      pageKey: selectedPage,
-      title,
-      subtitle,
-      content,
-      headerImage
-    });
+    try {
+      await createMutation.mutateAsync(newPage);
+      toast.success("Page created successfully");
+      setIsCreateDialogOpen(false);
+      setNewPage({
+        slug: "",
+        title: "",
+        content: "",
+        headerImage: "",
+        metaTitle: "",
+        metaDescription: "",
+      });
+      refetch();
+    } catch (error) {
+      toast.error("Failed to create page");
+    }
   };
 
-  const currentPage = EDITABLE_PAGES.find(p => p.value === selectedPage);
+  const handleUpdate = async () => {
+    if (!editingPage) return;
+
+    try {
+      await updateMutation.mutateAsync({
+        id: editingPage.id,
+        title: editingPage.title,
+        content: editingPage.content,
+        headerImage: editingPage.headerImage,
+        metaTitle: editingPage.metaTitle,
+        metaDescription: editingPage.metaDescription,
+      });
+      toast.success("Page updated successfully");
+      setEditingPage(null);
+      refetch();
+    } catch (error) {
+      toast.error("Failed to update page");
+    }
+  };
+
+  const handleDelete = async (id: number, title: string) => {
+    if (!confirm(`Are you sure you want to delete "${title}"?`)) return;
+
+    try {
+      await deleteMutation.mutateAsync({ id });
+      toast.success("Page deleted successfully");
+      refetch();
+    } catch (error) {
+      toast.error("Failed to delete page");
+    }
+  };
 
   return (
     <div className="space-y-6">
-      <Card>
-        <CardHeader>
-          <CardTitle>Pages Editor</CardTitle>
-          <CardDescription>
-            Edit content, headers, and images for your info pages
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          {/* Page Selector */}
-          <div className="space-y-2">
-            <Label>Select Page</Label>
-            <div className="flex gap-2">
-              <Select value={selectedPage} onValueChange={setSelectedPage}>
-                <SelectTrigger>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {EDITABLE_PAGES.map(page => (
-                    <SelectItem key={page.value} value={page.value}>
-                      {page.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              {currentPage && (
-                <Link href={currentPage.path} target="_blank">
-                  <Button variant="outline">
-                    <Eye className="h-4 w-4 mr-2" />
-                    Preview
-                  </Button>
-                </Link>
-              )}
-            </div>
-          </div>
-
-          {/* Page Title */}
-          <div className="space-y-2">
-            <Label htmlFor="title">Page Title</Label>
-            <Input
-              id="title"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder="Enter page title"
-            />
-          </div>
-
-          {/* Page Subtitle */}
-          <div className="space-y-2">
-            <Label htmlFor="subtitle">Subtitle (Optional)</Label>
-            <Input
-              id="subtitle"
-              value={subtitle}
-              onChange={(e) => setSubtitle(e.target.value)}
-              placeholder="Enter page subtitle"
-            />
-          </div>
-
-          {/* Header Image */}
-          <div className="space-y-2">
-            <Label htmlFor="headerImage">Header Image URL</Label>
-            <div className="flex gap-2">
-              <Input
-                id="headerImage"
-                value={headerImage}
-                onChange={(e) => setHeaderImage(e.target.value)}
-                placeholder="/images/header.jpg"
-              />
-              <Button variant="outline" size="icon">
-                <Upload className="h-4 w-4" />
-              </Button>
-            </div>
-            {headerImage && (
-              <div className="mt-2">
-                <img 
-                  src={headerImage} 
-                  alt="Header preview" 
-                  className="w-full h-32 object-cover rounded-md"
+      <div className="flex items-center justify-between">
+        <div>
+          <h2 className="text-2xl font-bold">Pages Editor</h2>
+          <p className="text-muted-foreground">Create and edit content pages with markdown support</p>
+        </div>
+        <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
+          <DialogTrigger asChild>
+            <Button>
+              <Plus className="h-4 w-4 mr-2" />
+              New Page
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="max-w-2xl">
+            <DialogHeader>
+              <DialogTitle>Create New Page</DialogTitle>
+              <DialogDescription>Add a new content page to your website</DialogDescription>
+            </DialogHeader>
+            <div className="space-y-4">
+              <div>
+                <Label htmlFor="new-slug">Slug (URL)</Label>
+                <Input
+                  id="new-slug"
+                  value={newPage.slug}
+                  onChange={(e) => setNewPage(prev => ({ ...prev, slug: e.target.value }))}
+                  placeholder="about-us"
                 />
               </div>
-            )}
-          </div>
+              <div>
+                <Label htmlFor="new-title">Page Title</Label>
+                <Input
+                  id="new-title"
+                  value={newPage.title}
+                  onChange={(e) => setNewPage(prev => ({ ...prev, title: e.target.value }))}
+                  placeholder="About Us"
+                />
+              </div>
+              <div>
+                <Label htmlFor="new-content">Content (Markdown)</Label>
+                <Textarea
+                  id="new-content"
+                  value={newPage.content}
+                  onChange={(e) => setNewPage(prev => ({ ...prev, content: e.target.value }))}
+                  placeholder="Write your content in markdown..."
+                  rows={10}
+                />
+              </div>
+              <Button onClick={handleCreate} disabled={createMutation.isPending}>
+                Create Page
+              </Button>
+            </div>
+          </DialogContent>
+        </Dialog>
+      </div>
 
-          {/* Page Content */}
-          <div className="space-y-2">
-            <Label htmlFor="content">Page Content (Markdown supported)</Label>
-            <Textarea
-              id="content"
-              value={content}
-              onChange={(e) => setContent(e.target.value)}
-              placeholder="Enter page content..."
-              rows={15}
-              className="font-mono text-sm"
-            />
-            <p className="text-xs text-muted-foreground">
-              Supports Markdown formatting: **bold**, *italic*, # headings, - lists, etc.
-            </p>
-          </div>
+      <div className="grid gap-4">
+        {pages?.map((page) => (
+          <Card key={page.id}>
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <div>
+                  <CardTitle>{page.title}</CardTitle>
+                  <CardDescription>/{page.slug}</CardDescription>
+                </div>
+                <div className="flex gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setEditingPage(page)}
+                  >
+                    <Edit className="h-4 w-4 mr-2" />
+                    Edit
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => handleDelete(page.id, page.title)}
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                </div>
+              </div>
+            </CardHeader>
+          </Card>
+        ))}
+      </div>
 
-          {/* Save Button */}
-          <div className="flex justify-end gap-2">
-            <Button onClick={handleSave} disabled={updatePage.isPending}>
-              <Save className="h-4 w-4 mr-2" />
-              {updatePage.isPending ? "Saving..." : "Save Changes"}
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Help Card */}
-      <Card>
-        <CardContent className="p-6">
-          <h3 className="font-semibold mb-2">Markdown Quick Reference</h3>
-          <div className="text-sm text-muted-foreground space-y-1">
-            <p>• **bold text** for bold</p>
-            <p>• *italic text* for italic</p>
-            <p>• # Heading 1, ## Heading 2, ### Heading 3</p>
-            <p>• - List item for bullet points</p>
-            <p>• [Link text](url) for links</p>
-            <p>• ![Alt text](image-url) for images</p>
-          </div>
-        </CardContent>
-      </Card>
+      {/* Edit Dialog */}
+      <Dialog open={!!editingPage} onOpenChange={(open) => !open && setEditingPage(null)}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Edit Page: {editingPage?.title}</DialogTitle>
+          </DialogHeader>
+          {editingPage && (
+            <Tabs defaultValue="edit">
+              <TabsList className="grid w-full grid-cols-2">
+                <TabsTrigger value="edit">Edit</TabsTrigger>
+                <TabsTrigger value="preview">Preview</TabsTrigger>
+              </TabsList>
+              <TabsContent value="edit" className="space-y-4">
+                <div>
+                  <Label htmlFor="edit-title">Page Title</Label>
+                  <Input
+                    id="edit-title"
+                    value={editingPage.title}
+                    onChange={(e) => setEditingPage({ ...editingPage, title: e.target.value })}
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="edit-content">Content (Markdown)</Label>
+                  <Textarea
+                    id="edit-content"
+                    value={editingPage.content || ""}
+                    onChange={(e) => setEditingPage({ ...editingPage, content: e.target.value })}
+                    rows={15}
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="edit-header-image">Header Image URL</Label>
+                  <Input
+                    id="edit-header-image"
+                    value={editingPage.headerImage || ""}
+                    onChange={(e) => setEditingPage({ ...editingPage, headerImage: e.target.value })}
+                    placeholder="https://example.com/image.jpg"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="edit-meta-title">Meta Title (SEO)</Label>
+                  <Input
+                    id="edit-meta-title"
+                    value={editingPage.metaTitle || ""}
+                    onChange={(e) => setEditingPage({ ...editingPage, metaTitle: e.target.value })}
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="edit-meta-description">Meta Description (SEO)</Label>
+                  <Textarea
+                    id="edit-meta-description"
+                    value={editingPage.metaDescription || ""}
+                    onChange={(e) => setEditingPage({ ...editingPage, metaDescription: e.target.value })}
+                    rows={3}
+                  />
+                </div>
+                <Button onClick={handleUpdate} disabled={updateMutation.isPending}>
+                  <Save className="h-4 w-4 mr-2" />
+                  Save Changes
+                </Button>
+              </TabsContent>
+              <TabsContent value="preview" className="prose dark:prose-invert max-w-none">
+                <h1>{editingPage.title}</h1>
+                <Streamdown>{editingPage.content || ""}</Streamdown>
+              </TabsContent>
+            </Tabs>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

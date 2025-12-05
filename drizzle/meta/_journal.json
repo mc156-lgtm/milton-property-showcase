@@ -127,6 +127,13 @@
       "when": 1764972039341,
       "tag": "0017_flippant_sentinel",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "5",
+      "when": 1764972958001,
+      "tag": "0018_happy_deathstrike",
+      "breakpoints": true
     }
   ]
 }

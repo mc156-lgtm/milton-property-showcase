@@ -205,3 +205,56 @@ export const siteSettings = mysqlTable("siteSettings", {
 export type SiteSetting = typeof siteSettings.$inferSelect;
 export type InsertSiteSetting = typeof siteSettings.$inferInsert;
 
+/**
+ * Pages table - stores editable content pages
+ */
+export const pages = mysqlTable("pages", {
+  id: int("id").autoincrement().primaryKey(),
+  slug: varchar("slug", { length: 255 }).notNull().unique(),
+  title: varchar("title", { length: 255 }).notNull(),
+  content: text("content"), // Markdown content
+  headerImage: varchar("headerImage", { length: 500 }),
+  metaTitle: varchar("metaTitle", { length: 255 }),
+  metaDescription: text("metaDescription"),
+  published: tinyint("published").default(1).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Page = typeof pages.$inferSelect;
+export type InsertPage = typeof pages.$inferInsert;
+
+/**
+ * Menu items table - stores navigation menu structure
+ */
+export const menuItems = mysqlTable("menuItems", {
+  id: int("id").autoincrement().primaryKey(),
+  label: varchar("label", { length: 100 }).notNull(),
+  url: varchar("url", { length: 500 }).notNull(),
+  parentId: int("parentId"), // For submenus
+  order: int("order").default(0).notNull(),
+  isExternal: tinyint("isExternal").default(0).notNull(),
+  icon: varchar("icon", { length: 50 }), // Optional icon name
+  visible: tinyint("visible").default(1).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type MenuItem = typeof menuItems.$inferSelect;
+export type InsertMenuItem = typeof menuItems.$inferInsert;
+
+/**
+ * Social media links table
+ */
+export const socialMedia = mysqlTable("socialMedia", {
+  id: int("id").autoincrement().primaryKey(),
+  platform: varchar("platform", { length: 50 }).notNull().unique(), // instagram, twitter, etc
+  url: varchar("url", { length: 500 }).notNull(),
+  visible: tinyint("visible").default(1).notNull(),
+  order: int("order").default(0).notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type SocialMedia = typeof socialMedia.$inferSelect;
+export type InsertSocialMedia = typeof socialMedia.$inferInsert;
+

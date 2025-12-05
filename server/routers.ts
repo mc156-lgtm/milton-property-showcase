@@ -494,32 +494,7 @@ Include agent contact information and branding at the end.`;
       }),
   }),
 
-  // Pages management
-  pages: router({
-    getPage: publicProcedure
-      .input(z.string())
-      .query(async ({ input }) => {
-        const pageData = await db.getSetting(`page_${input}`);
-        if (!pageData) {
-          return { title: "", subtitle: "", content: "", headerImage: "" };
-        }
-        return JSON.parse(pageData);
-      }),
 
-    updatePage: adminProcedure
-      .input(z.object({
-        pageKey: z.string(),
-        title: z.string(),
-        subtitle: z.string().optional(),
-        content: z.string(),
-        headerImage: z.string().optional(),
-      }))
-      .mutation(async ({ input }) => {
-        const { pageKey, ...pageData } = input;
-        await db.setSetting(`page_${pageKey}`, JSON.stringify(pageData));
-        return { success: true };
-      }),
-  }),
 
   // Mortgage rates (mock data for now)
   mortgage: router({
@@ -533,6 +508,119 @@ Include agent contact information and branding at the end.`;
         lastUpdated: new Date().toISOString(),
       };
     }),
+  }),
+
+  // Social Media Management
+  socialMedia: router({
+    list: publicProcedure.query(async () => {
+      return await db.getAllSocialMedia();
+    }),
+    update: adminProcedure
+      .input(z.object({
+        platform: z.string(),
+        url: z.string(),
+      }))
+      .mutation(async ({ input }) => {
+        await db.updateSocialMedia(input.platform, input.url);
+        return { success: true };
+      }),
+    toggleVisibility: adminProcedure
+      .input(z.object({
+        platform: z.string(),
+        visible: z.number(),
+      }))
+      .mutation(async ({ input }) => {
+        await db.toggleSocialMediaVisibility(input.platform, input.visible);
+        return { success: true };
+      }),
+  }),
+
+  // Pages Management
+  pages: router({
+    list: publicProcedure.query(async () => {
+      return await db.getAllPages();
+    }),
+    getBySlug: publicProcedure
+      .input(z.object({ slug: z.string() }))
+      .query(async ({ input }) => {
+        return await db.getPageBySlug(input.slug);
+      }),
+    create: adminProcedure
+      .input(z.object({
+        slug: z.string(),
+        title: z.string(),
+        content: z.string().optional(),
+        headerImage: z.string().optional(),
+        metaTitle: z.string().optional(),
+        metaDescription: z.string().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        await db.createPage(input);
+        return { success: true };
+      }),
+    update: adminProcedure
+      .input(z.object({
+        id: z.number(),
+        title: z.string().optional(),
+        content: z.string().optional(),
+        headerImage: z.string().optional(),
+        metaTitle: z.string().optional(),
+        metaDescription: z.string().optional(),
+        published: z.number().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        const { id, ...data } = input;
+        await db.updatePage(id, data);
+        return { success: true };
+      }),
+    delete: adminProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        await db.deletePage(input.id);
+        return { success: true };
+      }),
+  }),
+
+  // Menu Management
+  menu: router({
+    list: publicProcedure.query(async () => {
+      return await db.getAllMenuItems();
+    }),
+    create: adminProcedure
+      .input(z.object({
+        label: z.string(),
+        url: z.string(),
+        parentId: z.number().optional(),
+        order: z.number().optional(),
+        isExternal: z.number().optional(),
+        icon: z.string().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        await db.createMenuItem(input);
+        return { success: true };
+      }),
+    update: adminProcedure
+      .input(z.object({
+        id: z.number(),
+        label: z.string().optional(),
+        url: z.string().optional(),
+        parentId: z.number().optional(),
+        order: z.number().optional(),
+        isExternal: z.number().optional(),
+        icon: z.string().optional(),
+        visible: z.number().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        const { id, ...data } = input;
+        await db.updateMenuItem(id, data);
+        return { success: true };
+      }),
+    delete: adminProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        await db.deleteMenuItem(input.id);
+        return { success: true };
+      }),
   }),
 });
 

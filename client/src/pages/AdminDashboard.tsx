@@ -13,7 +13,10 @@ import {
   Paintbrush,
   Shield,
   BarChart3,
-  Loader2
+  Loader2,
+  Menu,
+  Share2,
+  FileEdit
 } from "lucide-react";
 import { getLoginUrl } from "@/const";
 
@@ -25,6 +28,9 @@ import AdminCanva from "./AdminCanva";
 import AdminCompliance from "./AdminCompliance";
 
 import AdminAIContent from "./AdminAIContent";
+import AdminSocialMedia from "@/components/admin/AdminSocialMedia";
+import AdminPagesEditor from "@/components/admin/AdminPagesEditor";
+import AdminMenuManager from "@/components/admin/AdminMenuManager";
 
 export default function AdminDashboard() {
   const { user, loading, isAuthenticated } = useAuth();
@@ -88,7 +94,7 @@ export default function AdminDashboard() {
 
         {/* Tabbed Interface */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="grid grid-cols-4 md:grid-cols-8 gap-2 h-auto p-2 bg-background">
+          <TabsList className="grid grid-cols-4 md:grid-cols-11 gap-2 h-auto p-2 bg-background">
             <TabsTrigger value="overview" className="flex flex-col items-center gap-1 py-3">
               <Home className="h-4 w-4" />
               <span className="text-xs">Overview</span>
@@ -120,6 +126,18 @@ export default function AdminDashboard() {
             <TabsTrigger value="compliance" className="flex flex-col items-center gap-1 py-3">
               <Shield className="h-4 w-4" />
               <span className="text-xs">Compliance</span>
+            </TabsTrigger>
+            <TabsTrigger value="pages" className="flex flex-col items-center gap-1 py-3">
+              <FileEdit className="h-4 w-4" />
+              <span className="text-xs">Pages</span>
+            </TabsTrigger>
+            <TabsTrigger value="menu" className="flex flex-col items-center gap-1 py-3">
+              <Menu className="h-4 w-4" />
+              <span className="text-xs">Menu</span>
+            </TabsTrigger>
+            <TabsTrigger value="social" className="flex flex-col items-center gap-1 py-3">
+              <Share2 className="h-4 w-4" />
+              <span className="text-xs">Social</span>
             </TabsTrigger>
           </TabsList>
 
@@ -273,6 +291,21 @@ export default function AdminDashboard() {
           {/* Compliance Tab */}
           <TabsContent value="compliance">
             <AdminCompliance />
+          </TabsContent>
+
+          {/* Pages Editor Tab */}
+          <TabsContent value="pages">
+            <AdminPagesEditor />
+          </TabsContent>
+
+          {/* Menu Management Tab */}
+          <TabsContent value="menu">
+            <AdminMenuManager />
+          </TabsContent>
+
+          {/* Social Media Tab */}
+          <TabsContent value="social">
+            <AdminSocialMedia />
           </TabsContent>
         </Tabs>
       </div>
