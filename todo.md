@@ -914,3 +914,11 @@
   - [x] Footer with compliance links
 - [x] Keep all existing pages intact (no deletions)
 - [ ] Test and save checkpoint
+
+## Fix Featured Properties (Current Task)
+- [x] Update Home.tsx to fetch featured properties from database using tRPC
+- [x] Remove hardcoded static property data
+- [x] Remove "Manhattan • Brooklyn • Queens" text from hero
+- [x] Reduce headshot size in About section
+- [ ] Test dynamic loading
+- [ ] Save checkpoint

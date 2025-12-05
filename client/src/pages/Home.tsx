@@ -1,52 +1,13 @@
 import { Link } from "wouter";
 import { Instagram, Linkedin, Facebook, Youtube } from "lucide-react";
+import { trpc } from "@/lib/trpc";
 
 // Minimal Luxury Homepage - Gemini Style
 // Only: Hero, 3 Featured Properties, About Milton, Social Links
 
 export default function Home() {
-  // Hardcoded 3 specific featured properties as requested
-  const featuredProperties = [
-    {
-      id: 1,
-      address: "715 W 180th Street 24",
-      city: "New York City, New York",
-      neighborhood: "Washington Heights",
-      price: 3950,
-      bedrooms: 3,
-      bathrooms: 1,
-      squareFeet: null,
-      type: "Apartment for Rent",
-      image: "/images/715-w-180th-street-24.jpg",
-      slug: "715-w-180th-street-24-new-york-ny-10033"
-    },
-    {
-      id: 2,
-      address: "34-20 83rd Street 2D",
-      city: "New York, New York",
-      neighborhood: "Jackson Heights",
-      price: 450000,
-      bedrooms: 1,
-      bathrooms: 1,
-      squareFeet: 850,
-      type: "Co-op for Sale",
-      image: "/images/34-20-83rd-street-2d.jpg",
-      slug: "34-20-83rd-street-2d-jackson-heights-ny-11372"
-    },
-    {
-      id: 3,
-      address: "15 Fort Washington Avenue 3A",
-      city: "New York City, New York",
-      neighborhood: "Washington Heights",
-      price: 599999,
-      bedrooms: 3,
-      bathrooms: 1,
-      squareFeet: 1,
-      type: "Co-op for Sale",
-      image: "/images/15-fort-washington-avenue-3a.jpg",
-      slug: "15-fort-washington-avenue-3a-new-york-ny-10032"
-    }
-  ];
+  // Fetch featured properties dynamically from database
+  const { data: properties, isLoading } = trpc.properties.getFeatured.useQuery();
 
   return (
     <div className="min-h-screen bg-white">
@@ -78,10 +39,7 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="relative z-20 p-8 md:p-12 flex justify-between items-end text-white">
-          <div className="hidden md:block text-xs font-bold uppercase tracking-widest opacity-80">
-            Manhattan • Brooklyn • Queens
-          </div>
+        <div className="relative z-20 p-8 md:p-12 flex justify-end items-end text-white">
           <div className="text-xs font-bold uppercase tracking-widest opacity-80">
             (917) 416-7433
           </div>
@@ -98,64 +56,79 @@ export default function Home() {
             <h2 className="text-4xl md:text-5xl font-serif text-[#1A1A1A]">Featured Properties</h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-            {featuredProperties.map((property) => (
-              <Link key={property.id} href={`/properties/${property.slug}`}>
-                <div className="group cursor-pointer">
-                  {/* Property Image */}
-                  <div className="relative aspect-[4/3] bg-gray-200 overflow-hidden mb-6">
-                    <img
-                      src={property.image}
-                      alt={property.address}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                      onError={(e) => {
-                        e.currentTarget.src = '/images/placeholder-property.jpg';
-                      }}
-                    />
-                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-500"></div>
-                    {/* Property Type Label */}
-                    <div className="absolute top-4 left-4 bg-white/95 text-gray-900 px-3 py-1 text-xs font-bold uppercase tracking-wider">
-                      {property.type}
-                    </div>
-                  </div>
+          {isLoading ? (
+            <div className="text-center py-12">
+              <p className="text-gray-500 text-sm uppercase tracking-wider">Loading...</p>
+            </div>
+          ) : properties && properties.length > 0 ? (
+            <>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                {properties.slice(0, 3).map((property) => (
+                  <Link key={property.id} href={`/properties/${property.slug}`}>
+                    <div className="group cursor-pointer">
+                      {/* Property Image */}
+                      <div className="relative aspect-[4/3] bg-gray-200 overflow-hidden mb-6">
+                        {property.images && property.images.length > 0 ? (
+                          <img
+                            src={property.images[0]}
+                            alt={property.address}
+                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                          />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center text-gray-400 text-sm">
+                            No image
+                          </div>
+                        )}
+                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-500"></div>
+                        {/* Property Type Label */}
+                        <div className="absolute top-4 left-4 bg-white/95 text-gray-900 px-3 py-1 text-xs font-bold uppercase tracking-wider">
+                          {property.listingType === 'Rental' ? 'For Rent' : 'For Sale'}
+                        </div>
+                      </div>
 
-                  {/* Property Info */}
-                  <div className="space-y-3">
-                    <h3 className="text-sm font-medium text-gray-800">{property.address}</h3>
-                    <p className="text-xs uppercase tracking-wider text-gray-500">{property.neighborhood}</p>
-                    
-                    <div className="pt-3 border-t border-gray-200">
-                      <p className="text-2xl font-serif text-[#1A1A1A] mb-3">
-                        ${property.price.toLocaleString()}
-                        {property.type.includes('Rent') && <span className="text-base">/mo</span>}
-                      </p>
-                      
-                      <div className="flex items-center gap-4 text-xs uppercase tracking-wider text-gray-600">
-                        {property.bedrooms && (
-                          <span>{property.bedrooms} bed</span>
-                        )}
-                        {property.bathrooms && (
-                          <span>{property.bathrooms} bath</span>
-                        )}
-                        {property.squareFeet && property.squareFeet > 1 && (
-                          <span>{property.squareFeet} sq ft</span>
-                        )}
+                      {/* Property Info */}
+                      <div className="space-y-3">
+                        <h3 className="text-sm font-medium text-gray-800">{property.address}</h3>
+                        <p className="text-xs uppercase tracking-wider text-gray-500">{property.neighborhood}</p>
+                        
+                        <div className="pt-3 border-t border-gray-200">
+                          <p className="text-2xl font-serif text-[#1A1A1A] mb-3">
+                            ${property.price?.toLocaleString()}
+                            {property.listingType === 'Rental' && <span className="text-base">/mo</span>}
+                          </p>
+                          
+                          <div className="flex items-center gap-4 text-xs uppercase tracking-wider text-gray-600">
+                            {property.bedrooms && (
+                              <span>{property.bedrooms} bed</span>
+                            )}
+                            {property.bathrooms && (
+                              <span>{property.bathrooms} bath</span>
+                            )}
+                            {property.squareFeet && property.squareFeet > 1 && (
+                              <span>{property.squareFeet.toLocaleString()} sq ft</span>
+                            )}
+                          </div>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
+                  </Link>
+                ))}
+              </div>
 
-          {/* View All Button */}
-          <div className="text-center">
-            <Link href="/properties">
-              <button className="border-2 border-[#1A1A1A] text-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-white px-8 py-4 text-sm font-bold uppercase tracking-widest transition-all duration-300">
-                View All Listings
-              </button>
-            </Link>
-          </div>
+              {/* View All Button */}
+              <div className="text-center">
+                <Link href="/properties">
+                  <button className="border-2 border-[#1A1A1A] text-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-white px-8 py-4 text-sm font-bold uppercase tracking-widest transition-all duration-300">
+                    View All Listings
+                  </button>
+                </Link>
+              </div>
+            </>
+          ) : (
+            <div className="text-center py-12">
+              <p className="text-gray-500 text-sm">No featured properties available at this time.</p>
+            </div>
+          )}
         </div>
       </section>
 
@@ -163,9 +136,9 @@ export default function Home() {
       <section className="py-20 md:py-32 bg-gray-50">
         <div className="max-w-[1400px] mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-            {/* Headshot */}
-            <div className="lg:col-span-5 relative">
-              <div className="aspect-[3/4] bg-gray-200 relative z-10 overflow-hidden">
+            {/* Headshot - Reduced Size */}
+            <div className="lg:col-span-4 relative">
+              <div className="aspect-[3/4] bg-gray-200 relative z-10 overflow-hidden max-w-sm mx-auto">
                 <img 
                   src="/milton-headshot.jpg" 
                   alt="Milton Coste" 
@@ -173,13 +146,13 @@ export default function Home() {
                 />
               </div>
               {/* Decorative shadow element */}
-              <div className="absolute -bottom-8 -right-8 w-full h-full border border-[#1A1A1A] z-0 hidden md:block"></div>
+              <div className="absolute -bottom-8 -right-8 w-full h-full border border-[#1A1A1A] z-0 hidden md:block max-w-sm mx-auto"></div>
             </div>
             
             <div className="lg:col-span-1"></div>
             
             {/* Bio */}
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-7">
               <h2 className="text-5xl md:text-6xl font-serif mb-8 text-[#1A1A1A]">
                 About<br/>Milton Coste
               </h2>
