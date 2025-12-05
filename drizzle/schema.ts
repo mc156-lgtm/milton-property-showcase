@@ -231,6 +231,7 @@ export const menuItems = mysqlTable("menuItems", {
   id: int("id").autoincrement().primaryKey(),
   label: varchar("label", { length: 100 }).notNull(),
   url: varchar("url", { length: 500 }).notNull(),
+  location: varchar("location", { length: 50 }).default("main").notNull(), // Menu preset/location (main, footer, services, etc.)
   parentId: int("parentId"), // For submenus
   order: int("order").default(0).notNull(),
   isExternal: tinyint("isExternal").default(0).notNull(),

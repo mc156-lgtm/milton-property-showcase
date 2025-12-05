@@ -1,0 +1,1 @@
+ALTER TABLE `menuItems` ADD `location` varchar(50) DEFAULT 'main' NOT NULL;
