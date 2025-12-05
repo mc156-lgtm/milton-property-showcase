@@ -40,6 +40,7 @@ import TransitGuide from "./pages/TransitGuide";
 import MortgageLenders from "./pages/MortgageLenders";
 import ClosedDeals from "./pages/ClosedDeals";
 import Navigation from "./components/Navigation";
+import NavigationMinimal from "./components/NavigationMinimal";
 import Footer from "./components/Footer";
 import { trackPageView } from "./lib/analytics";
 import { useEffect } from "react";
@@ -54,7 +55,7 @@ function Router() {
   
   return (
     <div className="flex flex-col min-h-screen">
-      <Navigation />
+      <NavigationMinimal />
       <main className="flex-1">
         <Switch>
           <Route path={"/"} component={Home} />

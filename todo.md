@@ -904,3 +904,13 @@
 - [x] Add property type labels to featured listings (Apartment for Rent, Condo for Sale, Co-op for Sale)
 - [x] Verify featured property images display correctly on homepage
 - [ ] Test IDX widget import workflow from admin page
+
+## Minimal Luxury Homepage (Current Task)
+- [x] Create simplified navigation (Home, Listings, About, Compliance only)
+- [x] Create minimal luxury homepage with:
+  - [x] Hero section with Milton's name and title
+  - [x] 3 specific featured properties with Gemini luxury styling
+  - [x] About Milton section with headshot and social links
+  - [x] Footer with compliance links
+- [x] Keep all existing pages intact (no deletions)
+- [ ] Test and save checkpoint
