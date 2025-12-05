@@ -938,3 +938,38 @@
 - [x] Integrate Gemini's luxury property detail page design
 - [x] Test property detail pages
 - [ ] Save checkpoint
+
+## Luxury Property Detail Page Redesign (Current Task)
+- [ ] Full-screen hero image with photo gallery
+- [ ] Property stats split layout (beds, baths, sqft, price)
+- [ ] Open house info banner (if available)
+- [ ] Description section
+- [ ] Financial details (maintenance for co-op, HOA/common charges/taxes for condo, skip for rentals)
+- [ ] Video tour section (if available)
+- [ ] 3D tour section (if available)
+- [ ] Location map with transit info
+- [ ] Agent contact section with all social links
+- [ ] Test and save checkpoint
+
+
+## Luxury Property Detail Page Redesign (Current)
+- [x] Create luxury property detail page with Gemini aesthetic
+- [x] Full-screen hero with photo gallery
+- [x] Property stats split layout
+- [x] Open house info banner
+- [x] Description section
+- [x] Financial details (maintenance/common charges/taxes conditional by property type)
+- [x] Video tour (if available)
+- [x] 3D Matterport tour (if available)
+- [x] Location map with transit info
+- [x] Agent contact with social links
+- [x] Fix database schema to include all financial fields
+- [x] Fix tRPC query signature
+- [ ] Test luxury property detail page
+- [ ] Save checkpoint
+
+
+## Fix Nested Anchor Tag Error (Current)
+- [x] Find and remove nested <a> tags in PropertyDetail.tsx
+- [ ] Test property detail page
+- [ ] Save checkpoint
