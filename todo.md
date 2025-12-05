@@ -922,3 +922,7 @@
 - [x] Reduce headshot size in About section
 - [ ] Test dynamic loading
 - [ ] Save checkpoint
+
+## Remove View All Listings Button (Current Task)
+- [x] Remove "View All Listings" button from homepage
+- [ ] Save checkpoint

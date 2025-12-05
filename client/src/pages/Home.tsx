@@ -115,14 +115,7 @@ export default function Home() {
                 ))}
               </div>
 
-              {/* View All Button */}
-              <div className="text-center">
-                <Link href="/properties">
-                  <button className="border-2 border-[#1A1A1A] text-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-white px-8 py-4 text-sm font-bold uppercase tracking-widest transition-all duration-300">
-                    View All Listings
-                  </button>
-                </Link>
-              </div>
+
             </>
           ) : (
             <div className="text-center py-12">
