@@ -315,10 +315,14 @@ export default function AdminProperties() {
                           <Button
                             size="sm"
                             variant={property.featured === 1 ? "default" : "outline"}
-                            onClick={() => updateProperty.mutate({ 
-                              id: property.id, 
-                              data: { featured: property.featured === 1 ? 0 : 1 } 
-                            })}
+                            disabled={updateProperty.isPending}
+                            onClick={() => {
+                              if (updateProperty.isPending) return;
+                              updateProperty.mutate({ 
+                                id: property.id, 
+                                data: { featured: property.featured === 1 ? 0 : 1 } 
+                              });
+                            }}
                           >
                             <Star className="h-4 w-4 mr-1" />
                             {property.featured === 1 ? "Featured" : "Feature"}
@@ -327,10 +331,14 @@ export default function AdminProperties() {
                           <Button
                             size="sm"
                             variant={property.rented === 1 ? "secondary" : "outline"}
-                            onClick={() => updateProperty.mutate({ 
-                              id: property.id, 
-                              data: { rented: property.rented === 1 ? 0 : 1 } 
-                            })}
+                            disabled={updateProperty.isPending}
+                            onClick={() => {
+                              if (updateProperty.isPending) return;
+                              updateProperty.mutate({ 
+                                id: property.id, 
+                                data: { rented: property.rented === 1 ? 0 : 1 } 
+                              });
+                            }}
                           >
                             {property.rented === 1 ? "Mark Available" : "Mark Rented"}
                           </Button>
@@ -345,7 +353,9 @@ export default function AdminProperties() {
                           <Button
                             size="sm"
                             variant="outline"
+                            disabled={duplicateProperty.isPending}
                             onClick={() => {
+                              if (duplicateProperty.isPending) return;
                               if (confirm(`Duplicate ${property.address}?`)) {
                                 duplicateProperty.mutate(property.id);
                               }
@@ -359,7 +369,9 @@ export default function AdminProperties() {
                             size="sm"
                             variant="outline"
                             className="text-destructive hover:text-destructive"
+                            disabled={deleteProperty.isPending}
                             onClick={() => {
+                              if (deleteProperty.isPending) return;
                               if (confirm(`Delete ${property.address}?`)) {
                                 deleteProperty.mutate(property.id);
                               }
