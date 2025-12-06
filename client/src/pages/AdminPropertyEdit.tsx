@@ -19,6 +19,10 @@ export default function AdminPropertyEdit() {
 
   const { data: property, isLoading } = trpc.properties.getById.useQuery(propertyId!, {
     enabled: !!propertyId,
+    refetchOnWindowFocus: false,
+    refetchOnMount: false,
+    refetchOnReconnect: false,
+    staleTime: Infinity,
   });
 
   const updateProperty = trpc.properties.update.useMutation({
