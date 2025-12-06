@@ -6,7 +6,8 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Link, useLocation } from "wouter";
-import { ArrowLeft, Search, Star, Trash2, Edit, CheckSquare, Square, Copy } from "lucide-react";
+import { ArrowLeft, Search, Star, Trash2, Edit, CheckSquare, Square, Copy, Loader2 } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
 import { getLoginUrl } from "@/const";
 
@@ -15,20 +16,72 @@ export default function AdminProperties() {
   const [, setLocation] = useLocation();
   const [search, setSearch] = useState("");
   const [selectedIds, setSelectedIds] = useState<number[]>([]);
-  const [selectAll, setSelectAll] = useState(false);
+  const [statusFilter, setStatusFilter] = useState<string>("all");
 
-  const { data: properties, isLoading, refetch } = trpc.properties.list.useQuery({ 
+  const { data: allProperties, isLoading, refetch } = trpc.properties.list.useQuery({ 
     search,
     availableOnly: false 
   });
 
+  // Filter properties based on status
+  const properties = allProperties?.filter(p => {
+    if (statusFilter === "all") return true;
+    if (statusFilter === "active") return p.rented === 0;
+    if (statusFilter === "rented") return p.rented === 1 && p.status !== "sold";
+    if (statusFilter === "sold") return p.status === "sold";
+    return true;
+  });
+
+  // Handle Select All
+  const handleSelectAll = () => {
+    if (selectedIds.length === properties?.length) {
+      setSelectedIds([]);
+    } else {
+      setSelectedIds(properties?.map(p => p.id) || []);
+    }
+  };
+
+  const isAllSelected = properties && properties.length > 0 && selectedIds.length === properties.length;
+
+  const utils = trpc.useUtils();
+
   const updateProperty = trpc.properties.update.useMutation({
+    onMutate: async (variables) => {
+      // Cancel outgoing refetches
+      await utils.properties.list.cancel();
+      
+      // Snapshot previous value
+      const previousProperties = utils.properties.list.getData();
+      
+      // Optimistically update the cache
+      utils.properties.list.setData(
+        { search, availableOnly: false },
+        (old) => {
+          if (!old) return old;
+          return old.map((p) =>
+            p.id === variables.id ? { ...p, ...variables.data } : p
+          );
+        }
+      );
+      
+      return { previousProperties };
+    },
     onSuccess: () => {
       toast.success("Property updated");
-      refetch();
     },
-    onError: () => {
+    onError: (err, variables, context) => {
+      // Rollback on error
+      if (context?.previousProperties) {
+        utils.properties.list.setData(
+          { search, availableOnly: false },
+          context.previousProperties
+        );
+      }
       toast.error("Failed to update property");
+    },
+    onSettled: () => {
+      // Refetch to ensure sync with server
+      utils.properties.list.invalidate();
     }
   });
 
@@ -106,20 +159,54 @@ export default function AdminProperties() {
           </p>
         </div>
 
-        {/* Search */}
+        {/* Search and Filters */}
         <Card className="mb-6">
           <CardContent className="p-4">
-            <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input
-                placeholder="Search properties by address, neighborhood..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="pl-10"
-              />
+            <div className="flex gap-4 items-center">
+              <div className="relative flex-1">
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input
+                  placeholder="Search properties by address, neighborhood..."
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  className="pl-10"
+                />
+              </div>
+              <Select value={statusFilter} onValueChange={setStatusFilter}>
+                <SelectTrigger className="w-[180px]">
+                  <SelectValue placeholder="Filter by status" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All Properties</SelectItem>
+                  <SelectItem value="active">Active</SelectItem>
+                  <SelectItem value="rented">Rented</SelectItem>
+                  <SelectItem value="sold">Sold</SelectItem>
+                </SelectContent>
+              </Select>
             </div>
           </CardContent>
         </Card>
+
+        {/* Select All Checkbox */}
+        {properties && properties.length > 0 && (
+          <Card className="mb-4">
+            <CardContent className="p-4">
+              <button
+                onClick={handleSelectAll}
+                className="flex items-center gap-2 hover:bg-muted p-2 rounded transition-colors"
+              >
+                {isAllSelected ? (
+                  <CheckSquare className="h-5 w-5 text-primary" />
+                ) : (
+                  <Square className="h-5 w-5 text-muted-foreground" />
+                )}
+                <span className="font-medium">
+                  {isAllSelected ? "Deselect All" : "Select All"} ({properties.length} properties)
+                </span>
+              </button>
+            </CardContent>
+          </Card>
+        )}
 
         {/* Bulk Actions Toolbar */}
         {selectedIds.length > 0 && (
@@ -142,6 +229,7 @@ export default function AdminProperties() {
                   <Button
                     variant="outline"
                     size="sm"
+                    disabled={updateProperty.isPending}
                     onClick={async () => {
                       const ids = [...selectedIds];
                       setSelectedIds([]);
@@ -165,12 +253,17 @@ export default function AdminProperties() {
                       refetch();
                     }}
                   >
-                    <Star className="h-4 w-4 mr-2" />
+                    {updateProperty.isPending ? (
+                      <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                    ) : (
+                      <Star className="h-4 w-4 mr-2" />
+                    )}
                     Mark Featured
                   </Button>
                   <Button
                     variant="outline"
                     size="sm"
+                    disabled={updateProperty.isPending}
                     onClick={async () => {
                       const ids = [...selectedIds];
                       setSelectedIds([]);
@@ -194,11 +287,15 @@ export default function AdminProperties() {
                       refetch();
                     }}
                   >
+                    {updateProperty.isPending ? (
+                      <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                    ) : null}
                     Mark Rented
                   </Button>
                   <Button
                     variant="destructive"
                     size="sm"
+                    disabled={deleteProperty.isPending}
                     onClick={async () => {
                       if (confirm(`Delete ${selectedIds.length} properties?`)) {
                         const ids = [...selectedIds];
@@ -224,7 +321,11 @@ export default function AdminProperties() {
                       }
                     }}
                   >
-                    <Trash2 className="h-4 w-4 mr-2" />
+                    {deleteProperty.isPending ? (
+                      <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                    ) : (
+                      <Trash2 className="h-4 w-4 mr-2" />
+                    )}
                     Delete
                   </Button>
                 </div>
@@ -324,7 +425,11 @@ export default function AdminProperties() {
                               });
                             }}
                           >
-                            <Star className="h-4 w-4 mr-1" />
+                            {updateProperty.isPending ? (
+                              <Loader2 className="h-4 w-4 mr-1 animate-spin" />
+                            ) : (
+                              <Star className="h-4 w-4 mr-1" />
+                            )}
                             {property.featured === 1 ? "Featured" : "Feature"}
                           </Button>
 
@@ -340,6 +445,7 @@ export default function AdminProperties() {
                               });
                             }}
                           >
+                            {updateProperty.isPending && <Loader2 className="h-4 w-4 mr-1 animate-spin" />}
                             {property.rented === 1 ? "Mark Available" : "Mark Rented"}
                           </Button>
 
