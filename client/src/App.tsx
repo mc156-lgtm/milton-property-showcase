@@ -13,6 +13,7 @@ import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Admin from "./pages/Admin";
 import AdminProperties from "./pages/AdminProperties";
+import AdminPropertyEdit from "./pages/AdminPropertyEdit";
 import AdminAIContent from "./pages/AdminAIContent";
 import Neighborhoods from "./pages/Neighborhoods";
 import NeighborhoodsOptionA from "./pages/NeighborhoodsOptionA";
@@ -85,6 +86,7 @@ function Router() {
           <Route path={"/contact"} component={Contact} />
           <Route path={"/admin"} component={Admin} />
           <Route path={"/admin/properties"} component={AdminProperties} />
+          <Route path={"/admin/properties/edit/:id"} component={AdminPropertyEdit} />
           <Route path={"/admin/ai-content"} component={AdminAIContent} />
           <Route path={"/neighborhoods"} component={Neighborhoods} />
           <Route path={"/neighborhoods-option-a"} component={NeighborhoodsOptionA} />

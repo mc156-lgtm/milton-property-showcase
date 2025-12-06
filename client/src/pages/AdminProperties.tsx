@@ -190,7 +190,7 @@ export default function AdminProperties() {
                             {property.rented === 1 ? "Mark Available" : "Mark Rented"}
                           </Button>
 
-                          <Link href={`/properties/${property.slug}`}>
+                          <Link href={`/admin/properties/edit/${property.id}`}>
                             <Button size="sm" variant="default">
                               <Edit className="h-4 w-4 mr-1" />
                               Edit Listing
