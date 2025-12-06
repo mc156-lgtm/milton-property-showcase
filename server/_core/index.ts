@@ -8,7 +8,6 @@ import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
 import canvaOAuthRouter from "../canva-oauth";
-import uploadRouter from "../upload";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -39,8 +38,6 @@ async function startServer() {
   registerOAuthRoutes(app);
   // Canva OAuth routes under /api/canva
   app.use("/api/canva", canvaOAuthRouter);
-  // Upload routes under /api
-  app.use("/api", uploadRouter);
   // tRPC API
   app.use(
     "/api/trpc",

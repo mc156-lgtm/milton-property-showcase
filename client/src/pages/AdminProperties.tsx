@@ -142,11 +142,27 @@ export default function AdminProperties() {
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => {
-                      selectedIds.forEach(id => {
-                        updateProperty.mutate({ id, data: { featured: true } });
-                      });
+                    onClick={async () => {
+                      const ids = [...selectedIds];
                       setSelectedIds([]);
+                      toast.info(`Updating ${ids.length} properties...`);
+                      
+                      let success = 0;
+                      for (const id of ids) {
+                        try {
+                          await updateProperty.mutateAsync({ id, data: { featured: 1 } });
+                          success++;
+                        } catch (error) {
+                          console.error(`Failed to update property ${id}:`, error);
+                        }
+                      }
+                      
+                      if (success === ids.length) {
+                        toast.success(`${success} properties marked as featured`);
+                      } else {
+                        toast.warning(`${success}/${ids.length} properties updated`);
+                      }
+                      refetch();
                     }}
                   >
                     <Star className="h-4 w-4 mr-2" />
@@ -155,11 +171,27 @@ export default function AdminProperties() {
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => {
-                      selectedIds.forEach(id => {
-                        updateProperty.mutate({ id, data: { status: 'rented' } });
-                      });
+                    onClick={async () => {
+                      const ids = [...selectedIds];
                       setSelectedIds([]);
+                      toast.info(`Updating ${ids.length} properties...`);
+                      
+                      let success = 0;
+                      for (const id of ids) {
+                        try {
+                          await updateProperty.mutateAsync({ id, data: { status: 'rented' } });
+                          success++;
+                        } catch (error) {
+                          console.error(`Failed to update property ${id}:`, error);
+                        }
+                      }
+                      
+                      if (success === ids.length) {
+                        toast.success(`${success} properties marked as rented`);
+                      } else {
+                        toast.warning(`${success}/${ids.length} properties updated`);
+                      }
+                      refetch();
                     }}
                   >
                     Mark Rented
@@ -167,12 +199,28 @@ export default function AdminProperties() {
                   <Button
                     variant="destructive"
                     size="sm"
-                    onClick={() => {
+                    onClick={async () => {
                       if (confirm(`Delete ${selectedIds.length} properties?`)) {
-                        selectedIds.forEach(id => {
-                          deleteProperty.mutate(id);
-                        });
+                        const ids = [...selectedIds];
                         setSelectedIds([]);
+                        toast.info(`Deleting ${ids.length} properties...`);
+                        
+                        let success = 0;
+                        for (const id of ids) {
+                          try {
+                            await deleteProperty.mutateAsync(id);
+                            success++;
+                          } catch (error) {
+                            console.error(`Failed to delete property ${id}:`, error);
+                          }
+                        }
+                        
+                        if (success === ids.length) {
+                          toast.success(`${success} properties deleted`);
+                        } else {
+                          toast.warning(`${success}/${ids.length} properties deleted`);
+                        }
+                        refetch();
                       }
                     }}
                   >
