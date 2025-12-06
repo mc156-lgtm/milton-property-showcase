@@ -2,7 +2,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Building2, Home, TrendingUp, Users, FileText, Palette, Shield, RefreshCw } from "lucide-react";
+import { Building2, Home, TrendingUp, Users, FileText, Palette, Shield, RefreshCw, Menu, FileEdit, Share2 } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { getLoginUrl } from "@/const";
 
@@ -194,6 +194,36 @@ export default function Admin() {
               <h3 className="font-serif text-xl font-bold mb-2">IDX Broker Sync</h3>
               <p className="text-muted-foreground text-sm">
                 Import live listings from IDX Broker
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => setLocation('/admin/menu')}>
+            <CardContent className="p-6">
+              <Menu className="h-12 w-12 text-primary mb-4" />
+              <h3 className="font-serif text-xl font-bold mb-2">Menu Builder</h3>
+              <p className="text-muted-foreground text-sm">
+                Manage navigation menu items
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => setLocation('/admin/pages')}>
+            <CardContent className="p-6">
+              <FileEdit className="h-12 w-12 text-primary mb-4" />
+              <h3 className="font-serif text-xl font-bold mb-2">Pages Editor</h3>
+              <p className="text-muted-foreground text-sm">
+                Create and manage custom pages
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => setLocation('/admin/social')}>
+            <CardContent className="p-6">
+              <Share2 className="h-12 w-12 text-primary mb-4" />
+              <h3 className="font-serif text-xl font-bold mb-2">Social Media</h3>
+              <p className="text-muted-foreground text-sm">
+                Manage social media links
               </p>
             </CardContent>
           </Card>

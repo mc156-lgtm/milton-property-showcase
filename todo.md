@@ -1111,3 +1111,27 @@
 - [x] Update sorting to show active listings first using SQL CASE statement
 - [x] Test the new sorting order - active listings now appear first
 - [x] Save checkpoint
+
+
+## Phase 54: URGENT - Restore Lost Admin Features from Rollback (Current)
+- [ ] Identify all admin features that were lost during rollback
+- [ ] Check previous checkpoint (5751810b) for menu editor code
+- [ ] Restore menu editor functionality
+- [ ] Restore social media links editor
+- [ ] Restore pages editor
+- [ ] Restore any other missing admin features
+- [ ] Test all restored features
+- [ ] Save checkpoint with all features intact
+
+
+## Phase 54: URGENT - Restore Missing Admin Features - COMPLETED ✅
+- [x] Identify all missing admin features from previous checkpoints
+- [x] Create database tables (pages, menuItems, socialMedia)
+- [x] Add database functions to db.ts
+- [x] Uncomment routers in routers.ts
+- [x] Restore admin components from old checkpoint
+- [x] Create admin pages (AdminMenu, AdminPages, AdminSocial)
+- [x] Register routes in App.tsx
+- [x] Add dashboard cards to Admin.tsx
+- [x] Test all restored features - all three visible on dashboard
+- [x] Save checkpoint

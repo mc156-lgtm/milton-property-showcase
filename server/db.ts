@@ -1,6 +1,6 @@
 import { eq, desc, asc, and, or, like, gte, lte, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users, properties, buildings, neighborhoods, blogPosts, siteSettings, InsertProperty, InsertBuilding, InsertNeighborhood, InsertBlogPost } from "../drizzle/schema";
+import { InsertUser, users, properties, buildings, neighborhoods, blogPosts, siteSettings, pages, menuItems, socialMedia, InsertProperty, InsertBuilding, InsertNeighborhood, InsertBlogPost } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -418,4 +418,94 @@ export async function getAllSettings() {
   if (!db) return [];
 
   return db.select().from(siteSettings);
+}
+
+
+// ============================================
+// PAGES
+// ============================================
+
+export async function getAllPages() {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(pages).orderBy(pages.title);
+}
+
+export async function getPageBySlug(slug: string) {
+  const db = await getDb();
+  if (!db) return null;
+  const result = await db.select().from(pages).where(eq(pages.slug, slug)).limit(1);
+  return result[0] || null;
+}
+
+export async function createPage(data: { slug: string; title: string; content?: string; headerImage?: string; metaTitle?: string; metaDescription?: string }) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.insert(pages).values(data);
+}
+
+export async function updatePage(id: number, data: Partial<{ title: string; content: string; headerImage: string; metaTitle: string; metaDescription: string; published: number }>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(pages).set(data).where(eq(pages.id, id));
+}
+
+export async function deletePage(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(pages).where(eq(pages.id, id));
+}
+
+// ============================================
+// MENU ITEMS
+// ============================================
+
+export async function getAllMenuItems() {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(menuItems).orderBy(menuItems.order);
+}
+
+export async function createMenuItem(data: { label: string; url: string; parentId?: number; order?: number; isExternal?: number; icon?: string }) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.insert(menuItems).values(data);
+}
+
+export async function updateMenuItem(id: number, data: Partial<{ label: string; url: string; parentId: number; order: number; isExternal: number; icon: string; visible: number }>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(menuItems).set(data).where(eq(menuItems.id, id));
+}
+
+export async function deleteMenuItem(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(menuItems).where(eq(menuItems.id, id));
+}
+
+// ============================================
+// SOCIAL MEDIA
+// ============================================
+
+export async function getAllSocialMedia() {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(socialMedia).orderBy(socialMedia.order);
+}
+
+export async function updateSocialMedia(platform: string, url: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  // Upsert: update if exists, insert if not
+  await db.insert(socialMedia)
+    .values({ platform, url, visible: 1, order: 0 })
+    .onDuplicateKeyUpdate({ set: { url, updatedAt: new Date() } });
+}
+
+export async function toggleSocialMediaVisibility(platform: string, visible: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(socialMedia).set({ visible }).where(eq(socialMedia.platform, platform));
 }

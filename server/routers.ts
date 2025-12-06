@@ -620,110 +620,115 @@ Include agent contact information and branding at the end.`;
       }),
   }),
 
-  // Social Media Management - TEMPORARILY DISABLED (needs socialMedia table functions in db.ts)
-  // socialMedia: router({
-  //   list: publicProcedure.query(async () => {
-  //     return await db.getAllSocialMedia();
-  //   }),
-  //   update: adminProcedure
-  //     .input(z.object({
-  //       id: z.number(),
-  //       url: z.string().optional(),
-  //       visible: z.boolean().optional(),
-  //     }))
-  //     .mutation(async ({ input }) => {
-  //       await db.updateSocialMedia(input.id, {
-  //         url: input.url,
-  //         visible: input.visible,
-  //       });
-  //       return { success: true };
-  //     }),
-  // }),
+  // Social Media Management
+  socialMedia: router({
+    list: publicProcedure.query(async () => {
+      return await db.getAllSocialMedia();
+    }),
+    update: adminProcedure
+      .input(z.object({
+        platform: z.string(),
+        url: z.string(),
+      }))
+      .mutation(async ({ input }) => {
+        await db.updateSocialMedia(input.platform, input.url);
+        return { success: true };
+      }),
+    toggleVisibility: adminProcedure
+      .input(z.object({
+        platform: z.string(),
+        visible: z.number(),
+      }))
+      .mutation(async ({ input }) => {
+        await db.toggleSocialMediaVisibility(input.platform, input.visible);
+        return { success: true };
+      }),
+  }),
 
-  // Menu Management - TEMPORARILY DISABLED (needs menuItems table functions in db.ts)
-  // menu: router({
-  //   list: publicProcedure.query(async () => {
-  //     return await db.getAllMenuItems();
-  //   }),
-  //   create: adminProcedure
-  //     .input(z.object({
-  //       label: z.string(),
-  //       url: z.string(),
-  //       order: z.number(),
-  //       isExternal: z.boolean().default(false),
-  //       location: z.string().default('main'),
-  //       visible: z.boolean().default(true),
-  //     }))
-  //     .mutation(async ({ input }) => {
-  //       const id = await db.createMenuItem(input);
-  //       return { id };
-  //     }),
-  //   update: adminProcedure
-  //     .input(z.object({
-  //       id: z.number(),
-  //       label: z.string().optional(),
-  //       url: z.string().optional(),
-  //       order: z.number().optional(),
-  //       isExternal: z.boolean().optional(),
-  //       location: z.string().optional(),
-  //       visible: z.boolean().optional(),
-  //     }))
-  //     .mutation(async ({ input }) => {
-  //       const { id, ...data } = input;
-  //       await db.updateMenuItem(id, data);
-  //       return { success: true };
-  //     }),
-  //   delete: adminProcedure
-  //     .input(z.object({ id: z.number() }))
-  //     .mutation(async ({ input }) => {
-  //       await db.deleteMenuItem(input.id);
-  //       return { success: true };
-  //     }),
-  // }),
+  // Menu Management
+  menu: router({
+    list: publicProcedure.query(async () => {
+      return await db.getAllMenuItems();
+    }),
+    create: adminProcedure
+      .input(z.object({
+        label: z.string(),
+        url: z.string(),
+        order: z.number(),
+        isExternal: z.number().default(0),
+        visible: z.number().default(1),
+      }))
+      .mutation(async ({ input }) => {
+        await db.createMenuItem(input);
+        return { success: true };
+      }),
+    update: adminProcedure
+      .input(z.object({
+        id: z.number(),
+        label: z.string().optional(),
+        url: z.string().optional(),
+        order: z.number().optional(),
+        isExternal: z.number().optional(),
+        visible: z.number().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        const { id, ...data } = input;
+        await db.updateMenuItem(id, data);
+        return { success: true };
+      }),
+    delete: adminProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        await db.deleteMenuItem(input.id);
+        return { success: true };
+      }),
+  }),
 
-  // Pages Management - TEMPORARILY DISABLED (needs pages table in schema)
-  // pages: router({
-  //   list: publicProcedure.query(async () => {
-  //     return await db.getAllPages();
-  //   }),
-  //   getBySlug: publicProcedure
-  //     .input(z.object({ slug: z.string() }))
-  //     .query(async ({ input }) => {
-  //       return await db.getPageBySlug(input.slug);
-  //     }),
-  //   create: adminProcedure
-  //     .input(z.object({
-  //       title: z.string(),
-  //       slug: z.string(),
-  //       content: z.string(),
-  //       headerImage: z.string().optional(),
-  //       published: z.boolean().default(false),
-  //     }))
-  //     .mutation(async ({ input }) => {
-  //       const id = await db.createPage(input);
-  //       return { id };
-  //     }),
-  //   update: adminProcedure
-  //     .input(z.object({
-  //       id: z.number(),
-  //       title: z.string().optional(),
-  //       slug: z.string().optional(),
-  //       content: z.string().optional(),
-  //       headerImage: z.string().optional(),
-  //       published: z.boolean().optional(),
-  //     }))
-  //     .mutation(async ({ input }) => {
-  //       const { id, ...data } = input;
-  //       await db.updatePage(id, data);
-  //       return { success: true };
-  //     }),
-  //   delete: adminProcedure
-  //     .input(z.object({ id: z.number() }))
-  //     .mutation(async ({ input }) => {
-  //       await db.deletePage(input.id);
-  //       return { success: true };
-  //     }),
-  // }),
+  // Pages Management
+  pages: router({
+    list: publicProcedure.query(async () => {
+      return await db.getAllPages();
+    }),
+    getBySlug: publicProcedure
+      .input(z.object({ slug: z.string() }))
+      .query(async ({ input }) => {
+        return await db.getPageBySlug(input.slug);
+      }),
+    create: adminProcedure
+      .input(z.object({
+        title: z.string(),
+        slug: z.string(),
+        content: z.string().optional(),
+        headerImage: z.string().optional(),
+        metaTitle: z.string().optional(),
+        metaDescription: z.string().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        await db.createPage(input);
+        return { success: true };
+      }),
+    update: adminProcedure
+      .input(z.object({
+        id: z.number(),
+        title: z.string().optional(),
+        content: z.string().optional(),
+        headerImage: z.string().optional(),
+        metaTitle: z.string().optional(),
+        metaDescription: z.string().optional(),
+        published: z.number().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        const { id, ...data } = input;
+        await db.updatePage(id, data);
+        return { success: true };
+      }),
+    delete: adminProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        await db.deletePage(input.id);
+        return { success: true };
+      }),
+  }),
 });
 
 export type AppRouter = typeof appRouter;
