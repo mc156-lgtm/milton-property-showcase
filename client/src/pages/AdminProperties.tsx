@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Link, useLocation } from "wouter";
-import { ArrowLeft, Search, Star, Trash2, Edit } from "lucide-react";
+import { ArrowLeft, Search, Star, Trash2, Edit, CheckSquare, Square, Copy } from "lucide-react";
 import { toast } from "sonner";
 import { getLoginUrl } from "@/const";
 
@@ -14,6 +14,8 @@ export default function AdminProperties() {
   const { user, loading, isAuthenticated } = useAuth();
   const [, setLocation] = useLocation();
   const [search, setSearch] = useState("");
+  const [selectedIds, setSelectedIds] = useState<number[]>([]);
+  const [selectAll, setSelectAll] = useState(false);
 
   const { data: properties, isLoading, refetch } = trpc.properties.list.useQuery({ 
     search,
@@ -37,6 +39,18 @@ export default function AdminProperties() {
     },
     onError: () => {
       toast.error("Failed to delete property");
+    }
+  });
+
+  const duplicateProperty = trpc.properties.duplicate.useMutation({
+    onSuccess: (data) => {
+      toast.success("Property duplicated successfully");
+      refetch();
+      // Optionally navigate to edit the new property
+      // setLocation(`/admin/properties/edit/${data.id}`);
+    },
+    onError: () => {
+      toast.error("Failed to duplicate property");
     }
   });
 
@@ -107,6 +121,70 @@ export default function AdminProperties() {
           </CardContent>
         </Card>
 
+        {/* Bulk Actions Toolbar */}
+        {selectedIds.length > 0 && (
+          <Card className="mb-6 bg-primary/10 border-primary/20">
+            <CardContent className="p-4">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-4">
+                  <span className="font-medium">
+                    {selectedIds.length} {selectedIds.length === 1 ? 'property' : 'properties'} selected
+                  </span>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setSelectedIds([])}
+                  >
+                    Clear Selection
+                  </Button>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      selectedIds.forEach(id => {
+                        updateProperty.mutate({ id, data: { featured: true } });
+                      });
+                      setSelectedIds([]);
+                    }}
+                  >
+                    <Star className="h-4 w-4 mr-2" />
+                    Mark Featured
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      selectedIds.forEach(id => {
+                        updateProperty.mutate({ id, data: { status: 'rented' } });
+                      });
+                      setSelectedIds([]);
+                    }}
+                  >
+                    Mark Rented
+                  </Button>
+                  <Button
+                    variant="destructive"
+                    size="sm"
+                    onClick={() => {
+                      if (confirm(`Delete ${selectedIds.length} properties?`)) {
+                        selectedIds.forEach(id => {
+                          deleteProperty.mutate(id);
+                        });
+                        setSelectedIds([]);
+                      }
+                    }}
+                  >
+                    <Trash2 className="h-4 w-4 mr-2" />
+                    Delete
+                  </Button>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
         {/* Properties List */}
         {isLoading ? (
           <div className="text-center py-12">
@@ -120,6 +198,25 @@ export default function AdminProperties() {
                 <Card key={property.id}>
                   <CardContent className="p-6">
                     <div className="flex gap-6">
+                      {/* Checkbox */}
+                      <div className="flex-shrink-0 pt-1">
+                        <button
+                          onClick={() => {
+                            setSelectedIds(prev => 
+                              prev.includes(property.id)
+                                ? prev.filter(id => id !== property.id)
+                                : [...prev, property.id]
+                            );
+                          }}
+                          className="p-1 hover:bg-muted rounded transition-colors"
+                        >
+                          {selectedIds.includes(property.id) ? (
+                            <CheckSquare className="h-5 w-5 text-primary" />
+                          ) : (
+                            <Square className="h-5 w-5 text-muted-foreground" />
+                          )}
+                        </button>
+                      </div>
                       {/* Image Gallery */}
                       {images.length > 0 && (
                         <div className="w-48 flex-shrink-0">
@@ -196,6 +293,19 @@ export default function AdminProperties() {
                               Edit Listing
                             </Button>
                           </Link>
+
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => {
+                              if (confirm(`Duplicate ${property.address}?`)) {
+                                duplicateProperty.mutate(property.id);
+                              }
+                            }}
+                          >
+                            <Copy className="h-4 w-4 mr-1" />
+                            Duplicate
+                          </Button>
 
                           <Button
                             size="sm"

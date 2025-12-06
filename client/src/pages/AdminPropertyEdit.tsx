@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLocation, useParams } from "wouter";
-import { ArrowLeft, Save } from "lucide-react";
+import { ArrowLeft, Save, Upload, X, Image as ImageIcon } from "lucide-react";
 import { toast } from "sonner";
 import { getLoginUrl } from "@/const";
 
@@ -30,6 +30,9 @@ export default function AdminPropertyEdit() {
       toast.error("Failed to update property");
     },
   });
+
+  const [uploadedImages, setUploadedImages] = useState<string[]>([]);
+  const [uploadingImages, setUploadingImages] = useState(false);
 
   const [formData, setFormData] = useState({
     address: "",
@@ -61,6 +64,13 @@ export default function AdminPropertyEdit() {
 
   useEffect(() => {
     if (property) {
+      // Load existing images
+      try {
+        const images = property.localImages ? JSON.parse(property.localImages) : [];
+        setUploadedImages(Array.isArray(images) ? images : []);
+      } catch {
+        setUploadedImages([]);
+      }
       setFormData({
         address: property.address || "",
         buildingAddress: property.buildingAddress || "",
@@ -91,13 +101,63 @@ export default function AdminPropertyEdit() {
     }
   }, [property]);
 
+  const handleImageUpload = async (files: FileList | null) => {
+    if (!files || files.length === 0) return;
+
+    setUploadingImages(true);
+    const newImages: string[] = [];
+
+    try {
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        if (!file.type.startsWith('image/')) {
+          toast.error(`${file.name} is not an image file`);
+          continue;
+        }
+
+        // Upload to server
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('propertyId', propertyId!.toString());
+
+        const response = await fetch('/api/upload-property-image', {
+          method: 'POST',
+          body: formData,
+        });
+
+        if (!response.ok) {
+          throw new Error(`Failed to upload ${file.name}`);
+        }
+
+        const data = await response.json();
+        newImages.push(data.url);
+      }
+
+      setUploadedImages((prev) => [...prev, ...newImages]);
+      toast.success(`${newImages.length} image(s) uploaded successfully`);
+    } catch (error) {
+      toast.error('Failed to upload images');
+      console.error(error);
+    } finally {
+      setUploadingImages(false);
+    }
+  };
+
+  const handleRemoveImage = (index: number) => {
+    setUploadedImages((prev) => prev.filter((_, i) => i !== index));
+    toast.success('Image removed');
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!propertyId) return;
 
     updateProperty.mutate({
       id: propertyId,
-      data: formData,
+      data: {
+        ...formData,
+        localImages: JSON.stringify(uploadedImages),
+      },
     });
   };
 
@@ -439,7 +499,66 @@ export default function AdminPropertyEdit() {
             <CardHeader>
               <CardTitle>Media</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-6">
+              {/* Image Upload Section */}
+              <div>
+                <Label>Property Images</Label>
+                <div className="mt-2 space-y-4">
+                  {/* Upload Button */}
+                  <div className="flex items-center gap-4">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      disabled={uploadingImages}
+                      onClick={() => document.getElementById('image-upload')?.click()}
+                    >
+                      <Upload className="h-4 w-4 mr-2" />
+                      {uploadingImages ? 'Uploading...' : 'Upload Images'}
+                    </Button>
+                    <input
+                      id="image-upload"
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      className="hidden"
+                      onChange={(e) => handleImageUpload(e.target.files)}
+                    />
+                    <span className="text-sm text-muted-foreground">
+                      {uploadedImages.length} image(s)
+                    </span>
+                  </div>
+
+                  {/* Image Grid */}
+                  {uploadedImages.length > 0 && (
+                    <div className="grid grid-cols-4 gap-4">
+                      {uploadedImages.map((url, index) => (
+                        <div key={index} className="relative group">
+                          <img
+                            src={url}
+                            alt={`Property ${index + 1}`}
+                            className="w-full h-32 object-cover rounded-lg border"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveImage(index)}
+                            className="absolute top-2 right-2 bg-red-500 text-white p-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
+                          >
+                            <X className="h-4 w-4" />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {uploadedImages.length === 0 && (
+                    <div className="border-2 border-dashed rounded-lg p-8 text-center text-muted-foreground">
+                      <ImageIcon className="h-12 w-12 mx-auto mb-2 opacity-50" />
+                      <p>No images uploaded yet</p>
+                    </div>
+                  )}
+                </div>
+              </div>
+
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <Label htmlFor="videoUrl">Video URL</Label>

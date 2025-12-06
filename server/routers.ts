@@ -304,6 +304,36 @@ export const appRouter = router({
         return { success: true };
       }),
 
+    duplicate: adminProcedure
+      .input(z.number())
+      .mutation(async ({ input }) => {
+        const property = await db.getPropertyById(input);
+        if (!property) {
+          throw new TRPCError({ code: 'NOT_FOUND', message: 'Property not found' });
+        }
+
+        // Generate unique slug
+        const timestamp = Date.now();
+        const newSlug = `${property.slug}-copy-${timestamp}`;
+
+        // Create duplicate with modified fields
+        const duplicateData = {
+          ...property,
+          id: undefined as any, // Remove ID to create new
+          slug: newSlug,
+          address: `${property.address} (Copy)`,
+          featured: 0,
+          status: 'draft',
+          createdAt: undefined as any,
+          updatedAt: undefined as any,
+        };
+
+        await db.createProperty(duplicateData);
+        // Get the newly created property by slug
+        const newProperty = await db.getPropertyBySlug(newSlug);
+        return { success: true, id: newProperty?.id, slug: newSlug };
+      }),
+
     stats: publicProcedure.query(async () => {
       return db.getPropertyStats();
     }),
