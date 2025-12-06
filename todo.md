@@ -1104,3 +1104,10 @@
 - [x] Fix the issue by adding query options to prevent excessive refetches
 - [x] Test edit page works without errors
 - [x] Save checkpoint
+
+
+## Phase 53: Fix Property Sorting - Active Listings First - COMPLETED ✅
+- [x] Investigate current sorting logic in properties list query
+- [x] Update sorting to show active listings first using SQL CASE statement
+- [x] Test the new sorting order - active listings now appear first
+- [x] Save checkpoint

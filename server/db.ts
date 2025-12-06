@@ -152,7 +152,10 @@ export async function getAllProperties(filters?: {
     .select()
     .from(properties)
     .where(and(...conditions))
-    .orderBy(asc(properties.rented), desc(properties.createdAt));
+    .orderBy(
+      sql`CASE WHEN ${properties.status} = 'active' THEN 0 ELSE 1 END`,
+      desc(properties.createdAt)
+    );
 }
 
 export async function getPropertyById(id: number) {
